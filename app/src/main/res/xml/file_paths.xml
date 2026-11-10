@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- PDFs de peticiones generados en la caché (PetitionPdfGenerator.PDF_FOLDER). -->
+    <cache-path name="petitions" path="petitions/" />
+    <!-- Fotos de respuestas tomadas con la cámara (Agregar respuesta). -->
+    <cache-path name="responses" path="responses/" />
+    <!-- Foto de perfil tomada con la cámara (Perfil y ajustes). -->
+    <cache-path name="profile" path="profile/" />
+</paths>

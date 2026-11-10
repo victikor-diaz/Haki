@@ -1,0 +1,25 @@
+# Gradle / Kotlin
+.gradle/
+.kotlin/
+build/
+/captures
+.externalNativeBuild
+.cxx
+
+# Android Studio
+*.iml
+.idea/
+.DS_Store
+
+# Configuración local y secretos
+local.properties
+app/google-services.json
+*.jks
+*.keystore
+.env
+.env.*
+
+# Cloud Functions
+functions/node_modules/
+functions/lib/
+*.local

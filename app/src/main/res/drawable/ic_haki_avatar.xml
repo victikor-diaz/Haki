@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Avatar de Haki, tomado del Figma (nodo 55:73). Se dibuja a 40 dp en el saludo y a 34 dp en las respuestas. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="40dp"
+    android:height="40dp"
+    android:viewportWidth="40"
+    android:viewportHeight="40">
+    <path
+        android:fillColor="#740538"
+        android:pathData="M20,0.068C8.991,0.068 0.068,8.991 0.068,20C0.068,31.009 8.991,39.932 20,39.932C31.009,39.932 39.932,31.009 39.932,20C39.932,8.991 31.009,0.068 20,0.068Z" />
+    <path
+        android:strokeColor="#231F20"
+        android:strokeWidth="0.5"
+        android:pathData="M20,0.068C8.991,0.068 0.068,8.991 0.068,20C0.068,31.009 8.991,39.932 20,39.932C31.009,39.932 39.932,31.009 39.932,20C39.932,8.991 31.009,0.068 20,0.068Z" />
+    <group
+        android:translateX="12.348"
+        android:translateY="4.228">
+        <path
+            android:fillColor="#2B1A24"
+            android:pathData="M15.3012,7.63173C15.2909,3.44187 11.8405,0 7.65063,0C3.46076,0 0.0103648,3.44187 0,7.63173H15.3012Z" />
+    </group>
+    <group
+        android:translateX="12.097"
+        android:translateY="14.177">
+        <path
+            android:fillColor="#2B1A24"
+            android:strokeColor="#231F20"
+            android:strokeWidth="0.5"
+            android:pathData="M5.3513,5.35127H10.4517V10.4517H5.3513V5.35127ZM0.250881,24.2315C1.85578,24.8992 3.56659,25.3634 5.3513,25.5914V15.552H10.4517V25.5914C12.2364,25.3634 13.9472,24.8992 15.5521,24.2315V0.250881H0.250881V24.2315Z" />
+    </group>
+</vector>

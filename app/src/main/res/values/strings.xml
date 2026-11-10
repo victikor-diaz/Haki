@@ -1,0 +1,1056 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">Haki</string>
+    <!-- Idioma de estos textos: fechas, dictado, PDF y respuestas de la IA lo siguen (no el del teléfono). -->
+    <string name="app_locale" translatable="false">es-CO</string>
+
+    <!-- Componentes: accesibilidad y estados -->
+    <string name="cd_back">Volver</string>
+    <string name="cd_close">Cerrar</string>
+    <string name="cd_show_password">Mostrar contraseña</string>
+    <string name="cd_hide_password">Ocultar contraseña</string>
+    <string name="cd_voice_note">Grabar nota de voz</string>
+    <string name="cd_send">Enviar mensaje</string>
+    <string name="cd_haki_avatar">Haki</string>
+    <string name="cd_haki_logo">Haki</string>
+    <string name="cd_selected">Seleccionado</string>
+    <string name="cd_not_selected">No seleccionado</string>
+    <string name="cd_requirement_met">Cumplido</string>
+    <string name="cd_requirement_pending">Pendiente</string>
+    <string name="cd_you_said">Tú dijiste</string>
+    <string name="step_progress">Paso %1$d de %2$d</string>
+    <string name="haki_label">HAKI</string>
+    <string name="state_loading">Cargando…</string>
+    <string name="state_retry">Reintentar</string>
+    <string name="state_haki_typing">Haki está escribiendo…</string>
+    <string name="state_offline_title">Sin conexión</string>
+    <string name="state_offline_body">Revisa tus datos o wifi. Lo que ya abriste sigue disponible.</string>
+    <string name="state_error_title">Algo salió mal</string>
+    <string name="state_error_body">No pudimos cargar esta información. Inténtalo de nuevo.</string>
+
+    <!-- Barra inferior -->
+    <string name="nav_home">Inicio</string>
+    <string name="nav_rights">Derechos</string>
+    <string name="nav_chat">Chat</string>
+    <string name="nav_cases">Mis casos</string>
+
+    <!-- 01 · Bienvenida -->
+    <string name="welcome_title">Tus derechos,\nen la calle</string>
+    <string name="welcome_lead">Orientación legal clara para quienes, como tú, trabajan en el centro de Bogotá.</string>
+    <string name="welcome_notice_title">Aquí mandas tú</string>
+    <string name="welcome_notice_body">Puedes consultar derechos y chatear sin crear una cuenta. Solo te pediremos datos si decides guardar un caso.</string>
+    <string name="welcome_guest">Entrar sin registrarme</string>
+    <string name="welcome_sign_in">Iniciar sesión</string>
+    <string name="welcome_sign_up">Crear cuenta</string>
+
+    <!-- 02 · Acceso -->
+    <string name="sign_in_title">Acceso</string>
+    <string name="sign_in_subtitle">Tu información queda protegida</string>
+    <string name="sign_in_intro">Entra con tu correo y tu contraseña. Si aún no tienes cuenta, puedes usar Haki sin registrarte.</string>
+    <string name="field_phone">Teléfono celular</string>
+    <string name="field_phone_placeholder">Ej. 300 123 4567</string>
+    <string name="field_email">Correo electrónico</string>
+    <string name="field_email_placeholder">Ej. tucorreo@gmail.com</string>
+    <string name="field_password">Contraseña</string>
+    <string name="field_password_placeholder">Mínimo 8 caracteres</string>
+    <string name="sign_in_forgot">¿Olvidaste tu contraseña? Recuperar acceso</string>
+    <string name="action_continue">Continuar</string>
+    <string name="sign_in_guest">Usar Haki sin cuenta</string>
+    <string name="error_phone_invalid">Escribe un celular de 10 dígitos, por ejemplo 300 123 4567.</string>
+    <string name="error_email_invalid">Revisa el correo: debe tener @ y un dominio, por ejemplo tucorreo@gmail.com.</string>
+    <!-- TODO revisar copy: textos de validación y error que el Figma no trae -->
+    <string name="error_email_required">Escribe tu correo.</string>
+    <string name="error_password_required">Escribe tu contraseña.</string>
+    <string name="sign_in_failed_title">No pudimos entrar</string>
+    <string name="sign_in_failed_body">Revisa tu correo y tu contraseña e inténtalo de nuevo. Si no la recuerdas, puedes recuperarla.</string>
+
+    <!-- 03 · Crear cuenta -->
+    <string name="sign_up_title">Crea tu cuenta</string>
+    <string name="sign_up_subtitle">Solo pedimos lo necesario</string>
+    <string name="field_name">¿Cómo prefieres que te llamemos?</string>
+    <string name="field_name_placeholder">Ej. María</string>
+    <string name="field_phone_short">Teléfono</string>
+    <string name="field_phone_optional">Celular (opcional)</string>
+    <string name="field_email_sign_up_helper">Con él entras a Haki y recuperas tu contraseña.</string>
+    <string name="field_document">Documento (opcional)</string>
+    <string name="field_document_placeholder">No es obligatorio</string>
+    <string name="sign_up_optional_notice_title">Celular y documento son opcionales</string>
+    <string name="sign_up_optional_notice_body">Puedes usar Haki y recibir orientación sin compartirlos. Solo podrían pedírtelos al radicar ante una entidad.</string>
+    <string name="consent_data_title">Acepto el tratamiento de mis datos</string>
+    <string name="consent_data_body">Leí la explicación de privacidad en lenguaje claro.</string>
+    <string name="consent_notifications_title">Acepto recibir avisos de mis casos</string>
+    <string name="consent_notifications_body">Puedes cambiarlo cuando quieras.</string>
+    <string name="sign_up_submit">Crear cuenta</string>
+    <string name="sign_up_disclaimer">Haki no te garantiza resultados legales. Solo te ayuda a entender opciones y plazos.</string>
+    <!-- TODO revisar copy -->
+    <string name="error_name_required">Escribe cómo quieres que te llamemos.</string>
+    <string name="error_phone_required">Escribe tu celular.</string>
+    <string name="error_password_rules">Tu contraseña aún no cumple los requisitos de la lista.</string>
+    <string name="error_confirmation_required">Escribe de nuevo tu contraseña.</string>
+    <string name="error_password_mismatch">Las contraseñas no coinciden.</string>
+    <string name="error_consent_required">Para crear tu cuenta necesitas aceptar el tratamiento de tus datos.</string>
+
+    <!-- 04 · Recuperar acceso -->
+    <string name="recover_title">Recupera tu acceso</string>
+    <string name="recover_subtitle">Te ayudamos a volver a entrar</string>
+    <string name="recover_intro">Escribe el correo de tu cuenta. Te enviaremos un enlace para crear una contraseña nueva.</string>
+    <!-- Solo los usa la vista previa del control segmentado (componente del sistema de diseño). -->
+    <string name="recover_channel_phone">Teléfono</string>
+    <string name="recover_channel_email">Correo</string>
+    <string name="recover_field_email">Correo de tu cuenta</string>
+    <string name="recover_help_title">¿Ya no usas ese correo?</string>
+    <string name="recover_help_body">Nuestro equipo puede ayudarte a recuperar tu cuenta. Nunca te pediremos tu contraseña.</string>
+    <string name="recover_submit">Enviar enlace</string>
+    <string name="recover_privacy">Tu información está protegida. Usaremos tu correo solo para recuperar tu acceso.</string>
+    <!-- TODO revisar copy: el Figma no dibuja la recuperación por correo -->
+    <string name="recover_sent_title">Revisa tu correo</string>
+    <string name="recover_sent_body">Si %1$s tiene cuenta en Haki, te llegará un enlace para crear una contraseña nueva.</string>
+    <string name="recover_resent">Te enviamos un enlace nuevo.</string>
+    <string name="recover_next_title">Qué sigue</string>
+    <string name="recover_next_1">Abre el correo de Haki. Si no llega en unos minutos, búscalo en spam o correo no deseado.</string>
+    <string name="recover_next_2">Toca el enlace y crea tu contraseña nueva: mínimo 8 caracteres, con una letra y un número.</string>
+    <string name="recover_next_3">Vuelve a Haki y entra con tu correo y tu contraseña nueva.</string>
+    <string name="recover_not_arriving_title">¿No te llega?</string>
+    <string name="recover_not_arriving_body">Revisa que sea el correo con el que creaste tu cuenta. Si con ese correo no tienes cuenta, créala desde Crear cuenta.</string>
+    <string name="recover_resend_in">Podrás reenviar el enlace en %1$s</string>
+    <string name="recover_resend">Reenviar enlace</string>
+    <string name="recover_change_email">Usar otro correo</string>
+    <string name="recover_back_to_sign_in">Volver a iniciar sesión</string>
+    <string name="recover_warning">El enlace solo sirve una vez y vence pronto. Haki nunca te pedirá tu contraseña.</string>
+
+    <!-- Campo de código (componente del sistema de diseño) -->
+    <plurals name="cd_code_field">
+        <item quantity="one">Código de verificación de %1$d dígito</item>
+        <item quantity="many">Código de verificación de %1$d dígitos</item>
+        <item quantity="other">Código de verificación de %1$d dígitos</item>
+    </plurals>
+
+    <!-- Contraseña (Crear cuenta) -->
+    <string name="field_confirm_password">Confirma tu contraseña</string>
+    <string name="password_requirements_title">Tu contraseña debe tener:</string>
+    <string name="password_requirement_length">Mínimo 8 caracteres</string>
+    <string name="password_requirement_mix">Una letra y un número</string>
+    <string name="password_requirement_match">Las dos contraseñas coinciden</string>
+
+    <!-- 07 · Inicio -->
+    <!-- TODO revisar copy: el Figma solo muestra "Buenos días, María" -->
+    <string name="home_greeting_morning">Buenos días, %1$s</string>
+    <string name="home_greeting_afternoon">Buenas tardes, %1$s</string>
+    <string name="home_greeting_evening">Buenas noches, %1$s</string>
+    <string name="home_greeting_morning_guest">Buenos días</string>
+    <string name="home_greeting_afternoon_guest">Buenas tardes</string>
+    <string name="home_greeting_evening_guest">Buenas noches</string>
+    <string name="home_hero_title">¿Te pasó algo?</string>
+    <string name="home_hero_body">Cuéntale a Haki qué ocurrió y revisamos tus opciones paso a paso.</string>
+    <string name="home_talk_to_haki">Hablar con Haki</string>
+    <string name="home_frequent">Situaciones frecuentes</string>
+    <string name="home_see_all">Ver todas</string>
+    <string name="situation_seized_title">Me decomisaron mercancía</string>
+    <string name="situation_seized_summary">Qué deben entregarte y qué hacer</string>
+    <string name="situation_removed_title">Me sacaron de mi puesto</string>
+    <string name="situation_removed_summary">Identificación, trato y registro</string>
+
+    <!-- 08 · Derechos -->
+    <string name="rights_title">Tus derechos</string>
+    <string name="rights_subtitle">Explicados con palabras sencillas</string>
+    <string name="rights_search_label">Buscar</string>
+    <string name="rights_search_placeholder">¿Qué quieres consultar?</string>
+    <string name="rights_filter_all">Todos</string>
+    <string name="rights_filter_police">Con la Policía</string>
+    <string name="rights_filter_work">Trabajo</string>
+    <string name="rights_filter_public_space">Espacio público</string>
+    <string name="rights_most_viewed">Lo más consultado</string>
+    <plurals name="rights_guides_count">
+        <item quantity="one">%1$d guía</item>
+        <item quantity="many">%1$d guías</item>
+        <item quantity="other">%1$d guías</item>
+    </plurals>
+    <!-- TODO revisar copy -->
+    <string name="rights_empty">No encontramos guías con esa búsqueda. Prueba con otras palabras o elige “Todos”.</string>
+    <string name="guide_public_space_title">Uso del espacio público</string>
+    <string name="guide_public_space_summary">Vendedores informales y Código de Policía</string>
+    <string name="guide_petition_title">Presentar una petición</string>
+    <string name="guide_petition_summary">Plazos de respuesta y a quién puedes pedir</string>
+    <string name="guide_work_title">Tus derechos en el trabajo</string>
+    <string name="guide_work_summary">Contrato, salario, vacaciones y prestaciones</string>
+    <string name="guide_fines_title">Comparendos y multas</string>
+    <string name="guide_fines_summary">Valores, descuento, objeción y actividad pedagógica</string>
+    <string name="guide_transfer_title">Traslado por protección</string>
+    <string name="guide_transfer_summary">Cuándo procede, a dónde y por cuánto tiempo</string>
+    <string name="guide_hours_title">Jornada, horas extra y dominicales</string>
+    <string name="guide_hours_summary">Horario máximo y recargos</string>
+    <string name="guide_dismissal_title">Si te despiden</string>
+    <string name="guide_dismissal_summary">Indemnización, liquidación y certificado</string>
+    <string name="guide_maternity_title">Embarazo y lactancia en el trabajo</string>
+    <string name="guide_maternity_summary">Licencia de maternidad y protección contra el despido</string>
+    <string name="guide_tutela_title">Acción de tutela</string>
+    <string name="guide_tutela_summary">Cuando te vulneran un derecho fundamental</string>
+    <string name="guide_equality_title">Igualdad y personas migrantes</string>
+    <string name="guide_equality_summary">Mismo trato de las autoridades, sin discriminación</string>
+
+    <!-- 09 · Guía de derecho -->
+    <plurals name="guide_read_time">
+        <item quantity="one">Guía rápida · %1$d minuto</item>
+        <item quantity="many">Guía rápida · %1$d minutos</item>
+        <item quantity="other">Guía rápida · %1$d minutos</item>
+    </plurals>
+    <string name="guide_section_deliver">Qué deben entregarte</string>
+    <string name="guide_section_rights">Lo que debes saber</string>
+    <string name="guide_section_steps">Qué hacer ahora</string>
+    <string name="guide_section_legal">Base legal</string>
+    <string name="guide_section_sources">Fuentes oficiales</string>
+    <string name="guide_sources_intro">Toca una norma para leer el texto oficial vigente. Busca allí el artículo citado.</string>
+    <string name="guide_sources_checked">Textos verificados en la Secretaría del Senado y Función Pública el 9 de noviembre de 2026.</string>
+    <string name="cd_open_source">Abrir el texto oficial de %1$s</string>
+    <string name="guide_section_help">Dónde pedir ayuda</string>
+    <string name="guide_legal_notice_title">Base legal verificable</string>
+    <string name="guide_help_intro">Si necesitas más asesoría, los consultorios jurídicos de las universidades te atienden gratis.</string>
+    <string name="guide_help_lawyer_title">Consultorio jurídico gratuito</string>
+    <string name="guide_help_lawyer_body">Estudiantes de Derecho, supervisados por abogados, revisan tu caso sin costo.</string>
+    <string name="guide_help_office_title">Personería de tu municipio</string>
+    <string name="guide_help_office_body">Recibe quejas sobre actuaciones de las autoridades y orienta sin costo.</string>
+    <string name="guide_help_map">Ver consultorios cerca de mí</string>
+    <!-- Búsqueda en Google Maps: usa la ubicación del teléfono para mostrar los más cercanos. -->
+    <string name="guide_help_map_url" translatable="false">https://www.google.com/maps/search/?api=1&amp;query=consultorio%20jur%C3%ADdico%20gratuito</string>
+    <string name="guide_help_map_error">No pudimos abrir el enlace. Busca “consultorio jurídico gratuito” en tu aplicación de mapas.</string>
+    <string name="rights_legal_aid_title">Asesoría jurídica gratis cerca de ti</string>
+    <string name="rights_legal_aid_body">Ver consultorios jurídicos en el mapa</string>
+    <string name="guide_consult_haki">Consultar mi caso con Haki</string>
+    <!-- TODO revisar copy -->
+    <string name="guide_not_found_title">No encontramos esta guía</string>
+    <string name="guide_not_found_body">Puede que ya no esté disponible. Vuelve a Tus derechos para ver las demás.</string>
+
+    <!-- Nombres de las normas en la sección Fuentes oficiales. -->
+    <string name="law_constitution">Constitución Política de 1991</string>
+    <string name="law_police_code">Ley 1801 de 2016 · Código de Policía</string>
+    <string name="law_labor_code">Código Sustantivo del Trabajo</string>
+    <string name="law_vendors">Ley 1988 de 2019 · Vendedores informales</string>
+    <string name="law_vendors_decree">Decreto 801 de 2022 · Política pública de vendedores informales</string>
+    <string name="law_petition">Ley 1755 de 2015 · Derecho de petición</string>
+
+    <!--
+    Contenido de las guías: basado solo en la Constitución Política de 1991 (con sus reformas),
+    la Ley 1801 de 2016 (con sus modificaciones), el Código Sustantivo del Trabajo (actualizado),
+    la Ley 1988 de 2019 y el Decreto 801 de 2022. La guía de petición cita además la Ley 1755 de 2015.
+    Cada artículo citado se verificó en el texto oficial el 9 de noviembre de 2026 (ver Fuentes
+    oficiales en cada guía). TODO: validación de un abogado antes de publicar.
+    -->
+
+    <!-- Guía: Si te decomisan mercancía -->
+    <string name="guide_seizure_key">Por ocupar el espacio público la medida general es una multa tipo 1. El decomiso o la destrucción de la mercancía solo procede si el comportamiento se repite dos veces o más.</string>
+    <string name="guide_seizure_item1_title">Orden de policía o comparendo</string>
+    <string name="guide_seizure_item1_body">Con fecha, lugar, autoridad, motivo y la medida que te aplicaron.</string>
+    <string name="guide_seizure_item2_title">Inventario de lo retirado</string>
+    <string name="guide_seizure_item2_body">Cantidad y estado de cada producto, para poder reclamarlo.</string>
+    <string name="guide_seizure_step1">Pide con calma el nombre del agente y el motivo de la medida.</string>
+    <string name="guide_seizure_step2">Da tu versión: la ley dice que debes ser oído en descargos antes de que decidan.</string>
+    <string name="guide_seizure_step3">Si no estás de acuerdo, apela: se envía al inspector de policía en 24 horas y debe resolverse en 3 días hábiles.</string>
+    <string name="guide_seizure_step4">Si no te dieron constancia ni inventario, pide copia con un derecho de petición.</string>
+    <string name="guide_seizure_legal">Constitución Política, art. 29 (debido proceso) y art. 58 (propiedad). Ley 1801 de 2016, art. 140 num. 4 y parágrafos 2 y 3 (multa tipo 1; decomiso solo si se repite) y art. 222 (descargos y apelación). Ley 1988 de 2019, art. 1 (derechos de los vendedores informales). Esta guía orienta y no reemplaza asesoría jurídica.</string>
+
+    <!-- Guía: Durante un procedimiento -->
+    <string name="guide_procedure_key">La autoridad debe decirte qué comportamiento te atribuye, escucharte y respetar tu dignidad durante todo el procedimiento.</string>
+    <string name="guide_procedure_item1_title">Nombre y placa del agente</string>
+    <string name="guide_procedure_item1_body">Puedes pedirlos con calma y anotarlos.</string>
+    <string name="guide_procedure_item2_title">Motivo del procedimiento</string>
+    <string name="guide_procedure_item2_body">Deben informarte que tu acción u omisión es un comportamiento contrario a la convivencia, y cuál.</string>
+    <string name="guide_procedure_step1">Mantén la calma y pide identificación.</string>
+    <string name="guide_procedure_step2">Pregunta el motivo y anota la hora y el lugar.</string>
+    <string name="guide_procedure_step3">Da tu versión de los hechos (descargos). Si te imponen una medida, puedes apelarla.</string>
+    <string name="guide_procedure_step4">Si recibes un documento, guarda una copia o tómale una foto.</string>
+    <string name="guide_procedure_legal">Constitución Política, art. 13 (igualdad) y art. 29 (debido proceso). Ley 1801 de 2016, art. 8 (principios: dignidad humana, igualdad, no discriminación, debido proceso, proporcionalidad y necesidad) y art. 222 (proceso verbal inmediato: descargos y apelación). Esta guía orienta y no reemplaza asesoría jurídica.</string>
+
+    <!-- Guía: Uso del espacio público -->
+    <string name="guide_public_space_key">El espacio público es de todos, y la ley también protege tu trabajo: la Ley 1988 de 2019 ordena una política pública para garantizar la dignidad, el mínimo vital y el trabajo de los vendedores informales.</string>
+    <string name="guide_public_space_item1_title">Registro y carnet de vendedor</string>
+    <string name="guide_public_space_item1_body">La política debe tener un registro de vendedores informales y un carnet para identificarte.</string>
+    <string name="guide_public_space_item2_title">Programas y alternativas</string>
+    <string name="guide_public_space_item2_body">Alternativas de trabajo formal, capacitación con el SENA, proyectos productivos y espacios seguros.</string>
+    <string name="guide_public_space_step1">Identifica qué tipo de vendedor eres: ambulante, semiestacionario, estacionario, periódico u ocasional.</string>
+    <string name="guide_public_space_step2">Pregunta en tu alcaldía cómo inscribirte en el registro de vendedores informales.</string>
+    <string name="guide_public_space_step3">Pide información sobre programas de reubicación, capacitación y protección social.</string>
+    <string name="guide_public_space_step4">Si no te responden, pídelo por escrito con un derecho de petición.</string>
+    <string name="guide_public_space_legal">Constitución Política, art. 25 (trabajo) y art. 82 (espacio público). Ley 1801 de 2016, art. 140. Ley 1988 de 2019: art. 1 (objeto), art. 3 (tipos de vendedores), art. 4 (registro, carnet, programas, SENA, espacios seguros), art. 7 (programas de los entes territoriales) y art. 8 (protección social). Decreto 801 de 2022 (adopta la política pública). Esta guía orienta y no reemplaza asesoría jurídica.</string>
+
+    <!-- Guía: Presentar una petición -->
+    <string name="guide_petition_key">Puedes pedir información o documentos a cualquier autoridad, y también a empresas privadas para proteger tus derechos fundamentales. Deben responderte de fondo y a tiempo.</string>
+    <string name="guide_petition_item1_title">Respuesta en 15 días</string>
+    <string name="guide_petition_item1_body">Es el plazo general. Si pides documentos o información, son 10 días.</string>
+    <string name="guide_petition_item2_title">Aviso si se demoran</string>
+    <string name="guide_petition_item2_body">Si no pueden responder a tiempo, deben avisarte antes del vencimiento y dar un nuevo plazo, que no puede ser más del doble.</string>
+    <string name="guide_petition_step1">Escribe los hechos, qué pides y tus datos de notificación.</string>
+    <string name="guide_petition_step2">Radícala y guarda el número de radicado.</string>
+    <string name="guide_petition_step3">Si no responden a tiempo, puedes insistir, pedir orientación en un consultorio jurídico o presentar una tutela.</string>
+    <string name="guide_petition_legal">Constitución Política, art. 23 (derecho de petición) y art. 74 (acceso a documentos públicos). Ley 1755 de 2015, art. 14 (plazos: 15 días; 10 días para documentos e información; 30 días para consultas) y art. 32 (petición ante organizaciones privadas). Esta guía orienta y no reemplaza asesoría jurídica.</string>
+
+    <!-- Guía: Tus derechos en el trabajo -->
+    <string name="guide_work_key">Si trabajas personalmente para alguien, sigues sus órdenes y te paga, la ley presume que hay contrato de trabajo, aunque no esté por escrito.</string>
+    <string name="guide_work_item1_title">Salario completo y a tiempo</string>
+    <string name="guide_work_item1_body">Por lo menos el salario mínimo legal, en las fechas acordadas.</string>
+    <string name="guide_work_item2_title">Prestaciones sociales</string>
+    <string name="guide_work_item2_body">Prima de 30 días de salario por año (en junio y diciembre), cesantías de un mes por año y 15 días hábiles de vacaciones pagadas por año.</string>
+    <string name="guide_work_step1">Guarda pruebas: mensajes, horarios, pagos y nombres de compañeros.</string>
+    <string name="guide_work_step2">Pide por escrito tus comprobantes de pago o una certificación laboral.</string>
+    <string name="guide_work_step3">Si no te pagan lo que corresponde, busca asesoría en un consultorio jurídico gratuito.</string>
+    <string name="guide_work_legal">Constitución Política, art. 25 (trabajo en condiciones dignas y justas) y art. 53 (principios del trabajo). Código Sustantivo del Trabajo: art. 23 (elementos del contrato), art. 24 (presunción), art. 145 (salario mínimo), art. 186 (vacaciones), art. 249 (cesantías) y art. 306 (prima de servicios). Esta guía orienta y no reemplaza asesoría jurídica.</string>
+
+    <!-- Guía: Comparendos y multas -->
+    <string name="guide_fines_key">Si pagas la multa en los 5 días hábiles siguientes al comparendo, tiene un descuento del 50 %. Si no estás de acuerdo, tienes 3 días hábiles para objetarla.</string>
+    <string name="guide_fines_item1_title">Valor de las multas generales</string>
+    <string name="guide_fines_item1_body">Tipo 1: 2 salarios mínimos diarios. Tipo 2: 4. Tipo 3: 8. Tipo 4: 16.</string>
+    <string name="guide_fines_item2_title">Cambiarla por una actividad pedagógica</string>
+    <string name="guide_fines_item2_body">Las multas tipo 1 y 2 se pueden conmutar por un programa comunitario o actividad pedagógica de hasta 6 horas. Debes pedirlo en los 5 días hábiles siguientes.</string>
+    <string name="guide_fines_step1">Guarda la orden de comparendo y revisa qué comportamiento y qué tipo de multa te aplicaron.</string>
+    <string name="guide_fines_step2">Decide en los primeros días: pagar con descuento, pedir la actividad pedagógica u objetar ante la autoridad competente.</string>
+    <string name="guide_fines_step3">No la dejes sin pagar: después de 6 meses no podrás, entre otros, contratar con el Estado, sacar registro mercantil ni pedir permisos de la alcaldía para vender.</string>
+    <string name="guide_fines_legal">Ley 1801 de 2016: art. 175 (actividad pedagógica de hasta 6 horas), art. 180 modificado por la Ley 2450 de 2025 (tipos de multa, descuento del 50 %, conmutación y objeción en 3 días hábiles) y art. 183 (consecuencias por no pagar después de 6 meses). Esta guía orienta y no reemplaza asesoría jurídica.</string>
+
+    <!-- Guía: Traslado por protección -->
+    <string name="guide_transfer_key">El traslado por protección no es una captura: solo procede cuando tu vida o integridad están en riesgo, y nunca puede durar más de 12 horas.</string>
+    <string name="guide_transfer_item1_title">Comunicarte con alguien</string>
+    <string name="guide_transfer_item1_body">Deben dejarte avisar a un allegado el motivo y el sitio del traslado. Si no tienes cómo, deben facilitártelo.</string>
+    <string name="guide_transfer_item2_title">Lugar adecuado</string>
+    <string name="guide_transfer_item2_body">Deben entregarte a un familiar o llevarte a un Centro de Traslado por Protección. Nunca a una estación de policía ni a un sitio de reclusión.</string>
+    <string name="guide_transfer_step1">Pregunta en cuál de los casos de la ley te encuentras (riña, riesgo para tu vida, peligro de ser agredido, entre otros).</string>
+    <string name="guide_transfer_step2">Pide comunicarte con un familiar o allegado.</string>
+    <string name="guide_transfer_step3">Anota nombres, hora y lugar: el policía debe hacer un informe escrito del traslado.</string>
+    <string name="guide_transfer_legal">Ley 1801 de 2016, art. 155 modificado por la Ley 2197 de 2022: casos en que procede, entrega a un familiar o al Centro de Traslado (par. 2), máximo 12 horas (par. 3), nunca en instalaciones de policía (par. 4), informe escrito (par. 5) y comunicación con un allegado (par. 7). Constitución Política, art. 28 (libertad). Esta guía orienta y no reemplaza asesoría jurídica.</string>
+
+    <!-- Guía: Jornada, horas extra y dominicales -->
+    <string name="guide_hours_key">La jornada máxima es de 8 horas al día y 42 a la semana. El trabajo nocturno es el que se hace entre las 7:00 p. m. y las 6:00 a. m.</string>
+    <string name="guide_hours_item1_title">Recargos por hora</string>
+    <string name="guide_hours_item1_body">Nocturno: 35 %. Hora extra diurna: 25 %. Hora extra nocturna: 75 %.</string>
+    <string name="guide_hours_item2_title">Domingos y festivos</string>
+    <string name="guide_hours_item2_body">Recargo del 90 % desde el 1 de julio de 2026 y del 100 % desde el 1 de julio de 2027.</string>
+    <string name="guide_hours_step1">Anota tus horas de entrada y salida todos los días.</string>
+    <string name="guide_hours_step2">Revisa en tu comprobante de pago que aparezcan los recargos.</string>
+    <string name="guide_hours_step3">Si no te los pagan, pídelos por escrito y busca asesoría en un consultorio jurídico.</string>
+    <string name="guide_hours_legal">Código Sustantivo del Trabajo: art. 160 (diurno y nocturno, modificado por la Ley 2466 de 2025), art. 161 (jornada máxima de 42 horas, modificado por la Ley 2466 de 2025), art. 168 (recargos) y art. 179 (descanso obligatorio y su aplicación gradual, modificado por la Ley 2466 de 2025). Esta guía orienta y no reemplaza asesoría jurídica.</string>
+
+    <!-- Guía: Si te despiden -->
+    <string name="guide_dismissal_key">Si te despiden sin justa causa, el empleador debe pagarte una indemnización, además de tu liquidación.</string>
+    <string name="guide_dismissal_item1_title">Liquidación completa</string>
+    <string name="guide_dismissal_item1_body">Salarios pendientes, cesantías, prima y vacaciones. Si no te pagan al terminar, la ley prevé una indemnización por cada día de retardo.</string>
+    <string name="guide_dismissal_item2_title">Certificado laboral</string>
+    <string name="guide_dismissal_item2_body">Si lo pides al terminar el contrato, el empleador debe darte una certificación.</string>
+    <string name="guide_dismissal_step1">Pide por escrito el motivo del despido y la liquidación.</string>
+    <string name="guide_dismissal_step2">Revisa que la liquidación incluya cesantías, prima y vacaciones proporcionales.</string>
+    <string name="guide_dismissal_step3">Antes de firmar un acuerdo o un paz y salvo, busca asesoría en un consultorio jurídico gratuito.</string>
+    <string name="guide_dismissal_legal">Código Sustantivo del Trabajo: art. 57 num. 7 (certificación al terminar), art. 64 (indemnización por terminación sin justa causa), art. 65 (indemnización por falta de pago), art. 249 (cesantías) y art. 306 (prima). Constitución Política, art. 53. Esta guía orienta y no reemplaza asesoría jurídica.</string>
+
+    <!-- Guía: Embarazo y lactancia -->
+    <string name="guide_maternity_key">Ninguna trabajadora puede ser despedida por embarazo o lactancia sin autorización previa del Ministerio del Trabajo que avale una justa causa.</string>
+    <string name="guide_maternity_item1_title">Licencia de 18 semanas</string>
+    <string name="guide_maternity_item1_body">Remunerada con el salario que tengas al iniciar la licencia.</string>
+    <string name="guide_maternity_item2_title">Protección contra el despido</string>
+    <string name="guide_maternity_item2_body">Se presume que el despido es por embarazo si ocurre durante el embarazo o en las 18 semanas después del parto. Sin autorización, hay indemnización de 60 días de trabajo.</string>
+    <string name="guide_maternity_step1">Informa por escrito a tu empleador sobre el embarazo y guarda copia.</string>
+    <string name="guide_maternity_step2">Si te despiden, pide por escrito el motivo y si hubo autorización del Ministerio del Trabajo.</string>
+    <string name="guide_maternity_step3">Busca asesoría pronto: un consultorio jurídico puede ayudarte con una tutela si hace falta.</string>
+    <string name="guide_maternity_legal">Código Sustantivo del Trabajo: art. 236 (licencia de 18 semanas, modificado por la Ley 2114 de 2021) y art. 239 (prohibición de despido, presunción e indemnización de 60 días, modificado por las leyes 1822 de 2017 y 2141 de 2021). Constitución Política, art. 43 y art. 53. Esta guía orienta y no reemplaza asesoría jurídica.</string>
+
+    <!-- Guía: Acción de tutela -->
+    <string name="guide_tutela_key">Cualquier persona puede pedirle a un juez, en todo momento y lugar, que proteja de inmediato sus derechos fundamentales. El juez debe decidir en máximo 10 días.</string>
+    <string name="guide_tutela_item1_title">Puedes hacerlo tú mismo</string>
+    <string name="guide_tutela_item1_body">Por ti o por medio de quien actúe a tu nombre. No necesitas abogado.</string>
+    <string name="guide_tutela_item2_title">Cuándo procede</string>
+    <string name="guide_tutela_item2_body">Cuando no tienes otro medio de defensa judicial, o para evitar un perjuicio irremediable.</string>
+    <string name="guide_tutela_step1">Identifica qué derecho fundamental te vulneran (por ejemplo, petición sin respuesta, debido proceso o mínimo vital).</string>
+    <string name="guide_tutela_step2">Reúne pruebas: tu petición radicada, respuestas, fotos y documentos.</string>
+    <string name="guide_tutela_step3">Prepárala con Haki: los hechos, los derechos que te vulneran y lo que le pides al juez. Si tienes dudas, un consultorio jurídico gratuito puede revisarla.</string>
+    <string name="guide_tutela_step4">Radícala en la oficina judicial de reparto o en línea. Si el fallo no te favorece, puedes impugnarlo dentro de los 3 días siguientes a la notificación.</string>
+    <string name="guide_tutela_legal">Constitución Política, art. 86 (acción de tutela: procedimiento preferente y sumario, decisión en máximo 10 días). Decreto 2591 de 1991: art. 6 (cuándo no procede), art. 7 (medidas provisionales), art. 10 (quién puede presentarla), art. 14 (contenido; no se necesita abogado), art. 29 (fallo en 10 días), art. 31 (impugnación en 3 días), art. 37 (juez competente y juramento) y art. 52 (desacato). Esta guía orienta y no reemplaza asesoría jurídica.</string>
+
+    <!-- Guía: Igualdad y personas migrantes -->
+    <string name="guide_equality_key">Todas las personas deben recibir la misma protección y trato de las autoridades, sin discriminación por origen nacional, sexo, raza, lengua, religión u opinión.</string>
+    <string name="guide_equality_item1_title">Mismos derechos civiles</string>
+    <string name="guide_equality_item1_body">Las personas extranjeras tienen en Colombia los mismos derechos civiles y garantías que los nacionales, salvo las limitaciones de la Constitución o la ley.</string>
+    <string name="guide_equality_item2_title">Protección especial</string>
+    <string name="guide_equality_item2_body">El Estado debe proteger especialmente a quienes están en debilidad manifiesta por su condición económica, física o mental.</string>
+    <string name="guide_equality_step1">Si te tratan distinto por tu origen, anota quién, cuándo y dónde.</string>
+    <string name="guide_equality_step2">Pide por escrito, con un derecho de petición, el motivo del trato o del trámite negado.</string>
+    <string name="guide_equality_step3">Si no hay respuesta o se vulnera un derecho fundamental, busca orientación para una tutela.</string>
+    <string name="guide_equality_legal">Constitución Política, art. 13 (igualdad) y art. 100 (derechos de los extranjeros). Ley 1801 de 2016, art. 8 (igualdad ante la ley y no discriminación). Esta guía orienta y no reemplaza asesoría jurídica.</string>
+    <string name="guide_seizure_title">Si te decomisan mercancía</string>
+    <string name="guide_seizure_summary">Multa, decomiso, descargos y apelación</string>
+    <string name="guide_procedure_title">Durante un procedimiento</string>
+    <string name="guide_procedure_summary">Identificación, trato digno y debido proceso</string>
+
+    <!-- 10 · 11 · Chat -->
+    <string name="chat_title">Habla con Haki</string>
+    <string name="chat_subtitle">Orientación, no una promesa de resultado</string>
+    <string name="chat_title_active">Tu situación</string>
+    <string name="chat_subtitle_active">Analizando opciones contigo</string>
+    <string name="chat_greeting">Hola. Cuéntame qué pasó con tus palabras. Haré preguntas cortas y te mostraré fuentes para que decidas.</string>
+    <!-- Ajustado: el micrófono abre el dictado con un toque (decisión de diseño) -->
+    <string name="chat_empty">Tus mensajes aparecerán aquí. Puedes escribir o tocar el micrófono.</string>
+    <string name="chat_composer_placeholder">Escribe qué pasó…</string>
+    <string name="chat_sample_sent">Hoy la policía me quitó los dulces que vendía en la Jiménez y no me dieron ningún papel.</string>
+    <string name="chat_sample_reply">Entiendo: retiraron tus dulces en la Av. Jiménez y no recibiste constancia. Eso importa porque debe quedar registro del procedimiento.</string>
+    <string name="chat_suggestion_seized">Me quitaron mercancía</string>
+    <string name="chat_suggestion_no_record">No me dieron acta</string>
+    <string name="chat_suggestion_number">¿Te dieron algún número o comparendo?</string>
+    <string name="chat_privacy_title">Conversación privada</string>
+    <string name="chat_privacy_body">No compartas contraseñas ni información que no sea necesaria. Puedes borrar este chat.</string>
+    <string name="chat_urgency_title">Urgencia media · actúa pronto</string>
+    <string name="chat_urgency_body">No hay un único resultado garantizado. Guardar los hechos hoy ayuda a documentar lo ocurrido.</string>
+    <string name="chat_prepare_petition">Preparar derecho de petición</string>
+    <string name="chat_start_here">Puedes empezar por aquí</string>
+    <string name="chat_suggestion_ticket">Recibí un comparendo</string>
+    <string name="chat_suggestion_other">Otro problema</string>
+    <string name="chat_card_what_to_do">Qué puedes hacer</string>
+    <string name="chat_what_to_do_1">Anota hora, punto exacto y rasgos de identificación.</string>
+    <string name="chat_what_to_do_2">Reúne fotos, recibos o contactos de testigos.</string>
+    <string name="chat_what_to_do_3">Solicita acta e inventario por escrito.</string>
+    <string name="chat_source_title">Fuente para verificar</string>
+    <string name="chat_source_body">Ley 1801 de 2016. Para la petición: Ley 1755 de 2015.</string>
+    <string name="chat_reply_2">Entiendo. Si no te dieron una razón clara, es importante anotar qué dijeron y cómo se identificaron.</string>
+    <string name="chat_card_write_down">Anota esto</string>
+    <string name="chat_write_down_1">Hora y punto exacto de la Av. Jiménez.</string>
+    <string name="chat_write_down_2">Rasgos de identificación de los funcionarios.</string>
+    <string name="chat_write_down_3">Qué dijeron y qué retiraron.</string>
+    <string name="chat_document_title">Recuerda documentar</string>
+    <string name="chat_document_body">Cuanto antes guardes los detalles, más fácil será preparar la petición o buscar el comparendo.</string>
+    <string name="chat_before_title">Antes de continuar</string>
+    <string name="chat_before_body">Si te dieron un número, un comparendo o una orden, compártelo para orientar mejor la petición.</string>
+    <!-- TODO revisar copy: borrar chat, errores y dictado no están en el Figma -->
+    <string name="chat_delete">Borrar chat</string>
+    <string name="chat_delete_title">¿Borrar esta conversación?</string>
+    <string name="chat_delete_body">Se borrarán tus mensajes de este teléfono y no podrás recuperarlos.</string>
+    <string name="chat_delete_confirm">Borrar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="chat_send_failed_title">No pudimos enviar tu mensaje</string>
+    <string name="chat_limit_title">Haki llegó a su límite de hoy</string>
+    <string name="chat_limit_body">La versión de prueba tiene un número de mensajes por día. Tu mensaje sigue aquí: vuelve a intentarlo más tarde.</string>
+    <string name="chat_send_failed_body">Revisa tu conexión. Tu mensaje sigue aquí para enviarlo de nuevo.</string>
+    <string name="chat_dictation_prompt">Cuéntale a Haki qué pasó</string>
+    <string name="chat_dictation_unavailable">Este teléfono no tiene dictado por voz disponible. Puedes escribir tu mensaje.</string>
+
+    <!-- 12 a 16 · Nueva petición -->
+    <string name="petition_title">Nueva petición</string>
+    <string name="petition_step1_question">¿Qué quieres pedir?</string>
+    <string name="petition_goal_record">Que me entreguen el acta e inventario</string>
+    <string name="petition_goal_record_hint">Si te quitaron mercancía y no te dieron el acta</string>
+    <string name="petition_goal_return">Que devuelvan mi mercancía</string>
+    <string name="petition_guest_title">Estás usando Haki como invitado</string>
+    <string name="petition_guest_body">Puedes seguir sin bloqueo. Para guardar o generar este caso te explicaremos cómo crear una cuenta.</string>
+    <string name="petition_entity_title">Secretaría Distrital de Gobierno</string>
+    <string name="petition_entity_body">Podemos ajustarla si identificas otra autoridad.</string>
+    <string name="petition_attach_photo">Adjuntar foto</string>
+    <string name="petition_download_pdf">Descargar PDF</string>
+    <string name="petition_share">Compartir</string>
+    <string name="petition_response_time_title">Respuesta en 15 días hábiles</string>
+    <string name="petition_response_time_body">Es el plazo general de la Ley 1755 de 2015 (art. 14). Si pides documentos o información, son 10 días; si es una consulta, 30.</string>
+    <string name="field_date">Fecha</string>
+    <string name="cd_save_draft">Guardar borrador</string>
+    <string name="petition_step1_intro">Elige la opción más cercana. Podrás cambiarla antes de generar el documento.</string>
+    <string name="petition_goal_explain">Que expliquen el procedimiento</string>
+    <string name="petition_goal_not_sure">No sé cuál; ayúdame a elegir</string>
+    <string name="petition_suggested_entity">Entidad sugerida</string>
+    <string name="petition_step2_question">Cuéntanos los hechos</string>
+    <string name="field_time">Hora aproximada</string>
+    <string name="field_place">Lugar</string>
+    <string name="field_place_placeholder">Ej. Av. Jiménez con carrera 7, Bogotá</string>
+    <string name="field_authority">¿Qué autoridad intervino?</string>
+    <string name="field_goods">Mercancía retirada</string>
+    <string name="field_goods_placeholder">Ej. dulces, cigarrillos y una bandeja</string>
+    <string name="petition_no_record">No me dieron acta</string>
+    <string name="petition_witnesses">Sí hubo testigos</string>
+    <plurals name="petition_witness_count">
+        <item quantity="one">%1$d persona</item>
+        <item quantity="many">%1$d personas</item>
+        <item quantity="other">%1$d personas</item>
+    </plurals>
+    <string name="cd_witness_less">Menos testigos</string>
+    <string name="cd_witness_more">Más testigos</string>
+    <string name="petition_evidence">Evidencias</string>
+    <string name="petition_optional">Opcional</string>
+    <string name="cd_remove_photo">Quitar foto %1$d</string>
+    <string name="petition_review_answers">Revisar mis respuestas</string>
+    <string name="petition_step3_question">Revisa antes de seguir</string>
+    <string name="petition_facts">Hechos</string>
+    <string name="petition_edit">Editar</string>
+    <string name="petition_facts_note">Redactado en primera persona, sin agregar datos.</string>
+    <string name="petition_entity">Entidad</string>
+    <string name="petition_change">Cambiar</string>
+    <string name="petition_request_line">Solicitud: %1$s.</string>
+    <string name="petition_last_word_title">Tú tienes la última palabra</string>
+    <string name="petition_last_word_body">Revisa nombres y fechas. Haki no promete una decisión favorable.</string>
+    <string name="petition_confirm_facts">Confirmar hechos</string>
+    <string name="petition_step4_question">Contacto y envío</string>
+    <string name="field_petition_name">Nombre para la petición</string>
+    <string name="field_petition_name_placeholder">Ej. María R.</string>
+    <string name="petition_reply_by">Recibir respuesta por</string>
+    <string name="channel_email">Correo</string>
+    <string name="channel_whatsapp">WhatsApp</string>
+    <string name="channel_address">Dirección física</string>
+    <string name="field_reply_email">Correo</string>
+    <string name="petition_preview">Vista previa</string>
+    <string name="petition_authorize_title">Autorizo generar el documento con estos datos</string>
+    <string name="petition_authorize_body">Podré descargarlo y decidir cómo radicarlo.</string>
+    <string name="petition_generate">Generar mi documento</string>
+    <string name="document_ready_title">Documento listo</string>
+    <string name="document_ready_heading">Tu petición está lista</string>
+    <string name="document_ready_body">Revísala antes de entregarla.</string>
+    <string name="document_internal_number">Número interno · %1$s</string>
+    <string name="document_how_to_file">Cómo radicar</string>
+    <string name="document_online_title">En línea</string>
+    <string name="document_online_body">Envía el PDF por el canal de radicación o el correo de atención de la entidad, y guarda el número de radicado.</string>
+    <string name="document_in_person_title">Presencial</string>
+    <string name="document_in_person_body">Lleva dos copias. Pide que sellen una para ti con fecha y número.</string>
+    <string name="document_save_case">Guardar caso</string>
+    <string name="document_disclaimer">Haki no envía el documento por ti ni garantiza una respuesta favorable.</string>
+
+    <!-- TODO revisar copy: textos de la petición que el Figma no trae -->
+    <string name="field_reply_whatsapp">Número de WhatsApp</string>
+    <string name="field_reply_address">Dirección</string>
+    <!-- En direcciones colombianas va guion ("5-20"), no raya. -->
+    <string name="field_reply_address_placeholder" tools:ignore="TypographyDashes">Ej. Calle 12 # 5-20, Bogotá</string>
+    <string name="field_date_placeholder">Elige la fecha</string>
+    <string name="field_time_placeholder">Elige la hora</string>
+    <string name="field_authority_placeholder">Elige una opción</string>
+    <string name="error_date_required">Elige la fecha en que ocurrió.</string>
+    <string name="error_place_required">Escribe dónde ocurrió.</string>
+    <string name="error_authority_required">Elige qué autoridad intervino.</string>
+    <string name="error_reply_address_required">Escribe la dirección donde quieres recibir la respuesta.</string>
+    <string name="error_authorize_required">Para generar el documento necesitas autorizarlo.</string>
+    <string name="petition_draft_saved">Guardamos tu borrador. Lo encontrarás en Mis casos.</string>
+    <string name="petition_generate_failed_title">No pudimos generar el documento</string>
+    <string name="petition_generate_failed_body">Inténtalo de nuevo. Tus respuestas siguen guardadas en esta pantalla.</string>
+    <string name="document_download_done">Guardamos el PDF donde elegiste.</string>
+    <string name="document_download_failed">No pudimos guardar el PDF. Inténtalo de nuevo.</string>
+    <string name="document_share_chooser">Compartir petición</string>
+    <string name="choose_authority_title">¿Qué autoridad intervino?</string>
+    <string name="choose_entity_title">¿A qué entidad va dirigida?</string>
+    <string name="action_accept">Aceptar</string>
+    <string name="account_prompt_title">Guarda tu caso con una cuenta</string>
+    <string name="account_prompt_body">Con una cuenta puedes guardar tus casos y recibir avisos. Tu documento ya está listo y puedes descargarlo sin cuenta.</string>
+    <string name="account_prompt_not_now">Ahora no</string>
+
+    <!-- TODO revisar copy (listas provisionales, deben validarse) -->
+    <string name="authority_police">Agentes de la Policía</string>
+    <string name="authority_local_mayor">Funcionarios de la Alcaldía Local</string>
+    <string name="authority_district">Funcionarios del Distrito (espacio público)</string>
+    <string name="authority_other">Otra / no sé</string>
+    <string name="authority_police_phrase">agentes de la Policía</string>
+    <string name="authority_local_mayor_phrase">funcionarios de la Alcaldía Local</string>
+    <string name="authority_district_phrase">funcionarios del Distrito</string>
+    <string name="authority_other_phrase">funcionarios de una autoridad</string>
+    <string name="entity_government">Secretaría Distrital de Gobierno</string>
+    <string name="entity_government_short">Secretaría de Gobierno</string>
+    <string name="entity_police">Policía Metropolitana de Bogotá</string>
+    <string name="entity_police_short">Policía Metropolitana</string>
+    <string name="entity_local_mayor">Alcaldía Local de Santa Fe</string>
+    <string name="entity_local_mayor_short">Alcaldía Local de Santa Fe</string>
+    <string name="request_record">copia del acta e inventario del procedimiento</string>
+    <string name="request_record_short">solicitud de acta e inventario</string>
+    <string name="request_return">devolución de la mercancía retirada</string>
+    <string name="request_return_short">solicitud de devolución</string>
+    <string name="request_explain">explicación del procedimiento realizado y su fundamento</string>
+    <string name="request_explain_short">solicitud de explicación</string>
+
+    <!-- Relato de hechos del paso 3 (sigue el ejemplo del Figma). TODO revisar copy -->
+    <string name="facts_when_where_time">El %1$s, hacia las %2$s, en %3$s,</string>
+    <string name="facts_when_where">El %1$s, en %2$s,</string>
+    <string name="facts_goods">%1$s retiraron %2$s de mi puesto.</string>
+    <string name="facts_no_goods">%1$s intervinieron en mi puesto.</string>
+    <string name="facts_no_record">No me entregaron acta ni inventario.</string>
+    <plurals name="facts_witnesses">
+        <item quantity="one">Una persona presenció lo ocurrido.</item>
+        <item quantity="many">%1$d personas presenciaron lo ocurrido.</item>
+        <item quantity="other">%1$d personas presenciaron lo ocurrido.</item>
+    </plurals>
+    <string name="preview_summary">Petición a %1$s · %2$s · %3$s.</string>
+    <plurals name="preview_annexes">
+        <item quantity="one">%1$d anexo</item>
+        <item quantity="many">%1$d anexos</item>
+        <item quantity="other">%1$d anexos</item>
+    </plurals>
+    <string name="preview_one_page">sin anexos</string>
+
+    <!--
+    Plantilla del PDF. Sigue la estructura del modelo de derecho de petición entregado por el equipo
+    legal (encabezado, asunto, HECHOS, PETICIONES, FUNDAMENTOS JURÍDICOS, ANEXOS, NOTIFICACIONES y
+    firma). TODO: validación de un abogado antes de publicar.
+    -->
+    <string name="pdf_place_date">Bogotá D. C., %1$s</string>
+    <string name="pdf_addressee">Señores\n%1$s\nBogotá D. C.</string>
+    <string name="pdf_subject">ASUNTO: DERECHO DE PETICIÓN – SOLICITUD DE %1$s</string>
+    <string name="pdf_intro">Yo, %1$s, mayor de edad, %2$s, en calidad de PETICIONARIO(A), a través del presente escrito, amparado(a) en lo preceptuado en el artículo 23 de la Constitución Política, la Ley 1755 de 2015 y demás normas concordantes, de la manera más respetuosa elevo DERECHO DE PETICIÓN con base en los siguientes:</string>
+    <string name="pdf_facts_title">HECHOS</string>
+    <string name="pdf_requests_intro">En correspondencia a los hechos precitados, elevo las siguientes:</string>
+    <string name="pdf_requests_lead">De manera respetuosa solicito lo siguiente:</string>
+    <string name="pdf_request_title">PETICIONES</string>
+    <!-- Peticiones según lo que pide la persona (paso 1). -->
+    <string name="pdf_request_record_1">Que se me EXPIDA copia del acta, orden de policía o documento en que conste el procedimiento descrito en los hechos, con la medida aplicada y la norma en que se fundamentó.</string>
+    <string name="pdf_request_record_2">Que se me ENTREGUE copia del inventario de los bienes retirados, con su cantidad y estado.</string>
+    <string name="pdf_request_record_3">Que se me INFORME dónde se encuentran los bienes retirados y cuál es el trámite para reclamarlos.</string>
+    <string name="pdf_request_return_1">Que se me DEVUELVAN los bienes retirados en el procedimiento descrito en los hechos.</string>
+    <string name="pdf_request_return_2">Que se me INFORME de manera clara, completa y detallada dónde se encuentran los bienes, en qué estado y cuáles son el trámite y los requisitos para reclamarlos.</string>
+    <string name="pdf_request_return_3">Que se me EXPIDA copia del acta e inventario del procedimiento.</string>
+    <string name="pdf_request_explain_1">Que se me INFORME de manera clara, completa y detallada el motivo del procedimiento, el comportamiento que se me atribuye y la norma aplicada.</string>
+    <string name="pdf_request_explain_2">Que se me INDIQUE qué medida se adoptó, qué recursos proceden contra ella, ante quién y en qué plazo.</string>
+    <string name="pdf_request_explain_3">Que se me EXPIDA copia de los documentos que se hayan levantado durante el procedimiento.</string>
+    <string name="pdf_basis_title">FUNDAMENTOS JURÍDICOS</string>
+    <string name="pdf_basis_petition_title">Sobre el derecho de petición (art. 23 C.P. y Ley 1755 de 2015)</string>
+    <string name="pdf_basis_petition_1">El artículo 23 de la Constitución Política consagra como fundamental el derecho de petición, al señalar que “toda persona tiene derecho a presentar peticiones respetuosas a las autoridades por motivos de interés general o particular y a obtener pronta resolución”. Así mismo, el artículo 74 garantiza a todas las personas el derecho a acceder a los documentos públicos, salvo los casos que establezca la ley.</string>
+    <string name="pdf_basis_petition_2">La Corte Constitucional, en la sentencia T-172 de 2013, señaló que este derecho obliga a las entidades a responder de manera oportuna, suficiente, efectiva y congruente, y que la respuesta debe: 1) ser pronta y oportuna; 2) resolver de fondo, de manera clara, precisa y congruente lo planteado; y 3) ser puesta en conocimiento del peticionario. Faltar a alguna de estas características vulnera esta garantía constitucional.</string>
+    <string name="pdf_basis_petition_3">El artículo 14 de la Ley 1755 de 2015 establece que, salvo norma legal especial, toda petición deberá resolverse dentro de los quince (15) días siguientes a su recepción, y que las peticiones de documentos y de información deberán resolverse dentro de los diez (10) días siguientes.</string>
+    <string name="pdf_basis_process_title">Sobre el debido proceso en los procedimientos de policía</string>
+    <string name="pdf_basis_process_1">El artículo 29 de la Constitución Política dispone que el debido proceso se aplica a toda clase de actuaciones judiciales y administrativas. En concordancia, el artículo 8 de la Ley 1801 de 2016 (Código Nacional de Seguridad y Convivencia Ciudadana) incluye entre sus principios el respeto a la dignidad humana, el debido proceso y la proporcionalidad y razonabilidad de las medidas, y su artículo 222 regula el proceso verbal inmediato, en el que el presunto infractor puede ser escuchado e interponer recurso de apelación contra la medida.</string>
+    <string name="pdf_basis_vendors_title">Sobre los derechos de los vendedores informales</string>
+    <string name="pdf_basis_vendors_1">El artículo 25 de la Constitución Política protege el trabajo en todas sus modalidades. La Ley 1988 de 2019, reglamentada por el Decreto 801 de 2022, establece los lineamientos de la política pública de los vendedores informales, con el fin de garantizar sus derechos a la dignidad humana, al mínimo vital, al trabajo y a la convivencia en el espacio público.</string>
+    <string name="pdf_annexes_title">ANEXOS</string>
+    <string name="pdf_annexes_intro">Para acreditar los hechos y el contexto de la solicitud, me permito anexar:</string>
+    <string name="pdf_annex_item">Fotografía %1$d del lugar o de los hechos.</string>
+    <string name="pdf_notify_title">NOTIFICACIONES</string>
+    <string name="pdf_notify_body">Agradezco enviar la respuesta correspondiente por %1$s: %2$s. Así mismo, informo mi número telefónico de contacto: %3$s.</string>
+    <string name="pdf_signature">Agradeciendo de antemano la atención y diligencia brindada a la presente solicitud,</string>
+    <string name="pdf_signature_line">____________________________________</string>
+    <string name="pdf_signature_id">C.C. No. ____________________ de ______________</string>
+    <string name="pdf_signature_phone">Teléfono: %1$s</string>
+    <string name="pdf_signature_email">Correo electrónico: %1$s</string>
+    <!-- Petición libre (modelo Tax Express). TODO revisar copy -->
+    <string name="petition_goal_free">Otra petición (la escribo yo)</string>
+    <string name="petition_goal_free_hint">A cualquier entidad pública o empresa privada, con tus propios hechos y peticiones.</string>
+    <string name="petition_free_step2_question">Cuéntanos tu caso</string>
+    <string name="petition_free_addressee">¿A quién va dirigida?</string>
+    <string name="field_free_entity">Entidad o empresa</string>
+    <string name="field_free_entity_placeholder">Ej.: Tax Express S.A.</string>
+    <string name="petition_entity_public">Entidad pública</string>
+    <string name="petition_entity_private">Empresa privada</string>
+    <string name="petition_free_intro">Escribe con tus palabras. Haki lo ordena con la estructura de un derecho de petición: hechos, peticiones, fundamentos, anexos y notificaciones.</string>
+    <string name="field_free_subject">¿Qué solicitas, en pocas palabras?</string>
+    <string name="field_free_subject_placeholder">Ej.: información sobre cupo de taxi</string>
+    <string name="field_free_subject_helper">Va en el asunto: “Derecho de petición – solicitud de …”.</string>
+    <string name="field_free_fact">Hecho %1$d</string>
+    <string name="field_free_fact_placeholder">Qué pasó, cuándo y dónde. Un hecho por renglón.</string>
+    <string name="petition_free_add_fact">Agregar otro hecho</string>
+    <string name="cd_remove_fact">Quitar el hecho %1$d</string>
+    <string name="field_free_request">Petición %1$d</string>
+    <string name="field_free_request_placeholder">Ej.: Que se me INFORME si…</string>
+    <string name="petition_free_add_request">Agregar otra petición</string>
+    <string name="cd_remove_request">Quitar la petición %1$d</string>
+    <string name="petition_free_topics">Temas de tu caso</string>
+    <string name="petition_free_topics_body">El derecho de petición siempre va en los fundamentos. Elige los temas que apliquen para agregar la norma que los respalda.</string>
+    <string name="field_free_annex">Anexo %1$d</string>
+    <string name="field_free_annex_placeholder">Ej.: Copia del registro civil de nacimiento</string>
+    <string name="petition_free_add_annex">Agregar un documento anexo</string>
+    <string name="cd_remove_annex">Quitar el anexo %1$d</string>
+    <string name="petition_free_requests_review">Peticiones</string>
+    <string name="petition_identity">Documento de identidad</string>
+    <string name="field_id_number">Número</string>
+    <string name="field_id_city">Expedido en</string>
+    <string name="field_id_city_placeholder">Ej.: Bogotá D.C.</string>
+    <string name="field_on_behalf">¿Actúas también en nombre de alguien?</string>
+    <string name="field_on_behalf_placeholder">Ej.: mi hija menor de edad V.M.L.</string>
+    <string name="field_on_behalf_helper">Opcional. Si lo dejas vacío, la petición dice “actuando en nombre propio”.</string>
+    <string name="field_on_behalf_helper_tutela">Opcional. Si lo dejas vacío, la tutela dice “actuando en nombre propio”. Puedes presentarla por otra persona si ella no puede hacerlo por sí misma.</string>
+    <string name="topic_police">Procedimiento de policía</string>
+    <string name="topic_vendors">Vendedores informales</string>
+    <string name="topic_work">Trabajo</string>
+    <string name="topic_children">Niños, niñas y alimentos</string>
+    <string name="topic_data">Mis datos personales</string>
+    <string name="topic_migrants">Personas migrantes</string>
+    <string name="error_entity_required">Escribe a quién va dirigida la petición.</string>
+    <string name="error_subject_required">Escribe en pocas palabras qué solicitas.</string>
+    <string name="error_facts_required">Escribe al menos un hecho.</string>
+    <string name="error_requests_required">Escribe al menos una petición.</string>
+    <string name="request_free_short">solicitud de %1$s</string>
+    <string name="id_type_cc">cédula de ciudadanía</string>
+    <string name="id_type_ce">cédula de extranjería</string>
+    <string name="id_type_ppt">Permiso por Protección Temporal</string>
+    <string name="id_type_passport">pasaporte</string>
+    <string name="id_type_cc_short">C.C.</string>
+    <string name="id_type_ce_short">C.E.</string>
+    <string name="id_type_ppt_short">PPT</string>
+    <string name="id_type_passport_short">Pasaporte</string>
+    <string name="pdf_identity_blank">identificado(a) como aparece al pie de mi firma</string>
+    <string name="pdf_identity">identificado(a) con %1$s No. %2$s</string>
+    <string name="pdf_identity_city">identificado(a) con %1$s No. %2$s expedida en %3$s</string>
+    <string name="pdf_acting_self">actuando en nombre propio</string>
+    <string name="pdf_acting_behalf">actuando en nombre propio y en representación de %1$s</string>
+    <string name="pdf_signature_id_filled">%1$s No. %2$s</string>
+    <string name="pdf_signature_id_city">%1$s No. %2$s de %3$s</string>
+    <string name="pdf_basis_petition_private_title">Sobre el derecho de petición ante organizaciones privadas (art. 23 C.P. y Ley 1755 de 2015)</string>
+    <string name="pdf_basis_petition_private">El mismo artículo 23 dispone que el legislador podrá reglamentar su ejercicio ante organizaciones privadas para garantizar los derechos fundamentales. En desarrollo de lo anterior, el artículo 32 de la Ley 1755 de 2015 establece que toda persona podrá ejercer el derecho de petición para garantizar sus derechos fundamentales ante organizaciones privadas, tales como sociedades, corporaciones, fundaciones, asociaciones, cooperativas o instituciones financieras, y que estas solo podrán invocar la reserva de la información solicitada en los casos expresamente establecidos en la Constitución Política y la ley.</string>
+    <string name="pdf_basis_work_title">Sobre los derechos laborales</string>
+    <string name="pdf_basis_work_1">El artículo 25 de la Constitución Política dispone que el trabajo goza, en todas sus modalidades, de la especial protección del Estado, y que toda persona tiene derecho a un trabajo en condiciones dignas y justas. El artículo 53 consagra como principios mínimos, entre otros, la remuneración mínima vital y móvil y la irrenunciabilidad a los beneficios mínimos establecidos en normas laborales. A su vez, el artículo 24 del Código Sustantivo del Trabajo presume que toda relación de trabajo personal está regida por un contrato de trabajo.</string>
+    <string name="pdf_basis_children_title">Prevalencia de los derechos de los niños, niñas y adolescentes</string>
+    <string name="pdf_basis_children_1">El artículo 44 de la Constitución Política establece como derechos fundamentales de los niños, entre otros, la vida, la integridad física, la salud, la alimentación equilibrada y tener una familia; dispone que la familia, la sociedad y el Estado tienen la obligación de asistirlos y protegerlos, que cualquier persona puede exigir de la autoridad competente su cumplimiento, y que los derechos de los niños prevalecen sobre los derechos de los demás.</string>
+    <string name="pdf_basis_data_title">Sobre el acceso a la información y el hábeas data</string>
+    <string name="pdf_basis_data_1">El artículo 15 de la Constitución Política consagra el derecho de todas las personas a conocer, actualizar y rectificar las informaciones que se hayan recogido sobre ellas en bancos de datos y en archivos de entidades públicas y privadas. Así mismo, el artículo 74 garantiza el derecho a acceder a los documentos públicos, salvo los casos que establezca la ley.</string>
+    <string name="pdf_basis_migrants_title">Sobre la igualdad y los derechos de las personas extranjeras</string>
+    <string name="pdf_basis_migrants_1">El artículo 13 de la Constitución Política dispone que todas las personas recibirán la misma protección y trato de las autoridades, sin ninguna discriminación por razones de origen nacional, entre otras. El artículo 100 establece que los extranjeros disfrutarán en Colombia de los mismos derechos civiles que se conceden a los colombianos y gozarán de las garantías concedidas a los nacionales, salvo las limitaciones que establezcan la Constitución o la ley.</string>
+    <string name="pdf_annex_title">Anexo %1$d</string>
+    <string name="pdf_footer">Documento preparado con Haki (%1$s). Haki no envía este documento ni garantiza una respuesta favorable.</string>
+
+    <!-- 17 a 19 · Casos -->
+    <string name="cases_title">Mis casos</string>
+    <string name="cases_subtitle">Plazos, documentos y respuestas</string>
+    <string name="cd_search_cases">Buscar en mis casos</string>
+    <string name="cases_search_label">Buscar</string>
+    <string name="cases_search_placeholder">Número o entidad</string>
+    <string name="cases_filter_all">Todos</string>
+    <string name="cases_filter_open">En curso</string>
+    <string name="cases_filter_answered">Respondidos</string>
+    <string name="cases_from_chat">Tus peticiones y tutelas</string>
+    <string name="case_title_free">Derecho de petición</string>
+    <string name="cases_answered">Respondidos</string>
+    <plurals name="cases_count">
+        <item quantity="one">%1$d caso</item>
+        <item quantity="many">%1$d casos</item>
+        <item quantity="other">%1$d casos</item>
+    </plurals>
+    <string name="case_received_on">Respuesta recibida el %1$s.</string>
+    <string name="cases_explain">Explicar respuestas</string>
+    <string name="case_title_record">Acta e inventario de mercancía</string>
+    <string name="case_title_explain">Solicitud de explicación del procedimiento</string>
+    <string name="add_response_title">Agregar respuesta</string>
+    <string name="add_response_subtitle">Caso %1$s</string>
+    <string name="add_response_subtitle_external">Sube la carta, correo o PDF que te enviaron</string>
+    <string name="add_response_limit_title">Haki llegó a su límite de hoy</string>
+    <string name="add_response_limit_body">La versión de prueba tiene un número de consultas por día. Tu respuesta quedó guardada: inténtalo mañana.</string>
+    <string name="case_title_external">Respuesta de una entidad</string>
+    <string name="case_entity_external">Petición hecha por fuera de Haki</string>
+    <string name="review_response_title">Revisar una respuesta</string>
+    <string name="review_response_body">¿Te respondieron una petición? Sube la carta o el PDF y Haki te la explica, aunque no la hayas hecho aquí.</string>
+    <string name="add_response_intro">Sube lo que recibiste de la entidad. Puede ser una foto, un PDF o el texto copiado.</string>
+    <string name="add_response_file_section">Archivo o foto</string>
+    <string name="add_response_upload_glyph">▧</string>
+    <string name="add_response_upload_title">Fotografía o sube la respuesta</string>
+    <string name="add_response_camera">Usar cámara</string>
+    <string name="add_response_file">Subir archivo</string>
+    <string name="add_response_text_section">O pega el texto</string>
+    <string name="field_response_text">Texto de la respuesta</string>
+    <string name="field_response_text_placeholder">Pega aquí el contenido que recibiste…</string>
+    <string name="field_response_date">Fecha en que la recibiste</string>
+    <string name="add_response_check_title">Antes de continuar</string>
+    <string name="add_response_check_body">Revisa que el texto y las fotos sean legibles. Puedes ocultar datos que no quieras compartir.</string>
+    <plurals name="add_response_pages_ready">
+        <item quantity="one">✓ %1$d página lista para analizar</item>
+        <item quantity="many">✓ %1$d páginas listas para analizar</item>
+        <item quantity="other">✓ %1$d páginas listas para analizar</item>
+    </plurals>
+    <string name="add_response_understand">Ayúdame a entenderla</string>
+    <string name="explained_title">Respuesta explicada</string>
+    <string name="explained_subtitle">En palabras sencillas</string>
+    <string name="explained_case_answered">Caso respondido</string>
+    <string name="explained_summary_title">En resumen</string>
+    <string name="explained_decided">Qué decidió</string>
+    <string name="explained_next">Qué puedes hacer ahora</string>
+    <!-- Explicación de ejemplo del Figma (la entrega el backend simulado) -->
+    <string name="explained_summary">La entidad encontró el procedimiento y permite pedir copia del acta. No ordenó devolución inmediata.</string>
+    <string name="explained_decision1_title">Reconoce que hubo procedimiento</string>
+    <string name="explained_decision1_body">La respuesta menciona fecha y unidad responsable.</string>
+    <string name="explained_decision2_title">Ofrece copia del acta</string>
+    <string name="explained_decision2_body">Debes pedirla por el canal indicado.</string>
+    <string name="explained_step1">Pedir la copia con tu radicado.</string>
+    <string name="explained_step2">Revisar inventario y mercancía.</string>
+    <string name="explained_step3">Buscar ayuda si falta información.</string>
+    <string name="explained_deadline_title">Tienes 10 días para actuar</string>
+    <string name="explained_deadline_body">Confirma desde qué fecha empieza a contar el plazo.</string>
+    <!-- TODO revisar copy: textos de casos que el Figma no trae -->
+    <string name="case_title_return">Devolución de mercancía</string>
+    <string name="case_draft">Borrador</string>
+    <string name="cases_empty">Aún no tienes casos. Cuando prepares una petición o una tutela con Haki aparecerá aquí.</string>
+    <string name="cases_empty_guest">Aún no tienes casos. Para guardarlos necesitas una cuenta; puedes usar Haki sin ella.</string>
+    <string name="cases_no_results">No encontramos casos con esa búsqueda o filtro.</string>
+    <string name="add_response_text_ready">✓ Texto listo para analizar</string>
+    <string name="add_response_page">Página %1$d</string>
+    <string name="cd_remove_page">Quitar página %1$d</string>
+    <string name="add_response_failed_title">No pudimos analizar la respuesta</string>
+    <string name="add_response_failed_body">Inténtalo de nuevo. Lo que subiste sigue aquí.</string>
+    <string name="case_not_found">No encontramos este caso.</string>
+    <string name="cases_new_petition_title">Nueva petición</string>
+    <string name="cases_new_petition_body">Escribe un derecho de petición desde cero, para cualquier entidad o empresa.</string>
+    <string name="case_detail_title">Tu caso</string>
+    <string name="case_status_open">Enviada</string>
+    <string name="case_created_on">Creado el %1$s</string>
+    <string name="case_document_title">Tu documento</string>
+    <string name="case_document_body">Puedes descargar o compartir otra vez el PDF de tu petición.</string>
+    <string name="case_document_failed">No pudimos preparar el PDF. Vuelve a abrir el caso.</string>
+    <string name="case_response_title">Respuesta de la entidad</string>
+    <string name="case_response_pending">Aún no explicamos esta respuesta.</string>
+    <string name="case_resume_draft">Continuar la petición</string>
+    <string name="case_add_response">Agregar la respuesta</string>
+    <string name="case_view_explanation">Ver la respuesta explicada</string>
+    <string name="case_delete_response">Borrar la respuesta</string>
+    <string name="case_delete_response_title">¿Borrar la respuesta?</string>
+    <string name="case_delete_response_body">Se borrarán la respuesta y su explicación. Tu petición seguirá guardada.</string>
+    <string name="case_response_deleted">Borramos la respuesta.</string>
+    <string name="case_delete_petition">Borrar la petición</string>
+    <string name="case_delete_draft">Borrar el borrador</string>
+    <string name="case_delete_title">¿Borrar este caso?</string>
+    <string name="case_delete_body">Se borrarán la petición y su respuesta, si la tiene, en todos tus dispositivos. No podrás recuperarlos.</string>
+    <string name="case_delete_external_title">¿Borrar esta respuesta?</string>
+    <string name="case_delete_external_body">Se borrarán la respuesta y su explicación en todos tus dispositivos. No podrás recuperarlas.</string>
+    <string name="case_delete_confirm">Borrar</string>
+    <string name="case_status_answered">Respondido</string>
+    <string name="case_reading_alert_title">Alerta de lectura</string>
+    <string name="case_reading_alert_body">Compara este resumen con el documento original.</string>
+
+    <!-- 20 · Perfil -->
+    <string name="profile_title">Perfil y ajustes</string>
+    <string name="profile_guest_mode">Modo invitado</string>
+    <string name="profile_guest_body">Consulta y chatea. Crea cuenta para guardar casos.</string>
+    <string name="profile_create_or_sign_in">Crear cuenta o iniciar sesión →</string>
+    <string name="profile_accessibility">Accesibilidad</string>
+    <string name="profile_text_size">Tamaño de texto</string>
+    <string name="profile_text_size_body">Ajusta el tamaño para leer con mayor comodidad.</string>
+    <string name="text_size_small">Pequeño</string>
+    <string name="text_size_medium">Mediano</string>
+    <string name="text_size_large">Grande</string>
+    <string name="text_size_extra_large">Muy grande</string>
+    <string name="profile_privacy_help">Privacidad y ayuda</string>
+    <string name="profile_privacy">Privacidad y mis datos</string>
+    <string name="profile_privacy_body">Revisa cómo usamos tu información.</string>
+    <string name="profile_clear_history">Borrar historial</string>
+    <string name="profile_clear_history_body">Esta acción elimina tus búsquedas y casos guardados.</string>
+    <string name="profile_help_line_title">Línea de ayuda distrital</string>
+    <string name="profile_help_line_body">Línea 195 · orientación ciudadana</string>
+    <string name="profile_important_title">Importante</string>
+    <string name="profile_important_body">Haki orienta, pero no reemplaza a un abogado. En una emergencia llama al 123.</string>
+    <!-- TODO revisar copy -->
+    <string name="profile_user_fallback">Tu cuenta</string>
+    <string name="profile_user_body">Tus casos quedan guardados en tu cuenta.</string>
+    <string name="profile_sign_out">Cerrar sesión</string>
+    <string name="sign_up_exists_title">Este correo ya tiene cuenta</string>
+    <string name="sign_up_exists_body">Entra con Iniciar sesión usando ese correo. Si no recuerdas la contraseña, puedes recuperarla.</string>
+    <string name="profile_photo_title">Foto de perfil</string>
+    <string name="profile_photo_gallery">Elegir de la galería</string>
+    <string name="profile_photo_camera">Tomar foto</string>
+    <string name="profile_photo_remove">Quitar foto</string>
+    <string name="profile_photo_change">Cambiar foto de perfil</string>
+    <!-- Inicio: más contenido bajo las situaciones -->
+    <string name="home_continue_title">Tu última consulta</string>
+    <string name="home_continue_action">Seguir con Haki</string>
+    <string name="home_tip_title">Dato útil</string>
+    <string name="home_tip_1">Un derecho de petición se debe responder en 15 días hábiles (Ley 1755 de 2015). Si no te responden, puedes insistir o pedir ayuda.</string>
+    <string name="home_tip_2">Si te retienen mercancía, pide el documento donde quede escrito qué se llevaron. Sin ese papel es más difícil recuperarla.</string>
+    <string name="home_tip_3">Guarda fotos, recibos y el nombre de testigos de lo que pasó: sirven como prueba si presentas un reclamo.</string>
+    <string name="home_tip_4">Puedes pedirle al policía que te atiende su nombre y número de placa, y anotarlos con la hora y el lugar.</string>
+    <string name="home_tip_5">Si no estás de acuerdo con una orden de comparendo, puedes acudir a la inspección de policía. Hazlo pronto: los plazos son cortos.</string>
+    <string name="home_emergency_title">¿Estás en peligro?</string>
+    <string name="home_emergency_body">Llama a la Línea 123. Es gratis y atiende las 24 horas.</string>
+    <string name="home_emergency_action">Llamar al 123</string>
+    <string name="profile_photo_add">Agregar foto</string>
+    <string name="profile_photo_edit">Cambiar foto</string>
+    <string name="profile_photo_sheet_body">Se ve en tu perfil y en Inicio. Solo tú puedes verla.</string>
+    <string name="profile_photo_saving">Guardando tu foto…</string>
+    <string name="profile_guest_cta">Crear cuenta o iniciar sesión</string>
+    <string name="profile_photo_failed">No pudimos usar esa imagen. Prueba con otra foto.</string>
+    <string name="profile_help_line_action">Llamar a la Línea 195</string>
+    <string name="clear_history_title">¿Borrar tu historial?</string>
+    <string name="clear_history_body">Se borrarán tus conversaciones, casos guardados y borradores de este teléfono. No podrás recuperarlos.</string>
+    <string name="clear_history_confirm">Borrar historial</string>
+    <string name="clear_history_done">Borramos tu historial.</string>
+    <!-- TODO revisar copy (contenido legal provisional, debe validarlo un abogado) -->
+    <string name="privacy_title">Privacidad y mis datos</string>
+    <string name="privacy_body">Haki guarda en este teléfono tus conversaciones, borradores y casos para que puedas retomarlos.
+
+Si creas una cuenta, guardamos tu nombre, tu teléfono y, si lo das, tu documento, solo para identificar tus casos y avisarte de cambios.
+
+No vendemos tus datos ni los compartimos con autoridades. Tú decides cuándo descargar o enviar un documento.
+
+Puedes borrar todo en cualquier momento con “Borrar historial”.</string>
+    <string name="action_close">Cerrar</string>
+
+    <!--
+    Acción de tutela, a la par del derecho de petición. Estructura tomada de escritos de tutela
+    reales (Ref., HECHOS, DERECHOS VULNERADOS, PRETENSIONES, FUNDAMENTOS, PRUEBAS, JURAMENTO y
+    NOTIFICACIONES) y del art. 14 del Decreto 2591 de 1991. TODO: validación de un abogado antes de publicar.
+    -->
+    <string name="tutela_title">Nueva tutela</string>
+    <string name="tutela_generate">Generar mi tutela</string>
+    <string name="tutela_step1_question">¿Contra quién y por qué?</string>
+    <string name="tutela_step2_question">Cuéntale al juez qué pasó</string>
+    <string name="tutela_step4_question">Tus datos y notificaciones</string>
+    <string name="tutela_step1_intro">La tutela le pide a un juez que proteja de inmediato tus derechos fundamentales. No necesitas abogado y el juez decide en máximo 10 días.</string>
+    <string name="tutela_from_petition_notice_title">Tomamos los datos de tu petición %1$s</string>
+    <string name="tutela_from_petition_notice_body">Precargamos la entidad, los hechos, la orden de responder y la petición como prueba. Revisa y cambia lo que haga falta.</string>
+    <string name="tutela_defendant">¿Contra quién es la tutela?</string>
+    <string name="field_tutela_defendant">Entidad, empresa o persona</string>
+    <string name="field_tutela_defendant_placeholder">Ej.: Secretaría Distrital de Gobierno</string>
+    <string name="tutela_defendant_public">Autoridad pública</string>
+    <string name="tutela_defendant_private">Particular o empresa</string>
+    <string name="tutela_private_hint">Contra un particular procede si presta un servicio público (salud, educación, servicios públicos), si dependes de él, por ejemplo en el trabajo, o si estás indefenso frente a él.</string>
+    <string name="field_tutela_defendant_contact">Dirección o correo para notificarla</string>
+    <string name="field_tutela_defendant_contact_placeholder">Ej.: notificacionesjudiciales@entidad.gov.co</string>
+    <string name="field_tutela_defendant_contact_helper">Opcional. Suele estar en la página web de la entidad como correo de notificaciones judiciales.</string>
+    <string name="tutela_rights">¿Qué derechos te vulneran?</string>
+    <string name="tutela_rights_body">Elige uno o varios. Cada uno agrega al documento la norma que lo protege.</string>
+    <string name="tutela_court">Juez o tribunal</string>
+    <string name="field_tutela_court">A quién va dirigida</string>
+    <string name="field_tutela_court_helper">Si no lo sabes, déjalo así: la oficina de reparto asigna el juez. Si la tutela es contra un juzgado, va al superior de ese juzgado.</string>
+    <string name="tutela_court_default">Juez de tutela (reparto)</string>
+    <string name="tutela_step2_intro">Cuenta lo que pasó en orden: fechas, qué pediste o hiciste y qué hizo o dejó de hacer la entidad. Un hecho por renglón.</string>
+    <string name="tutela_check_date_title">Revisa la fecha de radicación</string>
+    <string name="tutela_check_date_body">Usamos la fecha en que generaste la petición. Cámbiala si la radicaste otro día y agrega el número de radicado si lo tienes.</string>
+    <string name="field_tutela_fact_placeholder">Qué pasó, cuándo y quién lo hizo.</string>
+    <string name="tutela_orders">Qué le pides al juez</string>
+    <string name="tutela_orders_body">Haki pide primero que proteja tus derechos. Escribe aquí qué quieres que le ordene a la entidad.</string>
+    <string name="field_tutela_order">Orden %1$d</string>
+    <string name="field_tutela_order_placeholder">Ej.: Que se ORDENE a la entidad responder de fondo mi petición en 48 horas.</string>
+    <string name="tutela_add_order">Agregar otra orden</string>
+    <string name="cd_remove_order">Quitar la orden %1$d</string>
+    <string name="tutela_measure">Medida provisional</string>
+    <string name="tutela_measure_body">Solo si no puedes esperar el fallo sin un daño grave, por ejemplo un tratamiento médico urgente o un desalojo a punto de ocurrir.</string>
+    <string name="field_tutela_measure">Qué necesitas mientras el juez decide</string>
+    <string name="field_tutela_measure_placeholder">Ej.: Que se me entregue el medicamento mientras se decide la tutela.</string>
+    <string name="tutela_evidence">Pruebas</string>
+    <string name="tutela_evidence_body">Lista los documentos que vas a adjuntar y agrega fotos si las tienes.</string>
+    <string name="field_tutela_evidence">Prueba %1$d</string>
+    <string name="field_tutela_evidence_placeholder">Ej.: Copia de la petición radicada</string>
+    <string name="cd_remove_evidence">Quitar la prueba %1$d</string>
+    <string name="tutela_add_evidence">Agregar una prueba</string>
+    <string name="tutela_review_parties">Juez, accionado y derechos</string>
+    <string name="tutela_review_against">Contra: %1$s.</string>
+    <string name="tutela_review_rights">Derechos: %1$s.</string>
+    <string name="tutela_review_protect_note">La primera pretensión la agrega Haki con los derechos que elegiste.</string>
+    <string name="tutela_last_word_body">Revisa nombres, fechas y lo que pides. Haki no promete una decisión favorable.</string>
+    <string name="tutela_step4_intro">El juzgado te notificará por el canal que elijas. Tu nombre completo y tu documento van en la tutela.</string>
+    <string name="field_tutela_name">Tu nombre completo</string>
+    <string name="tutela_notify_by">Notificaciones por</string>
+    <string name="tutela_sworn_title">Declaro bajo juramento que no he presentado otra tutela por estos mismos hechos y derechos</string>
+    <string name="tutela_sworn_body">La ley lo exige (art. 37 del Decreto 2591 de 1991). Si ya presentaste una, no presentes otra: busca orientación en un consultorio jurídico.</string>
+    <string name="error_defendant_required">Escribe contra quién presentas la tutela.</string>
+    <string name="error_rights_required">Elige al menos un derecho vulnerado.</string>
+    <string name="error_orders_required">Escribe al menos una orden que le pides al juez.</string>
+    <string name="error_sworn_required">Para presentar la tutela necesitas hacer esta declaración.</string>
+    <string name="list_last_separator">" y "</string>
+
+    <!-- Tutela · documento listo, casos y respuestas -->
+    <string name="document_ready_heading_tutela">Tu tutela está lista</string>
+    <string name="document_ready_body_tutela">Revísala y fírmala antes de radicarla.</string>
+    <string name="document_online_body_tutela">Envía el PDF firmado y tus pruebas al correo de la oficina judicial de reparto de tu ciudad o al servicio de tutela en línea de la Rama Judicial. Guarda el correo con el número de radicado.</string>
+    <string name="document_in_person_body_tutela">Lleva la tutela firmada y las pruebas a la oficina judicial de reparto, con una copia para ti. Pide que la sellen con fecha y número de radicado.</string>
+    <string name="tutela_response_time_title">El juez decide en máximo 10 días</string>
+    <string name="tutela_response_time_body">Lo dice el art. 86 de la Constitución. Si el fallo no te favorece, puedes impugnarlo dentro de los 3 días siguientes a la notificación (art. 31 del Decreto 2591 de 1991).</string>
+    <string name="tutela_sign_title">No necesitas abogado</string>
+    <string name="tutela_sign_body">La ley te permite presentarla directamente (art. 14 del Decreto 2591 de 1991). Fírmala y escribe tu número de documento si quedó en blanco.</string>
+    <string name="document_disclaimer_tutela">Haki no radica la tutela por ti ni garantiza una decisión favorable.</string>
+    <string name="document_share_chooser_tutela">Compartir tutela</string>
+    <string name="chat_prepare_tutela">Preparar acción de tutela</string>
+    <string name="guide_prepare_petition">Preparar mi petición</string>
+    <string name="guide_prepare_tutela">Preparar mi tutela</string>
+    <string name="law_tutela_decree">Decreto 2591 de 1991 · Acción de tutela</string>
+    <string name="cases_new_tutela_title">Nueva tutela</string>
+    <string name="cases_new_tutela_body">Pídele a un juez que proteja un derecho fundamental, por ejemplo si no te respondieron una petición.</string>
+    <string name="case_kind_tutela">Tutela</string>
+    <string name="case_title_tutela">Acción de tutela</string>
+    <string name="case_title_tutela_right">Tutela por %1$s</string>
+    <string name="case_entity_tutela">Contra %1$s</string>
+    <string name="case_entity_tutela_blank">Accionado por definir</string>
+    <string name="case_status_open_tutela">En trámite</string>
+    <string name="case_status_decided">Con decisión</string>
+    <string name="case_resume_tutela">Continuar la tutela</string>
+    <string name="case_add_decision">Agregar la decisión del juzgado</string>
+    <string name="case_view_decision">Ver la decisión explicada</string>
+    <string name="case_delete_decision">Borrar la decisión</string>
+    <string name="case_delete_tutela">Borrar la tutela</string>
+    <string name="case_delete_decision_title">¿Borrar la decisión?</string>
+    <string name="case_delete_decision_body">Se borrarán la decisión del juzgado y su explicación. Tu tutela seguirá guardada.</string>
+    <string name="case_delete_tutela_body">Se borrarán la tutela y la decisión del juzgado, si la tiene, en todos tus dispositivos. No podrás recuperarlas.</string>
+    <string name="case_document_body_tutela">Puedes descargar o compartir otra vez el PDF de tu tutela.</string>
+    <string name="case_decision_title">Decisión del juzgado</string>
+    <string name="case_tutela_deadline_title">El juez decide en máximo 10 días</string>
+    <string name="case_tutela_deadline_body">Cuentan desde que radicas la tutela (art. 86 de la Constitución). Si el fallo no te favorece, puedes impugnarlo dentro de los 3 días siguientes a la notificación; si te favorece y no lo cumplen, puedes pedirle al juez un incidente de desacato.</string>
+    <string name="case_related_petition_title">Viene de tu petición</string>
+    <string name="case_related_petition_body">Abre la petición %1$s en la que se basa esta tutela.</string>
+    <string name="case_related_tutela_title">Ya preparaste una tutela</string>
+    <string name="case_related_tutela_body">Abre la tutela %1$s que hiciste por esta petición.</string>
+    <string name="case_start_tutela_title">¿No te respondieron a tiempo?</string>
+    <string name="case_start_tutela_body">Si pasaron 15 días (10 si pediste documentos) sin una respuesta de fondo, prepara una tutela con los datos de esta petición.</string>
+    <string name="add_decision_title">Agregar decisión</string>
+    <string name="add_decision_intro">Sube lo que te envió el juzgado: el auto que admite la tutela o el fallo. Puede ser una foto, un PDF o el texto copiado del correo.</string>
+    <string name="field_decision_text">Texto del auto o del fallo</string>
+    <string name="field_decision_date">Fecha en que te notificaron</string>
+    <string name="explained_title_tutela">Decisión explicada</string>
+    <string name="preview_tutela_summary">Tutela contra %1$s · ante %2$s · %3$s.</string>
+    <plurals name="preview_tutela_evidence">
+        <item quantity="one">%1$d prueba</item>
+        <item quantity="many">%1$d pruebas</item>
+        <item quantity="other">%1$d pruebas</item>
+    </plurals>
+    <string name="preview_tutela_no_evidence">sin pruebas adjuntas</string>
+
+    <!-- Tutela precargada desde una petición de Haki sin respuesta -->
+    <string name="tutela_from_petition_fact_filed">El %1$s presenté ante %2$s un derecho de petición en el que solicité %3$s.</string>
+    <string name="tutela_from_petition_fact_no_answer">A la fecha de presentación de esta acción ha vencido el plazo legal para responder (artículo 14 de la Ley 1755 de 2015) y no he recibido una respuesta de fondo, clara y congruente con lo que pedí.</string>
+    <string name="tutela_from_petition_request">Que se ORDENE a %1$s que, en un término máximo de cuarenta y ocho (48) horas contadas a partir de la notificación del fallo, dé respuesta de fondo, clara, completa y congruente al derecho de petición que presenté el %2$s, y me la notifique.</string>
+    <string name="tutela_from_petition_evidence">Copia del derecho de petición presentado el %1$s (Haki %2$s) y de la constancia de radicación.</string>
+
+    <!-- Derechos fundamentales: chip, subtítulo del PDF, párrafo con la norma y frase de la pretensión -->
+    <string name="right_petition">Derecho de petición</string>
+    <string name="right_petition_title">Derecho de petición (art. 23 C.P.)</string>
+    <string name="right_petition_phrase">de petición (art. 23 C.P.)</string>
+    <string name="right_petition_basis">El artículo 23 de la Constitución Política dispone que toda persona tiene derecho a presentar peticiones respetuosas a las autoridades por motivos de interés general o particular y a obtener pronta resolución. Su núcleo esencial comprende una respuesta oportuna, de fondo, clara, precisa y congruente con lo pedido, y su notificación al peticionario; la falta de respuesta o una respuesta evasiva lo vulneran. El artículo 14 de la Ley 1755 de 2015 establece que toda petición debe resolverse dentro de los quince (15) días siguientes a su recepción, y las de documentos y de información dentro de los diez (10) días siguientes. Como el ordenamiento no prevé otro medio judicial para proteger este derecho, la jurisprudencia constitucional ha reconocido que la acción de tutela es el mecanismo idóneo para exigir su cumplimiento.</string>
+    <string name="right_due_process">Debido proceso</string>
+    <string name="right_due_process_title">Debido proceso (art. 29 C.P.)</string>
+    <string name="right_due_process_phrase">al debido proceso (art. 29 C.P.)</string>
+    <string name="right_due_process_basis">El artículo 29 de la Constitución Política dispone que el debido proceso se aplicará a toda clase de actuaciones judiciales y administrativas. Comprende, entre otras garantías, ser juzgado conforme a leyes preexistentes, ante autoridad competente y con observancia de la plenitud de las formas propias de cada juicio, así como el derecho de defensa, a un debido proceso público sin dilaciones injustificadas y a presentar pruebas y controvertir las que se alleguen en su contra.</string>
+    <string name="right_justice">Acceso a la justicia</string>
+    <string name="right_justice_title">Acceso a la administración de justicia (arts. 228 y 229 C.P.)</string>
+    <string name="right_justice_phrase">de acceso a la administración de justicia (arts. 228 y 229 C.P.)</string>
+    <string name="right_justice_basis">El artículo 229 de la Constitución Política garantiza el derecho de toda persona para acceder a la administración de justicia, y el artículo 228 dispone que los términos procesales se observarán con diligencia y su incumplimiento será sancionado. La mora judicial injustificada, es decir, el incumplimiento de los términos sin una razón que lo justifique, vulnera este derecho y el debido proceso.</string>
+    <string name="right_equality">Igualdad</string>
+    <string name="right_equality_title">Igualdad (art. 13 C.P.)</string>
+    <string name="right_equality_phrase">a la igualdad (art. 13 C.P.)</string>
+    <string name="right_equality_basis">El artículo 13 de la Constitución Política dispone que todas las personas nacen libres e iguales ante la ley, recibirán la misma protección y trato de las autoridades y gozarán de los mismos derechos, libertades y oportunidades sin ninguna discriminación por razones de sexo, raza, origen nacional o familiar, lengua, religión, opinión política o filosófica. Así mismo, ordena al Estado proteger especialmente a las personas que por su condición económica, física o mental se encuentren en circunstancia de debilidad manifiesta.</string>
+    <string name="right_work">Trabajo</string>
+    <string name="right_work_title">Trabajo en condiciones dignas (arts. 25 y 53 C.P.)</string>
+    <string name="right_work_phrase">al trabajo (art. 25 C.P.)</string>
+    <string name="right_work_basis">El artículo 25 de la Constitución Política dispone que el trabajo es un derecho y una obligación social y goza, en todas sus modalidades, de la especial protección del Estado, y que toda persona tiene derecho a un trabajo en condiciones dignas y justas. El artículo 53 consagra como principios mínimos fundamentales, entre otros, la estabilidad en el empleo, la remuneración mínima vital y móvil y la irrenunciabilidad a los beneficios mínimos establecidos en normas laborales.</string>
+    <string name="right_minimum">Mínimo vital</string>
+    <string name="right_minimum_title">Mínimo vital y vida digna (arts. 1, 25, 48 y 53 C.P.)</string>
+    <string name="right_minimum_phrase">al mínimo vital y a la vida digna (arts. 1 y 53 C.P.)</string>
+    <string name="right_minimum_basis">La Corte Constitucional ha reconocido el mínimo vital como un derecho fundamental que se deriva de la dignidad humana (art. 1 C.P.), del trabajo (art. 25), de la seguridad social (art. 48) y de la remuneración mínima vital y móvil (art. 53). Protege los ingresos y recursos indispensables para que la persona y quienes dependen de ella satisfagan sus necesidades básicas, como la alimentación, la vivienda, la salud y la educación. Su afectación hace procedente la tutela aun cuando exista otro medio de defensa, si este no es eficaz para evitar un perjuicio irremediable.</string>
+    <string name="right_health">Salud</string>
+    <string name="right_health_title">Salud (art. 49 C.P. y Ley 1751 de 2015)</string>
+    <string name="right_health_phrase">a la salud (art. 49 C.P.)</string>
+    <string name="right_health_basis">El artículo 49 de la Constitución Política garantiza a todas las personas el acceso a los servicios de promoción, protección y recuperación de la salud. La Ley Estatutaria 1751 de 2015 reconoce la salud como un derecho fundamental autónomo e irrenunciable, que comprende el acceso a los servicios de manera oportuna, eficaz y con calidad (art. 2), y dispone que los servicios deben suministrarse de manera completa, de forma integral (art. 8).</string>
+    <string name="right_social_security">Seguridad social</string>
+    <string name="right_social_security_title">Seguridad social (art. 48 C.P.)</string>
+    <string name="right_social_security_phrase">a la seguridad social (art. 48 C.P.)</string>
+    <string name="right_social_security_basis">El artículo 48 de la Constitución Política dispone que la seguridad social es un servicio público de carácter obligatorio, que se presta bajo la dirección, coordinación y control del Estado, y garantiza a todos los habitantes el derecho irrenunciable a la seguridad social. La jurisprudencia constitucional ha reconocido su carácter fundamental, en especial cuando su desconocimiento compromete el mínimo vital, como ocurre con el pago de pensiones e incapacidades.</string>
+    <string name="right_children">Derechos de la niñez</string>
+    <string name="right_children_title">Derechos de los niños, niñas y adolescentes (art. 44 C.P.)</string>
+    <string name="right_children_phrase">de los niños, niñas y adolescentes (art. 44 C.P.)</string>
+    <string name="right_children_basis">El artículo 44 de la Constitución Política establece como derechos fundamentales de los niños la vida, la integridad física, la salud y la seguridad social, la alimentación equilibrada, su nombre y nacionalidad, tener una familia y no ser separados de ella, el cuidado y amor, la educación y la cultura, la recreación y la libre expresión de su opinión. Dispone que la familia, la sociedad y el Estado tienen la obligación de asistirlos y protegerlos, que cualquier persona puede exigir de la autoridad competente su cumplimiento, y que los derechos de los niños prevalecen sobre los derechos de los demás.</string>
+    <string name="right_data">Hábeas data</string>
+    <string name="right_data_title">Intimidad, buen nombre y hábeas data (art. 15 C.P.)</string>
+    <string name="right_data_phrase">a la intimidad, al buen nombre y al hábeas data (art. 15 C.P.)</string>
+    <string name="right_data_basis">El artículo 15 de la Constitución Política dispone que todas las personas tienen derecho a su intimidad personal y familiar y a su buen nombre, y que el Estado debe respetarlos y hacerlos respetar. De igual modo, tienen derecho a conocer, actualizar y rectificar las informaciones que se hayan recogido sobre ellas en bancos de datos y en archivos de entidades públicas y privadas.</string>
+    <string name="right_life">Vida e integridad</string>
+    <string name="right_life_title">Vida e integridad personal (arts. 11 y 12 C.P.)</string>
+    <string name="right_life_phrase">a la vida y a la integridad personal (arts. 11 y 12 C.P.)</string>
+    <string name="right_life_basis">El artículo 11 de la Constitución Política dispone que el derecho a la vida es inviolable, y el artículo 12, que nadie será sometido a desaparición forzada, a torturas ni a tratos o penas crueles, inhumanos o degradantes.</string>
+
+    <!-- Plantilla del PDF de la tutela -->
+    <string name="pdf_tutela_addressee">Señor(a)\n%1$s\nBogotá D. C.\nE.   S.   D.</string>
+    <string name="pdf_tutela_reference">REFERENCIA: ACCIÓN DE TUTELA\nACCIONANTE: %1$s\nACCIONADO: %2$s\nDERECHOS: %3$s</string>
+    <string name="pdf_tutela_intro">Yo, %1$s, mayor de edad, %2$s, respetuosamente acudo ante su Despacho para promover ACCIÓN DE TUTELA, consagrada en el artículo 86 de la Constitución Política y reglamentada por el Decreto 2591 de 1991, en contra de %3$s, con el fin de que se protejan los derechos fundamentales %4$s, que considero vulnerados por las acciones u omisiones que relato en los siguientes:</string>
+    <string name="pdf_tutela_rights_title">DERECHOS FUNDAMENTALES VULNERADOS</string>
+    <string name="pdf_tutela_requests_title">PRETENSIONES</string>
+    <string name="pdf_tutela_requests_lead">Con fundamento en los hechos relatados, solicito respetuosamente al señor(a) Juez:</string>
+    <string name="pdf_tutela_protect">TUTELAR los derechos fundamentales %1$s.</string>
+    <string name="pdf_tutela_measure_title">MEDIDA PROVISIONAL</string>
+    <string name="pdf_tutela_measure_body">Con fundamento en el artículo 7 del Decreto 2591 de 1991, que faculta al juez para adoptar desde la presentación de la solicitud las medidas necesarias y urgentes para proteger el derecho, solicito como medida provisional: %1$s</string>
+    <string name="pdf_tutela_basis_title">FUNDAMENTOS DE DERECHO</string>
+    <string name="pdf_tutela_basis_procedure_title">Procedencia de la acción de tutela</string>
+    <string name="pdf_tutela_basis_procedure_1">El artículo 86 de la Constitución Política dispone que “toda persona tendrá acción de tutela para reclamar ante los jueces, en todo momento y lugar, mediante un procedimiento preferente y sumario, por sí misma o por quien actúe a su nombre, la protección inmediata de sus derechos constitucionales fundamentales, cuando quiera que éstos resulten vulnerados o amenazados por la acción o la omisión de cualquier autoridad pública”. El Decreto 2591 de 1991 reglamenta esta acción: dispone que puede presentarse sin necesidad de apoderado (art. 14) y que el fallo debe dictarse dentro de los diez (10) días siguientes a la presentación de la solicitud (art. 29).</string>
+    <string name="pdf_tutela_basis_private">Respecto de particulares, el mismo artículo 86 dispone que la ley establecerá los casos en que la acción de tutela procede contra particulares encargados de la prestación de un servicio público o cuya conducta afecte grave y directamente el interés colectivo, o respecto de quienes el solicitante se halle en estado de subordinación o indefensión, casos que desarrolla el artículo 42 del Decreto 2591 de 1991.</string>
+    <string name="pdf_tutela_basis_procedure_2">La acción procede cuando el afectado no dispone de otro medio de defensa judicial, salvo que se utilice como mecanismo transitorio para evitar un perjuicio irremediable (art. 86 C.P. y art. 6 del Decreto 2591 de 1991). En este caso no cuento con otro medio judicial idóneo y eficaz para obtener la protección inmediata de mis derechos, y presento esta acción en un término razonable desde que ocurrieron los hechos, por lo que se cumplen los requisitos de subsidiariedad e inmediatez.</string>
+    <string name="pdf_tutela_basis_court_title">Competencia</string>
+    <string name="pdf_tutela_basis_court">Según el artículo 37 del Decreto 2591 de 1991, son competentes para conocer de la acción de tutela, a prevención, los jueces o tribunales con jurisdicción donde ocurriere la violación o la amenaza que motiva la solicitud. Su reparto se rige por el artículo 2.2.3.1.2.1 del Decreto 1069 de 2015, modificado por el Decreto 333 de 2021.</string>
+    <string name="pdf_tutela_evidence_title">PRUEBAS</string>
+    <string name="pdf_tutela_evidence_intro">Solicito tener como pruebas los siguientes documentos, que aporto con este escrito:</string>
+    <string name="pdf_tutela_evidence_none">Solicito al Despacho tener en cuenta lo relatado en los hechos y decretar las pruebas que considere necesarias, incluido el informe de la parte accionada (art. 19 del Decreto 2591 de 1991).</string>
+    <string name="pdf_tutela_oath_title">JURAMENTO</string>
+    <string name="pdf_tutela_oath">Bajo la gravedad del juramento, que se entiende prestado con la presentación de este escrito, manifiesto que no he presentado otra acción de tutela respecto de los mismos hechos y derechos (art. 37 del Decreto 2591 de 1991).</string>
+    <string name="pdf_tutela_notify_plaintiff">ACCIONANTE: recibiré notificaciones por %1$s: %2$s. Teléfono de contacto: %3$s.</string>
+    <string name="pdf_tutela_notify_defendant">ACCIONADO: %1$s, en %2$s.</string>
+    <string name="pdf_tutela_notify_defendant_blank">ACCIONADO: %1$s, en su dirección o canal oficial de notificaciones judiciales.</string>
+    <string name="pdf_tutela_signature">Del señor(a) Juez, atentamente,</string>
+    <string name="pdf_footer_tutela">Documento preparado con Haki (%1$s). Haki no radica esta tutela ni garantiza una decisión favorable.</string>
+</resources>
