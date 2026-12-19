@@ -1,3 +1,4 @@
+// Modelo de las guías de derechos y las normas que citan.
 package com.haki.data.rights
 
 import androidx.compose.runtime.Immutable
@@ -9,10 +10,7 @@ enum class GuideCategory { Police, Work, PublicSpace }
 /** Símbolo de la tarjeta. La UI lo traduce a un ícono; los datos no dependen de los recursos gráficos. */
 enum class GuideSymbol { Package, Shield, MapPin, File, BadgeAlert, Clock, IdCard, ShieldCheck, Globe, Book }
 
-/**
- * Normas citadas en las guías, con el enlace a su texto oficial vigente (Secretaría del Senado y
- * Función Pública). Las guías solo citan estas fuentes.
- */
+/** Normas que citan las guías, con el enlace a su texto oficial vigente. */
 enum class Law(val url: String) {
     Constitution("http://www.secretariasenado.gov.co/senado/basedoc/constitucion_politica_1991.html"),
     PoliceCode("http://www.secretariasenado.gov.co/senado/basedoc/ley_1801_2016.html"),
@@ -27,6 +25,7 @@ enum class Law(val url: String) {
 @Immutable
 data class SourceLink(val law: Law, val articles: String)
 
+/** Datos de la tarjeta de una guía. */
 @Immutable
 data class GuideSummary(
     val id: String,
@@ -69,6 +68,7 @@ sealed interface GuideSection {
     ) : GuideSection
 }
 
+/** Guía completa, con sus bloques. */
 @Immutable
 data class Guide(
     val summary: GuideSummary,

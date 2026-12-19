@@ -1,29 +1,19 @@
+// Modelo de la petición y la tutela: opciones, borrador y documento generado.
 package com.haki.data.petition
 
 import androidx.compose.runtime.Immutable
 import kotlinx.serialization.Serializable
 import java.io.File
 
-/**
- * Documento que se redacta. Los dos comparten borrador, casos, PDF y respuestas:
- * - [Petition]: derecho de petición (art. 23 C.P. y Ley 1755 de 2015) ante una entidad o empresa.
- * - [Tutela]: acción de tutela (art. 86 C.P. y Decreto 2591 de 1991) ante un juez, contra quien
- *   vulnera un derecho fundamental. Puede nacer de una petición sin respuesta ([PetitionDraft.sourcePetition]).
- */
+/** Derecho de petición ante una entidad o empresa, o acción de tutela ante un juez. */
 enum class DocumentKind { Petition, Tutela }
 
-/**
- * Derechos fundamentales que la tutela pide proteger. Cada uno agrega su párrafo con la norma en
- * DERECHOS VULNERADOS; el orden del enum es el del documento.
- */
+/** Derechos que la tutela pide proteger, en el orden del documento. */
 enum class FundamentalRight {
     Petition, DueProcess, JusticeAccess, Equality, Work, MinimumLiving, Health, SocialSecurity, Children, HabeasData, Life,
 }
 
-/**
- * Qué pide la persona (paso 1). "No sé" usa la opción recomendada para redactar. [Free] es la
- * petición libre: la persona escribe destinatario, hechos y peticiones (modelo Tax Express).
- */
+/** Qué pide la persona (paso 1). "No sé" usa la opción recomendada; en [Free] escribe todo con sus palabras. */
 enum class PetitionGoal {
     Record, ReturnGoods, Explain, NotSure, Free;
 
@@ -42,12 +32,10 @@ enum class Authority { Police, LocalMayor, District, Other }
 /** Entidad a la que se dirige la petición. Lista provisional. */
 enum class Entity { Government, Police, LocalMayor }
 
+/** Canal por el que la persona quiere la respuesta. */
 enum class ReplyChannel { Email, WhatsApp, Address }
 
-/**
- * Respuestas de los cuatro pasos. Fecha en milisegundos UTC a medianoche (como la entrega el
- * selector de fecha); hora y minuto opcionales ("Hora aproximada").
- */
+/** Respuestas de los cuatro pasos. La fecha va en milisegundos UTC a medianoche. */
 @Immutable
 @Serializable
 data class PetitionDraft(
@@ -86,8 +74,7 @@ data class PetitionDraft(
     val topics: Set<LegalTopic> = emptySet(),
     /** Anexos que la persona adjunta por su cuenta ("Copia del registro civil…"). En la tutela, las pruebas. */
     val annexNotes: List<String> = emptyList(),
-    // Acción de tutela. Reusa entityText (accionado), privateEntity, customFacts (hechos),
-    // customRequests (órdenes que se piden al juez) y annexNotes (pruebas).
+    // Acción de tutela: reusa entityText (accionado), customFacts, customRequests (órdenes) y annexNotes (pruebas).
     val kind: DocumentKind = DocumentKind.Petition,
     val rights: Set<FundamentalRight> = emptySet(),
     /** Juez o tribunal; vacío: "Juez de tutela (reparto)", la oficina de reparto lo asigna. */
@@ -125,5 +112,6 @@ data class PetitionDraft(
     }
 }
 
+/** PDF generado, con su número y su borrador. */
 @Immutable
 data class GeneratedPetition(val number: String, val pdf: File, val draft: PetitionDraft)

@@ -1,3 +1,4 @@
+// Cuentas simuladas para trabajar la interfaz sin backend.
 package com.haki.data.auth
 
 import com.haki.data.network.NetworkMonitor
@@ -5,15 +6,7 @@ import com.haki.data.session.SessionRepository
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 
-/**
- * Implementación simulada para desarrollar la UI sin backend.
- *
- * Reglas para probar cada estado:
- * - Sin conexión real en el teléfono → [AuthResult.Offline].
- * - Acceso con la contraseña [WRONG_PASSWORD] → [AuthResult.InvalidCredentials]. Cualquier otra entra.
- * - Registro con [EXISTING_EMAIL] → [AuthResult.AccountExists].
- * - El enlace de recuperación siempre "se envía".
- */
+/** [WRONG_PASSWORD] hace fallar el acceso y [EXISTING_EMAIL] el registro; cualquier otro dato entra. */
 class FakeAuthRepository(
     private val network: NetworkMonitor,
     private val session: SessionRepository,
@@ -46,6 +39,7 @@ class FakeAuthRepository(
         AuthResult.Success
     }
 
+    /** Falla sin conexión; con conexión espera un momento y responde. */
     private suspend fun simulate(block: suspend () -> AuthResult): AuthResult {
         if (!network.isOnline.first()) return AuthResult.Offline
         delay(latencyMillis)

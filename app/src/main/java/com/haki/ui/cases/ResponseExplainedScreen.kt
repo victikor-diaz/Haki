@@ -1,3 +1,4 @@
+// 19 · Respuesta explicada: resumen, qué decidió la entidad y qué hacer ahora.
 package com.haki.ui.cases
 
 import androidx.compose.foundation.background
@@ -56,7 +57,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 
-/** 19 · Respuesta explicada. Lee el caso del repositorio; nulo si ya no existe (historial borrado). */
+/** Lee el caso guardado; nulo si ya no existe. */
 class ResponseExplainedViewModel(savedState: SavedStateHandle, cases: CasesRepository) : ViewModel() {
     private val number = savedState.toRoute<ResponseExplainedRoute>().caseNumber
     val response: StateFlow<CaseResponse?> = cases.cases
@@ -82,7 +83,7 @@ fun ResponseExplainedDestination(
     ResponseExplainedScreen(response = response, onBack = onBack, isTutela = viewModel.isTutela)
 }
 
-/** 19 · Respuesta explicada. El botón de audífonos del Figma queda oculto hasta tener audio. */
+/** El botón de audífonos del Figma queda oculto hasta tener audio. */
 @Composable
 fun ResponseExplainedScreen(response: CaseResponse?, onBack: () -> Unit, modifier: Modifier = Modifier, isTutela: Boolean = false) {
     val spacing = HakiTheme.spacing

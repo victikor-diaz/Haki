@@ -1,3 +1,4 @@
+// 17 · Mis casos: lista, filtro y búsqueda.
 package com.haki.ui.cases
 
 import androidx.compose.runtime.Immutable
@@ -28,7 +29,7 @@ data class CasesUiState(
     val query: String = "",
 )
 
-/** 17 · Mis casos. Filtro, búsqueda y su visibilidad sobreviven al cierre de la app en segundo plano. */
+/** El filtro y la búsqueda sobreviven al cierre de la app en segundo plano. */
 class CasesViewModel(
     cases: CasesRepository,
     session: SessionRepository,

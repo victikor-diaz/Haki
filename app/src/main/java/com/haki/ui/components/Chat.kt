@@ -1,3 +1,4 @@
+// Burbujas, indicador de escritura y compositor del chat.
 package com.haki.ui.components
 
 import androidx.compose.animation.AnimatedContent
@@ -61,10 +62,7 @@ fun HakiSentBubble(text: String, modifier: Modifier = Modifier) {
     }
 }
 
-/**
- * Mensaje de Haki: avatar + tarjeta durazno con la etiqueta "HAKI".
- * [intro] es el saludo del chat vacío (avatar 40, texto 16); las respuestas usan avatar 34 y texto 15.
- */
+/** Mensaje de Haki con avatar; [intro] es el saludo del chat vacío. */
 @Composable
 fun HakiBotMessage(
     text: String,
@@ -129,11 +127,7 @@ fun HakiTypingIndicator(modifier: Modifier = Modifier) {
     }
 }
 
-/**
- * Compositor: caja blanca de 56 dp con botón tinta de 44 dp.
- * Vacío muestra el micrófono (como en el Figma); con texto, el mismo botón pasa a "Enviar".
- * El teclado ofrece la acción Enviar.
- */
+/** Compositor: vacío muestra el micrófono; con texto, el mismo botón envía. */
 @Composable
 fun HakiComposer(
     value: String,

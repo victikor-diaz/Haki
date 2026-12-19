@@ -1,3 +1,4 @@
+// 04 · Recuperar acceso: pide el correo y confirma el envío del enlace.
 package com.haki.ui.auth
 
 import androidx.annotation.StringRes
@@ -81,10 +82,6 @@ class RecoverActions(
     val onBackToSignIn: () -> Unit = {},
 )
 
-/**
- * 04 · Recuperar acceso. Primero el correo; después del envío, "Revisa tu correo" con los pasos
- * que siguen, el reenvío (pasado un minuto) y la vuelta a Acceso como única acción principal.
- */
 @Composable
 fun RecoverScreen(
     state: RecoverUiState,
@@ -156,6 +153,7 @@ fun RecoverScreen(
     }
 }
 
+/** Primer paso: el correo de la cuenta. */
 @Composable
 private fun EmailStep(state: RecoverUiState, actions: RecoverActions, submit: () -> Unit) {
     Text(
@@ -181,6 +179,7 @@ private fun EmailStep(state: RecoverUiState, actions: RecoverActions, submit: ()
     )
 }
 
+/** Después del envío: qué sigue, reenviar y volver a Acceso. */
 @Composable
 private fun SentStep(state: RecoverUiState, sentTo: String, actions: RecoverActions) {
     val colors = HakiTheme.colors
@@ -235,6 +234,7 @@ private fun boldArgument(@StringRes res: Int, argument: String, color: Color): A
     }
 }
 
+/** "00:42", para la cuenta regresiva del reenvío. */
 private fun formatSeconds(seconds: Int): String =
     String.format(Locale.ROOT, "%02d:%02d", seconds / 60, seconds % 60)
 

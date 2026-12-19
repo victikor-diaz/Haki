@@ -1,3 +1,4 @@
+// Reglas de los formularios de acceso, sin Android para poder probarlas.
 package com.haki.ui.auth
 
 import androidx.compose.runtime.Immutable
@@ -6,7 +7,6 @@ import androidx.compose.ui.text.input.OffsetMapping
 import androidx.compose.ui.text.input.TransformedText
 import androidx.compose.ui.text.input.VisualTransformation
 
-/** Reglas de los formularios de acceso. Puras, para probarlas sin Android. */
 object AuthValidation {
     const val PHONE_LENGTH = 10
     const val PASSWORD_MIN_LENGTH = 8
@@ -21,6 +21,7 @@ object AuthValidation {
 
     fun isValidEmail(email: String): Boolean = EmailPattern.matches(email.trim())
 
+    /** Compara la contraseña con la lista de requisitos. */
     fun passwordChecks(password: String, confirmation: String) = PasswordChecks(
         length = password.length >= PASSWORD_MIN_LENGTH,
         letterAndNumber = password.any(Char::isLetter) && password.any(Char::isDigit),

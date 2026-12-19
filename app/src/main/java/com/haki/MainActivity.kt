@@ -1,3 +1,4 @@
+// Única actividad: aplica el tema y arranca la navegación.
 package com.haki
 
 import android.graphics.Color

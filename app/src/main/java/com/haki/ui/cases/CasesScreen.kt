@@ -1,3 +1,4 @@
+// 17 · Mis casos: en curso, borradores y respondidos, con búsqueda y filtros.
 package com.haki.ui.cases
 
 import androidx.compose.animation.AnimatedVisibility
@@ -92,7 +93,6 @@ fun CasesDestination(
     )
 }
 
-/** 17 · Mis casos. */
 @Composable
 fun CasesScreen(
     state: CasesUiState,
@@ -230,6 +230,7 @@ fun CasesScreen(
     }
 }
 
+/** Sección de la lista con su título y sus casos. */
 private fun LazyListScope.caseSection(
     title: Int,
     items: List<CaseListItem>,
@@ -289,10 +290,7 @@ private fun AnsweredCaseCard(item: CaseListItem, locale: java.util.Locale, onCli
     }
 }
 
-/**
- * Borrador y tipo de documento: la tutela se distingue de las peticiones sin leer el título. En
- * fila y con salto: a 200 % de letra las dos etiquetas pasan a la línea siguiente.
- */
+/** Etiquetas de borrador y tutela; con letra grande saltan a la línea siguiente. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun CaseTags(case: SavedCase) {

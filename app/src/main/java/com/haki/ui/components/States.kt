@@ -1,3 +1,4 @@
+// Estados de carga, vacío, error y sin conexión, que el Figma no dibuja.
 package com.haki.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
@@ -18,9 +19,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import com.haki.R
 import com.haki.ui.theme.HakiTheme
-
-// Estados de carga, vacío, error y sin conexión. El Figma no los dibuja: se arman con las mismas
-// piezas (avisos, texto atenuado, colores del tema) para no introducir un estilo nuevo.
 
 /** Cargando: indicador en tinta y texto atenuado, anunciado por TalkBack. */
 @Composable

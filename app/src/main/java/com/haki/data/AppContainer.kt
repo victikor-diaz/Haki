@@ -1,3 +1,4 @@
+// Dependencias de la app: Firebase si existe google-services.json; si no, repositorios simulados.
 package com.haki.data
 
 import android.content.Context
@@ -30,13 +31,7 @@ import com.haki.data.settings.PreferencesSettingsRepository
 import com.haki.data.settings.SettingsRepository
 import kotlinx.coroutines.MainScope
 
-/**
- * Dependencias de la app, creadas una sola vez. Con `google-services.json` la app usa Firebase
- * (cuentas, Firestore y la IA de Haki); sin él, los repositorios simulados para trabajar la UI.
- *
- * La IA es Gemini (gratis en el plan Spark). Para pasar a OpenAI, sube `functions/` y cambia
- * [ai] por `CloudFunctionsHakiAi(backend)`.
- */
+/** La IA es Gemini; para usar OpenAI, despliega `functions/` y cambia [ai] por `CloudFunctionsHakiAi(backend)`. */
 class AppContainer(context: Context) {
     private val app = context.applicationContext
     /** Vive lo que vive la app; en el hilo principal, igual que los ViewModel. */

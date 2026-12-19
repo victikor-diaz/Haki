@@ -1,3 +1,4 @@
+// Reglas de celular, correo y contraseña.
 package com.haki.ui.auth
 
 import androidx.compose.ui.text.AnnotatedString

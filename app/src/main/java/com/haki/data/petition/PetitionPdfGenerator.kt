@@ -1,3 +1,4 @@
+// Genera en el teléfono, sin internet, el PDF de la petición o la tutela.
 package com.haki.data.petition
 
 import android.content.Context
@@ -23,11 +24,7 @@ import java.util.Date
 import java.util.Locale
 import kotlin.math.min
 
-/**
- * Genera el PDF de la petición o de la tutela en el teléfono, sin internet: una página de texto (o más si el
- * relato es largo) y una página por cada foto anexa. Las fotos se reducen al cargarlas para no
- * agotar la memoria en teléfonos de gama baja.
- */
+/** Texto en A4 y una página por foto; las fotos se reducen para no agotar la memoria en gama baja. */
 class PetitionPdfGenerator(private val context: Context) {
 
     /** [dateMillis]: fecha que lleva el documento (la original cuando se vuelve a descargar). */
@@ -116,12 +113,14 @@ class PetitionPdfGenerator(private val context: Context) {
         }
     }
 
+    /** Acomoda un texto al ancho de la página. */
     private fun layout(text: String, paint: TextPaint, width: Int, centered: Boolean = false): StaticLayout =
         StaticLayout.Builder.obtain(text, 0, text.length, paint, width)
             .setAlignment(if (centered) Layout.Alignment.ALIGN_CENTER else Layout.Alignment.ALIGN_NORMAL)
             .setLineSpacing(0f, LINE_SPACING)
             .build()
 
+    /** Pie de página con el número interno. */
     private fun drawFooter(canvas: Canvas, footer: String, paint: TextPaint, width: Int) {
         val layout = layout(footer, paint, width)
         canvas.withTranslation(MARGIN, PAGE_HEIGHT - MARGIN - layout.height) { layout.draw(this) }
@@ -138,10 +137,7 @@ class PetitionPdfGenerator(private val context: Context) {
         resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, options) }
     }.getOrNull()
 
-    /**
-     * Estructura del modelo de derecho de petición: encabezado, asunto, HECHOS, PETICIONES,
-     * FUNDAMENTOS JURÍDICOS, ANEXOS, NOTIFICACIONES y firma.
-     */
+    /** Petición: encabezado, asunto, hechos, peticiones, fundamentos, anexos, notificaciones y firma. */
     private fun Doc.petition(draft: PetitionDraft, text: PetitionText, locale: Locale, dateMillis: Long) {
         val name = draft.name.trim().uppercase(locale)
         add(res.getString(R.string.pdf_place_date, text.localDate(dateMillis)))
@@ -180,11 +176,7 @@ class PetitionPdfGenerator(private val context: Context) {
         signature(draft, text, name)
     }
 
-    /**
-     * Estructura de la acción de tutela (art. 14 del Decreto 2591 de 1991 y los escritos que
-     * reciben los juzgados): juez, referencia, HECHOS, DERECHOS VULNERADOS, PRETENSIONES, MEDIDA
-     * PROVISIONAL (si se pide), FUNDAMENTOS DE DERECHO, PRUEBAS, JURAMENTO, NOTIFICACIONES y firma.
-     */
+    /** Tutela: juez, referencia, hechos, derechos, pretensiones, fundamentos, pruebas, juramento y firma. */
     private fun Doc.tutela(draft: PetitionDraft, text: PetitionText, locale: Locale, dateMillis: Long) {
         val name = draft.name.trim().uppercase(locale)
         val entity = text.addressee(draft).uppercase(locale)
@@ -285,6 +277,7 @@ class PetitionPdfGenerator(private val context: Context) {
         }
     }
 
+    /** Párrafo, título o renglón numerado del documento. */
     private data class Block(
         val text: String,
         val paint: TextPaint,
@@ -327,11 +320,7 @@ class PetitionPdfGenerator(private val context: Context) {
         )
         private val Roman = listOf("I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X")
 
-        /**
-         * Número interno con fecha y hora: HAK-260925-0941 el 25 de septiembre de 2026 a las 9:41
-         * (TUT-260925-0941 si es una tutela). Es el id del caso en Firestore; solo con la fecha, dos
-         * peticiones del mismo día se pisaban.
-         */
+        /** Número interno con fecha y hora: HAK-260925-0941, o TUT-260925-0941 si es una tutela. */
         fun numberFor(date: Date, kind: DocumentKind = DocumentKind.Petition): String =
             (if (kind == DocumentKind.Tutela) "TUT-" else "HAK-") + java.text.SimpleDateFormat("yyMMdd-HHmm", Locale.ROOT).format(date)
 

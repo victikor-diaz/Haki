@@ -1,3 +1,4 @@
+// 09 · Guía de derecho: carga la guía por su id.
 package com.haki.ui.rights
 
 import androidx.compose.runtime.Immutable
@@ -21,7 +22,6 @@ sealed interface GuideUiState {
     data class Content(val guide: Guide) : GuideUiState
 }
 
-/** 09 · Guía de derecho. */
 class GuideViewModel(
     savedState: SavedStateHandle,
     private val rights: RightsRepository,

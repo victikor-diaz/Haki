@@ -1,3 +1,4 @@
+// 20 · Perfil y ajustes: cuenta, foto, tamaño de texto, privacidad y ayuda.
 package com.haki.ui.profile
 
 import android.content.ActivityNotFoundException
@@ -142,7 +143,7 @@ class ProfileActions(
     val onCallHelpLine: () -> Unit = {},
 )
 
-/** 20 · Perfil y ajustes. La fila "Idioma" del Figma queda oculta hasta tener traducciones. */
+/** La fila "Idioma" del Figma queda oculta hasta tener traducciones. */
 @Composable
 fun ProfileScreen(state: ProfileUiState, actions: ProfileActions, modifier: Modifier = Modifier) {
     val spacing = HakiTheme.spacing
@@ -291,10 +292,7 @@ fun ProfileScreen(state: ProfileUiState, actions: ProfileActions, modifier: Modi
     }
 }
 
-/**
- * Encabezado de Perfil: foto grande, nombre y celular. Con cuenta, la foto se cambia tocándola o
- * con "Cambiar foto"; el invitado ve cómo crear su cuenta (la foto es de la cuenta).
- */
+/** Encabezado: foto y nombre; el invitado ve cómo crear su cuenta. */
 @Composable
 private fun ProfileHeader(
     session: Session,
@@ -365,10 +363,7 @@ private fun ProfileHeader(
     }
 }
 
-/**
- * Foto de perfil con anillo blanco. Sin foto muestra las iniciales (o el ícono de persona).
- * Con cuenta lleva la insignia de cámara; mientras se guarda, un velo con indicador.
- */
+/** Foto, o iniciales si no hay, con insignia de cámara y un velo mientras se guarda. */
 @Composable
 private fun ProfileAvatar(photo: ImageBitmap?, initials: String?, editable: Boolean, saving: Boolean, onClick: () -> Unit) {
     val colors = HakiTheme.colors
@@ -503,6 +498,7 @@ private fun PhotoOption(@DrawableRes icon: Int, label: String, onClick: () -> Un
     }
 }
 
+/** Archivo temporal donde la cámara guarda la foto. */
 private fun newProfilePhotoUri(context: Context): Uri {
     val folder = File(context.cacheDir, "profile").apply { mkdirs() }
     val file = File(folder, "perfil-${System.currentTimeMillis()}.jpg")

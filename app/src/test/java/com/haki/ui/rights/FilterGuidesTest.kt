@@ -1,3 +1,4 @@
+// Búsqueda y categorías de las guías.
 package com.haki.ui.rights
 
 import com.haki.data.LocalizedText

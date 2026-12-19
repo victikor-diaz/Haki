@@ -1,3 +1,4 @@
+// 18 · Agregar respuesta: reúne los archivos y pide la explicación a la IA.
 package com.haki.ui.cases
 
 import androidx.compose.runtime.Immutable
@@ -42,7 +43,7 @@ data class AddResponseUiState(
     val canAnalyze: Boolean get() = (attachments.isNotEmpty() || text.isNotBlank()) && !analyzing
 }
 
-/** 18 · Agregar respuesta. Lo subido se conserva si el análisis falla. */
+/** Lo subido se conserva si el análisis falla. */
 class AddResponseViewModel(
     savedState: SavedStateHandle,
     private val cases: CasesRepository,
@@ -98,6 +99,7 @@ class AddResponseViewModel(
 
     fun onExplainedHandled() = state.update { it.copy(explained = false) }
 
+    /** Crea el caso de una petición hecha por fuera de Haki. */
     private fun newExternalCase(): String {
         val now = System.currentTimeMillis()
         val number = PetitionPdfGenerator.responseNumberFor(Date(now))
@@ -114,6 +116,7 @@ class AddResponseViewModel(
     }
 }
 
+/** Hoy a medianoche UTC, como lo usa el selector de fecha. */
 private fun todayUtc(): Long {
     val local = Calendar.getInstance()
     return Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {

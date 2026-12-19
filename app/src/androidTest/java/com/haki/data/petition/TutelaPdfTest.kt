@@ -1,3 +1,4 @@
+// Genera en un dispositivo dos tutelas de ejemplo para revisar el PDF.
 package com.haki.data.petition
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -8,11 +9,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import java.util.Calendar
 
-/**
- * Genera en el dispositivo el PDF de dos tutelas de ejemplo (una escrita desde cero contra una
- * EPS, con medida provisional, y otra precargada desde una petición sin respuesta) para revisar
- * el formato. Quedan en la carpeta de archivos externos de la app (Android/data/com.haki/files).
- */
+/** Los archivos quedan en Android/data/com.haki/files. */
 @RunWith(AndroidJUnit4::class)
 class TutelaPdfTest {
 

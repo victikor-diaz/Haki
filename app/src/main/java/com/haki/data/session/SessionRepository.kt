@@ -1,3 +1,4 @@
+// Sesión de quien usa la app.
 package com.haki.data.session
 
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -19,7 +20,7 @@ interface SessionRepository {
     fun signOut()
 }
 
-/** En memoria por ahora; con Room la sesión sobrevivirá al cierre de la app. */
+/** Sesión en memoria, para cuando no hay Firebase. */
 class InMemorySessionRepository : SessionRepository {
     private val state = MutableStateFlow<Session>(Session.None)
     override val session: StateFlow<Session> = state.asStateFlow()

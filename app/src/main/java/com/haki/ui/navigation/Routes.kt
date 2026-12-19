@@ -1,3 +1,4 @@
+// Rutas de navegación y sus argumentos.
 package com.haki.ui.navigation
 
 import com.haki.data.petition.DocumentKind
@@ -26,11 +27,7 @@ data object MainRoute
 @Serializable
 data class GuideRoute(val guideId: String)
 
-/**
- * Nueva petición o tutela, pasos 1 a 4 (una sola pantalla con el paso en su estado).
- * [resumeNumber]: borrador de Mis casos que se retoma (trae su propio [kind]).
- * [fromCase]: petición de Haki sin respuesta con la que se precarga una tutela.
- */
+/** Petición o tutela, pasos 1 a 4: retoma [resumeNumber] o precarga una tutela con [fromCase]. */
 @Serializable
 data class PetitionRoute(
     val resumeNumber: String? = null,
@@ -46,10 +43,7 @@ data object DocumentReadyRoute
 @Serializable
 data object ProfileRoute
 
-/**
- * Agregar la respuesta de la entidad. Sin [caseNumber] es una respuesta a una petición hecha por
- * fuera de Haki: al analizarla se crea su caso.
- */
+/** Agregar una respuesta; sin [caseNumber] es de una petición hecha por fuera de Haki. */
 @Serializable
 data class AddResponseRoute(val caseNumber: String? = null)
 

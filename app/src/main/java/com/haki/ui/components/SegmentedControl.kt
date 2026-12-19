@@ -1,3 +1,4 @@
+// Selector segmentado.
 package com.haki.ui.components
 
 import androidx.annotation.DrawableRes
@@ -31,11 +32,7 @@ import com.haki.ui.theme.HakiTheme
 @Immutable
 data class HakiSegment(@param:DrawableRes val icon: Int, val label: String)
 
-/**
- * Selector segmentado de Recuperar acceso: caja blanca con borde arena, radio 16, 48 de alto.
- * La opción activa es una píldora durazno (radio 14) con texto tinta; la inactiva, texto atenuado.
- * Cada opción recibe el toque en toda su mitad (incluido el relleno), así el área supera 48 dp.
- */
+/** La opción activa es una píldora durazno; cada una recibe el toque en toda su mitad. */
 @Composable
 fun HakiSegmentedControl(
     segments: List<HakiSegment>,

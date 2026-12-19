@@ -1,3 +1,4 @@
+// Redacta los textos de la petición y la tutela con las respuestas, sin agregar datos.
 package com.haki.data.petition
 
 import android.content.res.Resources
@@ -8,10 +9,6 @@ import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
 
-/**
- * Redacta los textos de la petición a partir de las respuestas, sin agregar datos: el relato del
- * paso 3, la vista previa del paso 4 y las partes del PDF. Usa los recursos del idioma activo.
- */
 class PetitionText(private val res: Resources, private val locale: Locale) {
 
     fun entityName(entity: Entity): String = res.getString(
@@ -70,11 +67,7 @@ class PetitionText(private val res: Resources, private val locale: Locale) {
         .apply { timeZone = TimeZone.getTimeZone("UTC") }
         .format(Date(utcMillis))
 
-    /**
-     * Fecha de un instante real (cuando se generó el documento) en la zona del teléfono. [date] es
-     * para fechas del selector, que llegan a medianoche UTC: con ella, un documento hecho a las 8 p. m.
-     * en Colombia salía con la fecha del día siguiente.
-     */
+    /** Fecha de un instante real en la zona del teléfono; [date] es para las del selector, en UTC. */
     fun localDate(millis: Long): String = SimpleDateFormat(longDatePattern(), locale).format(Date(millis))
 
     /** "24/09/2026", como el campo del Figma. */
@@ -128,10 +121,7 @@ class PetitionText(private val res: Resources, private val locale: Locale) {
         else -> listOf(R.string.pdf_request_record_1, R.string.pdf_request_record_2, R.string.pdf_request_record_3)
     }.map(res::getString)
 
-    /**
-     * "Petición a Secretaría de Gobierno · solicitud de acta e inventario · 1 anexo." o, en la
-     * tutela, "Tutela contra EPS Salud Total · ante Juez de tutela (reparto) · 2 pruebas."
-     */
+    /** "Petición a Secretaría de Gobierno · solicitud de acta e inventario · 1 anexo." */
     fun preview(draft: PetitionDraft): String {
         val count = draft.photos.size + draft.annexes.size
         if (draft.isTutela) {
@@ -152,10 +142,7 @@ class PetitionText(private val res: Resources, private val locale: Locale) {
         return res.getString(R.string.preview_summary, entity, request, pages)
     }
 
-    /**
-     * Destinatario de la petición (la entidad escrita en la libre o la elegida de la lista). En la
-     * tutela es el accionado: el documento va al juez, pero el caso se reconoce por la entidad.
-     */
+    /** Destinatario de la petición o accionado de la tutela. */
     fun addressee(draft: PetitionDraft): String =
         if (draft.isFree || draft.isTutela) draft.entityText.trim() else entityName(draft.entity)
 
@@ -181,7 +168,7 @@ class PetitionText(private val res: Resources, private val locale: Locale) {
             else -> res.getString(R.string.case_title_free)
         }
 
-    // ---------------------------------------------------------------- Acción de tutela
+    // Acción de tutela
 
     /** Nombre corto del derecho, para el chip y el título del caso ("Derecho de petición"). */
     fun rightLabel(right: FundamentalRight): String = res.getString(RightTexts.getValue(right).label)
@@ -203,17 +190,11 @@ class PetitionText(private val res: Resources, private val locale: Locale) {
     fun tutelaRequests(draft: PetitionDraft): List<String> =
         listOf(res.getString(R.string.pdf_tutela_protect, rightsPhrase(draft))) + draft.requests
 
-    /**
-     * Tutela por una petición de Haki que no respondieron a tiempo: el accionado, los hechos de la
-     * petición, la radicación y el silencio de la entidad, la orden de responder y la copia de la
-     * petición como prueba. Todo queda editable. [filedMillis]: cuando se generó la petición (la
-     * persona corrige la fecha si la radicó otro día).
-     */
+    /** Precarga una tutela con los datos de una petición que no respondieron; todo queda editable. */
     fun tutelaFrom(petition: PetitionDraft, number: String, filedMillis: Long): PetitionDraft {
         val entity = addressee(petition)
         val filed = localDate(filedMillis)
-        // El relato guiado necesita fecha y lugar (el paso 2 los exige); sin ellos solo quedan los
-        // hechos de la radicación, en vez de un hecho a medias como "El , en , …".
+        // Sin fecha o lugar solo quedan los hechos de la radicación.
         val earlier = when {
             petition.isFree -> petition.facts
             petition.dateUtcMillis != null && petition.place.isNotBlank() -> factList(petition)
@@ -303,18 +284,21 @@ class PetitionText(private val res: Resources, private val locale: Locale) {
         },
     )
 
+    /** Dato de contacto según el canal elegido. */
     fun contact(draft: PetitionDraft): String = when (draft.channel) {
         ReplyChannel.Email -> draft.email.trim()
         ReplyChannel.WhatsApp -> formatPhone(draft.whatsapp)
         ReplyChannel.Address -> draft.address.trim()
     }
 
+    /** "300 123 4567". */
     fun formatPhone(digits: String): String =
         if (digits.length == 10) "${digits.take(3)} ${digits.substring(3, 6)} ${digits.takeLast(4)}" else digits
 
     private fun longDatePattern(): String =
         android.text.format.DateFormat.getBestDateTimePattern(locale, "dMMMMyyyy")
 
+    /** Textos de cada derecho: chip, subtítulo, norma y frase. */
     private class RightText(val label: Int, val title: Int, val basis: Int, val phrase: Int)
 
     private companion object {

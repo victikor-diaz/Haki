@@ -1,3 +1,4 @@
+// Detalle de un caso: documento, respuesta, tutela relacionada y borrar.
 package com.haki.ui.cases
 
 import android.content.ContentResolver
@@ -81,10 +82,7 @@ import kotlinx.coroutines.withContext
 @Immutable
 data class CaseUiState(
     val case: SavedCase? = null,
-    /**
-     * Caso vinculado: en una tutela, la petición de la que nace; en una petición, la tutela que se
-     * hizo por ella (la más reciente).
-     */
+    /** Caso vinculado: la tutela de una petición o la petición de una tutela. */
     val related: SavedCase? = null,
     /** PDF rehecho desde lo guardado; null mientras se prepara. */
     val pdf: File? = null,
@@ -99,14 +97,10 @@ data class CaseUiState(
 
     val isTutela: Boolean get() = case?.draft?.isTutela == true && !case.external
 
-    /**
-     * Petición generada, sin respuesta y sin tutela todavía: se ofrece presentar una con sus datos.
-     * Si la respuesta llegó pero fue evasiva, la tutela se empieza desde "Nueva tutela".
-     */
+    /** Petición generada, sin respuesta y sin tutela: se ofrece presentar una con sus datos. */
     val canStartTutela: Boolean get() = hasDocument && !isTutela && related == null && case?.response == null
 }
 
-/** Detalle de un caso: volver a descargar el documento, ver o borrar la respuesta, borrar el caso. */
 class CaseViewModel(
     savedState: SavedStateHandle,
     private val cases: CasesRepository,
@@ -147,6 +141,7 @@ class CaseViewModel(
         }
     }
 
+    /** Copia el PDF al lugar que eligió la persona. */
     fun saveTo(target: Uri, resolver: ContentResolver) {
         val pdf = local.value.pdf ?: return
         viewModelScope.launch {
@@ -258,7 +253,6 @@ fun CaseDestination(
     }
 }
 
-/** Detalle de un caso de Mis casos (petición, tutela o respuesta de una petición hecha por fuera). */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun CaseScreen(
@@ -437,10 +431,7 @@ fun CaseScreen(
     }
 }
 
-/**
- * Vínculo entre una petición y su tutela: desde la tutela se vuelve a la petición; desde la
- * petición se abre su tutela o, si no la tiene, se ofrece presentarla con sus datos.
- */
+/** Enlace entre una petición y su tutela, o la opción de presentarla. */
 @Composable
 private fun RelatedCase(state: CaseUiState, onStartTutela: () -> Unit, onOpenRelated: () -> Unit) {
     val related = state.related

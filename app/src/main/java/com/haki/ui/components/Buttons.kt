@@ -1,3 +1,4 @@
+// Botones y enlaces.
 package com.haki.ui.components
 
 import androidx.annotation.DrawableRes
@@ -52,6 +53,7 @@ enum class HakiButtonStyle {
 @Immutable
 private data class ButtonColors(val container: Color, val content: Color, val border: Color, val ripple: Color)
 
+/** Colores según el estilo y si está activo. */
 private fun HakiColors.forButton(style: HakiButtonStyle, enabled: Boolean): ButtonColors = when {
     !enabled -> ButtonColors(disabledContainer, disabledContent, Color.Transparent, ink)
     style == HakiButtonStyle.Primary -> ButtonColors(ink, onInk, ink, onInk)
@@ -59,11 +61,7 @@ private fun HakiColors.forButton(style: HakiButtonStyle, enabled: Boolean): Butt
     else -> ButtonColors(peach, ink, peach, ink)
 }
 
-/**
- * Botón de 56 dp de alto y radio 16. Crece en alto si el texto se agranda (no se corta al 200 %).
- * Con [loading] se bloquea y muestra un indicador en lugar del ícono; TalkBack lo anuncia.
- * [dense] reduce el relleno lateral (12) para pares de botones lado a lado ("Descargar PDF" / "Compartir").
- */
+/** Botón de 56 dp que crece con el texto. [loading] lo bloquea y [dense] es para pares lado a lado. */
 @Composable
 fun HakiButton(
     text: String,
@@ -124,10 +122,7 @@ fun HakiButton(
     }
 }
 
-/**
- * Mini-acción de la tarjeta destacada de Inicio: píldora tinta (radio 12) con texto 14 y flecha.
- * Toda la fila recibe el toque y mide al menos 48 dp.
- */
+/** Acción de la tarjeta destacada de Inicio: píldora tinta con flecha. */
 @Composable
 fun HakiQuickAction(
     text: String,
@@ -155,10 +150,7 @@ fun HakiQuickAction(
     }
 }
 
-/**
- * Mini-botón (radio 12, texto 14): "Usar cámara" (tinta) y "Subir archivo" ([secondary], blanco con
- * borde). Se ve pequeño pero su área táctil llega a 48 dp.
- */
+/** Botón pequeño con área táctil de 48 dp; [secondary] va en blanco con borde. */
 @Composable
 fun HakiMiniButton(
     text: String,

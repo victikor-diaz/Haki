@@ -1,3 +1,4 @@
+// 16 · Documento listo: descargar, compartir y cómo radicar.
 package com.haki.ui.petition
 
 import android.content.ActivityNotFoundException
@@ -93,10 +94,7 @@ fun DocumentReadyDestination(
     }
 }
 
-/**
- * 16 · Documento listo. Sin botón Volver, como en el Figma; atrás del sistema vuelve al chat.
- * La tutela cambia los textos: se radica ante un juez y los plazos son los del Decreto 2591 de 1991.
- */
+/** Sin botón Volver, como en el Figma; la tutela cambia los textos y los plazos. */
 @Composable
 fun DocumentReadyScreen(
     state: DocumentReadyUiState,

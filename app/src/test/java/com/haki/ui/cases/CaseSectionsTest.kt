@@ -1,3 +1,4 @@
+// Filtros y búsqueda de Mis casos.
 package com.haki.ui.cases
 
 import com.haki.data.LocalizedText

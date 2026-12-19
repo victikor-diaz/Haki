@@ -1,3 +1,4 @@
+// Estructura de los formularios: encabezado, contenido con scroll y acciones fijas abajo.
 package com.haki.ui.components
 
 import androidx.annotation.DrawableRes
@@ -37,16 +38,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import com.haki.ui.theme.HakiTheme
 
-/**
- * Estructura de las pantallas de acceso: encabezado arriba, contenido con scroll en el medio y
- * acciones fijas abajo.
- *
- * - Las acciones respetan la barra de navegación y suben con el teclado (imePadding), así el botón
- *   principal nunca queda tapado.
- * - Con el teclado abierto se ocultan las acciones secundarias (enlace de invitado, notas al pie)
- *   para dejar espacio al formulario; vuelven al cerrarlo.
- * - Sin [topBar], el contenido respeta la barra de estado (Bienvenida).
- */
+/** Las acciones suben con el teclado; las secundarias se ocultan mientras está abierto. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun HakiFormLayout(
@@ -64,8 +56,7 @@ fun HakiFormLayout(
     val spacing = HakiTheme.spacing
     val motion = HakiTheme.motion
     val imeVisible = WindowInsets.isImeVisible
-    // Con texto grande las acciones secundarias pasan al final del contenido con scroll: fijas abajo
-    // ocuparían media pantalla. El botón principal sigue fijo.
+    // Con texto grande, las acciones secundarias pasan al final del contenido.
     val secondaryInContent = secondaryActions != null && LocalDensity.current.fontScale >= LARGE_TEXT_SCALE
     Column(
         modifier
@@ -144,10 +135,7 @@ fun HakiFootnote(
     }
 }
 
-/**
- * Llama a [onBlur] cuando el elemento pierde el foco después de haberlo tenido.
- * Se usa para validar un campo cuando la persona termina de escribirlo, no mientras escribe.
- */
+/** Llama a [onBlur] al perder el foco, para validar cuando la persona termina de escribir. */
 @Composable
 fun Modifier.onBlur(onBlur: () -> Unit): Modifier {
     // Se recuerda entre recomposiciones: escribir recompone y no debe olvidar que el campo tenía foco.

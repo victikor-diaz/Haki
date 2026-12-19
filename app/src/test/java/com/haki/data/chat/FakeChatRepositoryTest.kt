@@ -1,3 +1,4 @@
+// Chat: enviar, reintentar lo que falló sin conexión y borrar.
 package com.haki.data.chat
 
 import com.haki.data.network.NetworkMonitor

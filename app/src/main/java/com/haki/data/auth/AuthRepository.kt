@@ -1,9 +1,7 @@
+// Contrato de las cuentas: acceso, registro y recuperación por correo.
 package com.haki.data.auth
 
-/**
- * Datos del registro. La cuenta se crea con el correo; el celular y el documento son opcionales
- * y solo se guardan en el perfil.
- */
+/** Datos del registro; el celular y el documento son opcionales y solo van al perfil. */
 data class SignUpRequest(
     val name: String,
     val email: String,
@@ -23,15 +21,11 @@ sealed interface AuthResult {
     data object Unknown : AuthResult
 }
 
-/** Acceso con correo y contraseña, registro y recuperación de la contraseña por correo. */
 interface AuthRepository {
     /** [email] va sin espacios. */
     suspend fun signIn(email: String, password: String): AuthResult
     suspend fun signUp(request: SignUpRequest): AuthResult
 
-    /**
-     * Envía al [email] un enlace para crear una contraseña nueva. Responde [AuthResult.Success]
-     * exista o no una cuenta con ese correo, para no revelar quién está registrado.
-     */
+    /** Envía el enlace de recuperación. Responde Success exista o no la cuenta, para no revelar quién está registrado. */
     suspend fun sendPasswordReset(email: String): AuthResult
 }

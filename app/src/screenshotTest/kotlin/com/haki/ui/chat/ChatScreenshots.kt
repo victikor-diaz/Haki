@@ -1,3 +1,4 @@
+// Capturas del chat. Actualizar: ./gradlew :app:updateDebugScreenshotTest
 package com.haki.ui.chat
 
 import androidx.compose.foundation.background
@@ -13,8 +14,6 @@ import com.haki.R
 import com.haki.ui.components.HakiBottomBar
 import com.haki.ui.components.HakiBottomBarItem
 import com.haki.ui.theme.HakiTheme
-
-// Capturas del flujo 4c. Generar: ./gradlew :app:updateDebugScreenshotTest
 
 @Composable
 private fun WithBottomBar(content: @Composable () -> Unit) = HakiTheme {

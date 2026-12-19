@@ -1,3 +1,4 @@
+// Íconos de línea y avatar de Haki.
 package com.haki.ui.components
 
 import androidx.annotation.DrawableRes
@@ -12,10 +13,7 @@ import androidx.compose.ui.unit.Dp
 import com.haki.R
 import com.haki.ui.theme.HakiTheme
 
-/**
- * Ícono de línea (Lucide) del Figma. `contentDescription = null` cuando es decorativo,
- * es decir, cuando un texto al lado ya dice lo mismo.
- */
+/** Ícono de Lucide; va sin descripción si el texto de al lado ya lo dice. */
 @Composable
 fun HakiIcon(
     @DrawableRes icon: Int,
@@ -32,10 +30,7 @@ fun HakiIcon(
     )
 }
 
-/**
- * Avatar de Haki: 40 dp en el saludo inicial, 34 dp junto a cada respuesta.
- * Es decorativo por defecto porque la burbuja ya dice "HAKI".
- */
+/** Avatar: 40 dp en el saludo y 34 dp en cada respuesta. */
 @Composable
 fun HakiAvatar(
     modifier: Modifier = Modifier,

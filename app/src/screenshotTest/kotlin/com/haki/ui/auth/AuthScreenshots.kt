@@ -1,3 +1,4 @@
+// Capturas del acceso. Actualizar: ./gradlew :app:updateDebugScreenshotTest
 package com.haki.ui.auth
 
 import androidx.compose.runtime.Composable
@@ -5,9 +6,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.android.tools.screenshot.PreviewTest
 import com.haki.ui.components.CodeFieldPreview
 import com.haki.ui.components.SegmentedControlPreview
-
-// Capturas del flujo de acceso (4a) para compararlas con el Figma (390 × 844).
-// Generar: ./gradlew :app:updateDebugScreenshotTest
 
 @PreviewTest
 @Preview(name = "01_Bienvenida", widthDp = 390, heightDp = 844)

@@ -1,3 +1,4 @@
+// Capturas de Inicio, Tus derechos y las guías. Actualizar: ./gradlew :app:updateDebugScreenshotTest
 package com.haki.ui.rights
 
 import androidx.compose.foundation.background
@@ -15,9 +16,6 @@ import com.haki.ui.components.HakiBottomBarItem
 import com.haki.ui.home.HomeScreenLoadingPreview
 import com.haki.ui.home.HomeScreenPreview
 import com.haki.ui.theme.HakiTheme
-
-// Capturas del flujo 4b (390 × 844, con barra inferior como en el Figma).
-// Generar: ./gradlew :app:updateDebugScreenshotTest
 
 @Composable
 private fun WithBottomBar(selected: Int, content: @Composable () -> Unit) = HakiTheme {

@@ -1,3 +1,4 @@
+// Textos, filtros y fechas de Mis casos.
 package com.haki.ui.cases
 
 import androidx.annotation.StringRes
@@ -22,11 +23,12 @@ fun PetitionGoal.caseTitle(): Int = when (effective) {
 /** Caso con sus textos resueltos, listo para buscar y mostrar. */
 data class CaseListItem(val case: SavedCase, val title: String, val entity: String)
 
-/** Secciones de Mis casos tras aplicar filtro y búsqueda (búsqueda sin tildes ni mayúsculas). */
+/** Casos en curso y respondidos. */
 data class CaseSections(val open: List<CaseListItem>, val answered: List<CaseListItem>) {
     val isEmpty: Boolean get() = open.isEmpty() && answered.isEmpty()
 }
 
+/** Aplica el filtro y la búsqueda, sin importar tildes ni mayúsculas. */
 fun sectionCases(items: List<CaseListItem>, filter: CasesFilter, query: String): CaseSections {
     val words = normalize(query).split(' ').filter(String::isNotBlank)
     val matching = items.filter { item ->

@@ -1,3 +1,4 @@
+// Capturas de Mis casos, respuestas y Perfil. Actualizar: ./gradlew :app:updateDebugScreenshotTest
 package com.haki.ui.cases
 
 import androidx.compose.foundation.background
@@ -15,8 +16,6 @@ import com.haki.ui.components.HakiBottomBarItem
 import com.haki.ui.profile.ProfileGuestPreview
 import com.haki.ui.profile.ProfileUserPreview
 import com.haki.ui.theme.HakiTheme
-
-// Capturas del flujo 4e. Generar: ./gradlew :app:updateDebugScreenshotTest
 
 @Composable
 private fun WithBottomBar(content: @Composable () -> Unit) = HakiTheme {

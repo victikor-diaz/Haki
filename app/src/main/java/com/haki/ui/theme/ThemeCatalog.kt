@@ -1,3 +1,4 @@
+// Catálogo de tokens para las vistas previas; la app no lo usa.
 package com.haki.ui.theme
 
 import androidx.compose.foundation.background
@@ -19,9 +20,6 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-
-// Catálogo de tokens solo para desarrollo (no se usa en la app). Los nombres mostrados son
-// identificadores técnicos, no textos de interfaz, por eso no van en strings.xml.
 
 @Preview(name = "Colores", widthDp = 390, heightDp = 640)
 @Composable

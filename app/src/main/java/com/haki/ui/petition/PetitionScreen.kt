@@ -1,3 +1,4 @@
+// 12 a 15 · Nueva petición o tutela, en cuatro pasos.
 package com.haki.ui.petition
 
 import androidx.activity.compose.BackHandler
@@ -226,7 +227,6 @@ class PetitionActions(
     val onEditParties: () -> Unit = {},
 )
 
-/** 12 a 15 · Nueva petición o nueva tutela (los mismos cuatro pasos, con su contenido). */
 @Composable
 fun PetitionScreen(state: PetitionUiState, actions: PetitionActions, modifier: Modifier = Modifier) {
     val spacing = HakiTheme.spacing
@@ -323,6 +323,7 @@ fun PetitionScreen(state: PetitionUiState, actions: PetitionActions, modifier: M
     }
 }
 
+/** Paso 1: qué pide la persona y a qué entidad. */
 @Composable
 private fun StepGoal(state: PetitionUiState, text: PetitionText, actions: PetitionActions) {
     val goals = listOf(
@@ -361,6 +362,7 @@ private fun StepGoal(state: PetitionUiState, text: PetitionText, actions: Petiti
     }
 }
 
+/** Paso 2: fecha, lugar, autoridad, mercancía, testigos y fotos. */
 @Composable
 private fun StepFacts(state: PetitionUiState, text: PetitionText, actions: PetitionActions) {
     val draft = state.draft
@@ -484,10 +486,7 @@ private fun StepFacts(state: PetitionUiState, text: PetitionText, actions: Petit
     }
 }
 
-/**
- * "Sí hubo testigos": casilla en tarjeta; al marcarla aparece un contador − / + (1 a 10).
- * La tarjeta y los botones son controles separados para TalkBack.
- */
+/** "Sí hubo testigos": casilla que abre un contador de 1 a 10. */
 @Composable
 private fun WitnessCard(count: Int, onCheckedChange: (Boolean) -> Unit, onCountChange: (Int) -> Unit, modifier: Modifier = Modifier) {
     val checked = count > 0
@@ -547,6 +546,7 @@ internal fun PhotoRow(index: Int, onRemove: () -> Unit) {
     }
 }
 
+/** Paso 3: revisar los hechos y la entidad. */
 @Composable
 private fun StepReview(state: PetitionUiState, text: PetitionText, actions: PetitionActions) {
     var showEntity by rememberSaveable { mutableStateOf(false) }
@@ -581,6 +581,7 @@ private fun StepReview(state: PetitionUiState, text: PetitionText, actions: Peti
     }
 }
 
+/** Paso 4: datos, canal de respuesta y autorización. */
 @Composable
 private fun StepContact(state: PetitionUiState, text: PetitionText, actions: PetitionActions) {
     val draft = state.draft

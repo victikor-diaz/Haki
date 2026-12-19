@@ -1,3 +1,4 @@
+// Ajustes que se guardan en el teléfono; por ahora, el tamaño de texto.
 package com.haki.data.settings
 
 import android.content.Context
@@ -7,7 +8,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-/** Ajustes de la persona que se guardan en el teléfono (Perfil y ajustes). */
 interface SettingsRepository {
     val textSize: StateFlow<HakiTextSize>
     fun setTextSize(size: HakiTextSize)

@@ -1,3 +1,4 @@
+// Contenido de las guías de derechos; los textos están en strings.xml.
 package com.haki.data.rights
 
 import com.haki.R
@@ -14,12 +15,7 @@ interface RightsRepository {
     suspend fun guide(id: String): Guide?
 }
 
-/**
- * Guías de Tus derechos. El contenido se basa solo en la Constitución Política de 1991, la Ley 1801
- * de 2016, el Código Sustantivo del Trabajo, la Ley 1988 de 2019 y el Decreto 801 de 2022 (más la
- * Ley 1755 de 2015 en la guía de petición y el Decreto 2591 de 1991 en la de tutela). Pendiente de
- * validación legal: ver strings.xml.
- */
+/** Guías incluidas en la app, sacadas de las normas de [Law]. Falta que las valide un abogado. */
 class FakeRightsRepository(private val latencyMillis: Long = 300) : RightsRepository {
 
     override val guides: Flow<List<GuideSummary>> = flow {

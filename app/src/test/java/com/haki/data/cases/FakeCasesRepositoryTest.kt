@@ -1,3 +1,4 @@
+// Casos: explicar una respuesta, con y sin conexión, y borrar todo.
 package com.haki.data.cases
 
 import com.haki.data.network.NetworkMonitor

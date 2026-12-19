@@ -1,3 +1,4 @@
+// Estado de la conexión a internet.
 package com.haki.data.network
 
 import android.content.Context
@@ -17,6 +18,7 @@ interface NetworkMonitor {
     val isOnline: Flow<Boolean>
 }
 
+/** Escucha las redes del teléfono: hay conexión mientras quede una disponible. */
 class ConnectivityNetworkMonitor(context: Context) : NetworkMonitor {
     private val connectivity = context.getSystemService(ConnectivityManager::class.java)
 

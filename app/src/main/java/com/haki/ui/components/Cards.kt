@@ -1,3 +1,4 @@
+// Tarjetas, casillas y pasos numerados.
 package com.haki.ui.components
 
 import androidx.annotation.DrawableRes
@@ -52,6 +53,7 @@ enum class HakiCardShadow { None, Soft, Wide }
 @Immutable
 internal data class ToneColors(val container: Color, val border: Color, val content: Color)
 
+/** Colores según el tono. */
 internal fun HakiColors.forCard(tone: HakiCardTone) = when (tone) {
     HakiCardTone.Surface -> ToneColors(surface, outline, ink)
     HakiCardTone.Peach -> ToneColors(peach, peach, ink)
@@ -59,10 +61,7 @@ internal fun HakiColors.forCard(tone: HakiCardTone) = when (tone) {
     HakiCardTone.Error -> ToneColors(errorContainer, errorContainer, ink)
 }
 
-/**
- * Tarjeta base. Estándar: radio 18, relleno 14. Destacada ([large]): radio 24, relleno 18.
- * Si recibe [onClick] es pulsable y TalkBack la lee como un solo elemento.
- */
+/** Tarjeta base. [large] es la destacada; con [onClick], TalkBack la lee como un solo elemento. */
 @Composable
 fun HakiCard(
     modifier: Modifier = Modifier,
@@ -106,10 +105,7 @@ fun HakiCard(
     )
 }
 
-/**
- * Tarjeta de navegación: símbolo en caja durazno, título, descripción y flecha.
- * Se usa en Inicio, Tus derechos y Mis casos.
- */
+/** Tarjeta de navegación: símbolo, título, descripción y flecha. */
 @Composable
 fun HakiNavCard(
     @DrawableRes icon: Int,
@@ -187,10 +183,7 @@ fun HakiCheckItem(
     }
 }
 
-/**
- * Opción en tarjeta. [singleChoice] = elección única (radio, paso 1); si no, casilla independiente.
- * La opción marcada se resalta con [checkedTone] y, si es [large], con tarjeta destacada.
- */
+/** Opción en tarjeta: elección única con [singleChoice]; si no, casilla. */
 @Composable
 fun HakiCheckOption(
     title: String,
@@ -234,10 +227,7 @@ fun HakiCheckOption(
     }
 }
 
-/**
- * Casilla suelta, sin tarjeta (consentimientos de Crear cuenta). Toda la fila recibe el toque y
- * mide al menos 48 dp. Con [errorMessage] muestra el motivo debajo, igual que un campo inválido.
- */
+/** Casilla sin tarjeta: toda la fila recibe el toque y el error va debajo. */
 @Composable
 fun HakiCheckRow(
     title: String,
@@ -279,10 +269,7 @@ fun HakiCheckRow(
     }
 }
 
-/**
- * Confirmación de éxito: tarjeta menta con sombra amplia, círculo blanco con doble check, título,
- * texto y una acción opcional ("Volver a iniciar sesión"). Se anuncia sola al aparecer.
- */
+/** Confirmación de éxito con acción opcional; se anuncia sola al aparecer. */
 @Composable
 fun HakiSuccessCard(
     title: String,
@@ -318,10 +305,7 @@ fun HakiSuccessCard(
     }
 }
 
-/**
- * Paso numerado en cuerpo 16. En las guías el número va en negrita y naranja de texto ([accent]);
- * en las tarjetas del chat el Figma lo deja como texto normal.
- */
+/** Paso numerado; con [accent] el número va en negrita y naranja. */
 @Composable
 fun HakiNumberedStep(
     number: Int,

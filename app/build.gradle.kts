@@ -1,3 +1,4 @@
+// Módulo de la app: SDK, Compose, Firebase y pruebas.
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -8,8 +9,7 @@ plugins {
     alias(libs.plugins.compose.screenshot)
 }
 
-// Firebase se activa al poner app/google-services.json (consola de Firebase → Configuración del proyecto).
-// Sin ese archivo la app compila y usa los repositorios simulados.
+// Firebase se activa al poner app/google-services.json; sin él, la app usa datos simulados.
 if (file("google-services.json").exists()) {
     apply(plugin = libs.plugins.google.services.get().pluginId)
 }

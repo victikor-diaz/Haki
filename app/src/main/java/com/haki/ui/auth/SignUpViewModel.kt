@@ -1,3 +1,4 @@
+// 03 · Crear cuenta: valida el formulario y registra la cuenta.
 package com.haki.ui.auth
 
 import androidx.annotation.StringRes
@@ -44,11 +45,7 @@ data class SignUpUiState(
             confirmation.isNotEmpty() && !submitting
 }
 
-/**
- * 03 · Crear cuenta. La cuenta se crea con el correo (con él se entra y se recupera la contraseña),
- * más contraseña y confirmación con su lista de requisitos. El celular, el documento y los avisos
- * son opcionales; el tratamiento de datos es obligatorio.
- */
+/** Celular, documento y avisos son opcionales; el tratamiento de datos es obligatorio. */
 class SignUpViewModel(
     private val auth: AuthRepository,
     network: NetworkMonitor,

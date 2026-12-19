@@ -1,3 +1,4 @@
+// Cuándo avanza el asistente de la tutela y cuándo un caso la ofrece.
 package com.haki.ui.petition
 
 import com.haki.data.cases.CaseResponse
@@ -10,7 +11,6 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Cuándo deja avanzar el asistente de la tutela y cuándo el detalle de un caso ofrece presentarla. */
 class TutelaStateTest {
 
     private val tutela = PetitionDraft(kind = DocumentKind.Tutela)

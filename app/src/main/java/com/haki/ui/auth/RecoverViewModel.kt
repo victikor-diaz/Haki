@@ -1,3 +1,4 @@
+// 04 · Recuperar acceso: pide el enlace y controla el reenvío.
 package com.haki.ui.auth
 
 import androidx.annotation.StringRes
@@ -35,11 +36,7 @@ data class RecoverUiState(
     val canResend: Boolean get() = sentTo != null && secondsUntilResend == 0 && !submitting
 }
 
-/**
- * 04 · Recuperar acceso por correo. Firebase envía un enlace para crear la contraseña nueva en su
- * propia página; la app confirma el envío, deja reenviarlo pasado un minuto y vuelve a Acceso.
- * [initialEmail] es el que la persona ya había escrito en Acceso.
- */
+/** [initialEmail] es el correo que la persona ya había escrito en Acceso. */
 class RecoverViewModel(
     private val auth: AuthRepository,
     network: NetworkMonitor,
@@ -86,6 +83,7 @@ class RecoverViewModel(
         state.update { it.copy(sentTo = null, secondsUntilResend = 0, resent = false, banner = null) }
     }
 
+    /** Pide el enlace y muestra el resultado. */
     private fun send(email: String, resend: Boolean) {
         state.update { it.copy(submitting = true, banner = null, resent = false) }
         viewModelScope.launch {
@@ -101,6 +99,7 @@ class RecoverViewModel(
         }
     }
 
+    /** Cuenta el minuto de espera para reenviar. */
     private fun startCountdown() {
         countdown?.cancel()
         countdown = viewModelScope.launch {

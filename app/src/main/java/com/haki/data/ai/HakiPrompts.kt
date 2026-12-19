@@ -1,8 +1,8 @@
+// Instrucciones de la IA; son las mismas de functions/src/index.ts.
 package com.haki.data.ai
 
 import org.json.JSONObject
 
-/** Instrucciones de Haki para Gemini. Son las mismas de `functions/src/index.ts` (OpenAI). */
 internal object HakiPrompts {
 
     private const val BASE = """Eres Haki, una herramienta de orientación legal para personas en Colombia,
@@ -59,6 +59,7 @@ art. 31); si concedió y no cumplen, que se puede pedir al mismo juez el inciden
 (art. 52); si es el auto que admite, que el juez debe fallar en máximo 10 días (art. 86 C.P.).
 Si no se puede leer la respuesta, dilo en summary y deja las listas vacías."""
 
+    /** Mensaje con la petición enviada y la respuesta recibida. */
     fun explainRequest(petition: Map<String, Any?>, responseText: String): String =
         "Petición enviada: ${JSONObject(petition)}\n\n" +
             "Respuesta de la entidad (texto pegado): ${responseText.ifBlank { "(sin texto)" }}"

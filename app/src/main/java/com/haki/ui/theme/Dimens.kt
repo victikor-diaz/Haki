@@ -1,3 +1,4 @@
+// Espacios, radios, formas, tamaños, sombras y tiempos del diseño.
 package com.haki.ui.theme
 
 import androidx.compose.foundation.shape.CircleShape

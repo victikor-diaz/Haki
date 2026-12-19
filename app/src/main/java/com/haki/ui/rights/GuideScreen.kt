@@ -1,3 +1,4 @@
+// 09 · Guía de derecho: idea clave, pasos, base legal y fuentes oficiales.
 package com.haki.ui.rights
 
 import androidx.compose.foundation.background
@@ -59,7 +60,7 @@ fun GuideDestination(
     GuideScreen(state = state, onBack = onBack, onConsultHaki = onConsultHaki, onPrepare = onPrepare)
 }
 
-/** 09 · Guía de derecho. Pantalla completa (sin barra inferior), con scroll. */
+/** Pantalla completa, sin barra inferior. */
 @Composable
 fun GuideScreen(
     state: GuideUiState,
@@ -181,11 +182,7 @@ private fun GuideSectionCard(section: GuideSection) {
     }
 }
 
-/**
- * Abre la búsqueda "consultorio jurídico gratuito" en Google Maps (app o navegador), que ordena los
- * resultados por cercanía con la ubicación del teléfono. No pide permisos de ubicación a Haki ni
- * necesita una clave de Maps, y la lista se mantiene al día sola.
- */
+/** Busca en Google Maps consultorios jurídicos gratuitos cercanos, sin pedir permiso de ubicación. */
 @Composable
 private fun LegalAidMapButton() {
     val open = rememberOpenLink()

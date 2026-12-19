@@ -1,3 +1,4 @@
+// 08 · Tus derechos: buscador, filtros y lista de guías.
 package com.haki.ui.rights
 
 import androidx.compose.foundation.layout.Arrangement
@@ -52,7 +53,6 @@ fun RightsDestination(
     )
 }
 
-/** 08 · Tus derechos. Una sola lista perezosa: buscador, filtros, título y guías. */
 @Composable
 fun RightsScreen(
     state: RightsUiState,

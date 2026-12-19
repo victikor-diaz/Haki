@@ -1,3 +1,4 @@
+// 07 · Inicio: hablar con Haki, situaciones frecuentes, dato del día y Línea 123.
 package com.haki.ui.home
 
 import android.content.ActivityNotFoundException
@@ -101,7 +102,6 @@ fun HomeDestination(
     )
 }
 
-/** 07 · Inicio. */
 @Composable
 fun HomeScreen(
     state: HomeUiState,
@@ -331,6 +331,7 @@ private fun formatDate(calendar: Calendar, locale: Locale): String {
     return formatted.replaceFirstChar { if (it.isLowerCase()) it.titlecase(locale) else it.toString() }
 }
 
+/** Saludo según la hora, con el nombre si hay cuenta. */
 @Composable
 private fun greeting(name: String?, hour: Int): String {
     @StringRes val withName: Int

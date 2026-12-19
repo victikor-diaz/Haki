@@ -1,3 +1,4 @@
+// Fuentes y escala tipográfica.
 package com.haki.ui.theme
 
 import androidx.compose.runtime.Immutable
@@ -47,10 +48,7 @@ private fun text(size: Int, bold: Boolean = false, lineHeight: TextUnit = TextUn
     lineHeight = lineHeight,
 )
 
-/**
- * Escala tipográfica de Haki, extraída del Figma.
- * `Unspecified` en interlineado equivale al "normal" del diseño (métricas propias de la fuente).
- */
+/** Escala tomada del Figma; `Unspecified` es el interlineado normal de la fuente. */
 @Immutable
 data class HakiTypography(
     // Big Shoulders Display ExtraBold, mayúsculas
