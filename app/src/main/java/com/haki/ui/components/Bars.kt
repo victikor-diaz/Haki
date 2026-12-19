@@ -1,3 +1,4 @@
+// Encabezado, barra inferior y progreso de la petición.
 package com.haki.ui.components
 
 import androidx.annotation.DrawableRes
@@ -52,13 +53,7 @@ data class HakiTopBarAction(
     val onClick: () -> Unit,
 )
 
-/**
- * Encabezado de pantalla: botón Volver opcional, título en Big Shoulders (34, o 31 con subtítulo;
- * 27 con [longTitle], como "Crea una contraseña nueva"), subtítulo opcional y una acción. Respeta la barra de estado (edge-to-edge).
- *
- * Alturas del Figma: 64 con título solo, 68 con subtítulo, 52 sin botones. Los botones ocupan 48 dp
- * de alto (área táctil), por eso el relleno vertical es 8 y el título suma 2 arriba y abajo.
- */
+/** Encabezado: volver opcional, título, subtítulo y una acción. Respeta la barra de estado. */
 @Composable
 fun HakiTopBar(
     title: String,
@@ -129,10 +124,7 @@ data class HakiBottomBarItem<T>(
     val label: String,
 )
 
-/**
- * Barra inferior: blanca con línea arena arriba, 4 destinos de 78 × 56 dp, el activo en durazno.
- * Respeta la barra de navegación del sistema: usa su alto si supera el relleno del Figma (18).
- */
+/** Barra inferior de cuatro destinos, con el activo en durazno. */
 @Composable
 fun <T> HakiBottomBar(
     items: List<HakiBottomBarItem<T>>,
@@ -226,10 +218,7 @@ private fun <T> BottomBarItem(
     }
 }
 
-/**
- * Progreso de la petición: 4 segmentos de 5 dp, "PASO X DE 4" y la pregunta del paso.
- * TalkBack lee "Paso 1 de 4" y la pregunta como encabezado.
- */
+/** Progreso de la petición: 4 segmentos, "PASO X DE 4" y la pregunta del paso. */
 @Composable
 fun HakiStepProgress(
     current: Int,

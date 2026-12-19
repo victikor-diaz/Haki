@@ -1,3 +1,4 @@
+// 02 · Acceso: valida los campos e inicia sesión.
 package com.haki.ui.auth
 
 import androidx.annotation.StringRes
@@ -31,11 +32,7 @@ data class SignInUiState(
     val canSubmit: Boolean get() = email.isNotEmpty() && password.isNotEmpty() && !submitting
 }
 
-/**
- * 02 · Acceso con correo y contraseña. El celular ya no sirve para entrar: es un dato opcional
- * del registro. Los errores aparecen al salir de cada campo o al enviar, y se corrigen en vivo
- * mientras se escribe.
- */
+/** Los errores aparecen al salir del campo o al enviar, y se corrigen en vivo. */
 class SignInViewModel(
     private val auth: AuthRepository,
     private val session: SessionRepository,
@@ -51,8 +48,7 @@ class SignInViewModel(
         }
     }
 
-    // Un error visible se recalcula en cada cambio (desaparece al corregirlo); si no había, no aparece
-    // mientras la persona escribe: se espera a que salga del campo o envíe.
+    // Un error visible se recalcula al escribir; uno nuevo espera a que la persona salga del campo.
     fun onEmailChange(input: String) = state.update { s ->
         val email = input.trim()
         s.copy(email = email, emailError = s.emailError?.let { emailError(email) }, banner = null)

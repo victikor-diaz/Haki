@@ -1,3 +1,4 @@
+// 16 · Documento listo: copia el PDF y guarda el caso.
 package com.haki.ui.petition
 
 import android.content.ContentResolver
@@ -37,7 +38,6 @@ data class DocumentReadyUiState(
     val caseSaved: Boolean = false,
 )
 
-/** 16 · Documento listo. */
 class DocumentReadyViewModel(
     private val petitions: PetitionRepository,
     session: SessionRepository,

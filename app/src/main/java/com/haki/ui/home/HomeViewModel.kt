@@ -1,3 +1,4 @@
+// 07 · Inicio: nombre, foto, situaciones frecuentes y última consulta.
 package com.haki.ui.home
 
 import androidx.compose.runtime.Immutable

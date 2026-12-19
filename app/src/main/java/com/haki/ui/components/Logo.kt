@@ -1,3 +1,4 @@
+// Logo de Haki.
 package com.haki.ui.components
 
 import androidx.compose.foundation.Image
@@ -17,10 +18,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.haki.R
 import com.haki.ui.theme.HakiTheme
 
-/**
- * Logo de Haki dentro de su "área reservada" del Figma: un bloque de alto fijo con el logo centrado
- * (o alineado a la izquierda en Bienvenida). El alto del logo sale de su proporción original.
- */
+/** Bloque de alto fijo con el logo centrado, o a la izquierda en Bienvenida. */
 @Composable
 fun HakiLogo(
     width: Dp,

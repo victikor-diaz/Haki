@@ -1,3 +1,4 @@
+// Las cuatro pestañas y su barra inferior.
 package com.haki.ui.main
 
 import androidx.compose.animation.core.tween
@@ -40,13 +41,7 @@ import com.haki.ui.theme.HakiTheme
 /** Pestañas en el orden de la barra inferior. */
 enum class MainTab(val route: Any) { Home(HomeTab), Rights(RightsTab), Chat(ChatTab), Cases(CasesTab) }
 
-/**
- * Las cuatro pestañas con su barra inferior. Cada pestaña conserva su estado (scroll, búsqueda,
- * filtro) al cambiar de una a otra; atrás desde cualquier pestaña vuelve a Inicio y luego sale.
- *
- * [requestedTab] permite que una pantalla fuera de las pestañas (una guía) pida abrir una, por
- * ejemplo el Chat; se consume con [onTabRequestHandled].
- */
+/** Cada pestaña conserva su estado; [requestedTab] deja que otra pantalla pida abrir una. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun MainScreen(
@@ -84,8 +79,7 @@ fun MainScreen(
         NavHost(
             navController = tabsNav,
             startDestination = HomeTab,
-            // Con el teclado abierto la barra inferior se oculta y el contenido sube con él
-            // (el compositor del chat y el buscador quedan visibles).
+            // Con el teclado abierto la barra inferior se oculta y el contenido sube con él.
             modifier = Modifier
                 .weight(1f)
                 .imePadding(),

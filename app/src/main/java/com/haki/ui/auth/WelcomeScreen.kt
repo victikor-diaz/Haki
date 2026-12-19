@@ -1,3 +1,4 @@
+// 01 · Bienvenida: usar Haki sin cuenta, iniciar sesión o registrarse.
 package com.haki.ui.auth
 
 import androidx.compose.foundation.layout.Arrangement
@@ -49,7 +50,7 @@ fun WelcomeDestination(
     )
 }
 
-/** 01 · Bienvenida. Entrar sin registrarse va primero: el modo invitado no se esconde. */
+/** Entrar sin registrarse va primero: el modo invitado no se esconde. */
 @Composable
 fun WelcomeScreen(
     onContinueAsGuest: () -> Unit,

@@ -1,3 +1,4 @@
+// Campos de texto, contraseña y selección.
 package com.haki.ui.components
 
 import androidx.annotation.DrawableRes
@@ -53,13 +54,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.haki.R
 import com.haki.ui.theme.HakiTheme
 
-/**
- * Campo del Figma: etiqueta negrita 13 arriba, caja blanca de 50 dp con borde arena y radio 14.
- *
- * La etiqueta y el mensaje de error se dibujan dentro de la decoración del campo, así TalkBack
- * los lee junto con el valor y tocar la etiqueta enfoca el campo.
- * Con foco el borde pasa a tinta y con error a óxido, ambos más gruesos (no solo cambia el color).
- */
+/** La etiqueta y el error van dentro del campo para que TalkBack los lea con el valor. */
 @Composable
 fun HakiTextField(
     value: String,
@@ -181,10 +176,7 @@ fun HakiPasswordField(
     )
 }
 
-/**
- * Campo que abre un selector (fecha, hora, autoridad) en lugar del teclado.
- * Se ve igual que [HakiTextField] y se anuncia como botón con su etiqueta y valor.
- */
+/** Campo que abre un selector (fecha, hora, autoridad) y se anuncia como botón. */
 @Composable
 fun HakiSelectField(
     value: String?,
@@ -233,6 +225,7 @@ fun HakiSelectField(
     }
 }
 
+/** Caja común: etiqueta, borde según el estado y mensaje de ayuda o error. */
 @Composable
 private fun FieldFrame(
     label: String,

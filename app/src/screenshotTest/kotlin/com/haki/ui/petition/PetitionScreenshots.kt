@@ -1,10 +1,9 @@
+// Capturas de la petición y la tutela. Actualizar: ./gradlew :app:updateDebugScreenshotTest
 package com.haki.ui.petition
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import com.android.tools.screenshot.PreviewTest
-
-// Capturas del flujo 4d. Generar: ./gradlew :app:updateDebugScreenshotTest
 
 @PreviewTest
 @Preview(name = "12_Paso1", widthDp = 390, heightDp = 900, locale = "es")

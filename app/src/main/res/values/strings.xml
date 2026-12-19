@@ -227,13 +227,7 @@
     <string name="law_vendors_decree">Decreto 801 de 2022 · Política pública de vendedores informales</string>
     <string name="law_petition">Ley 1755 de 2015 · Derecho de petición</string>
 
-    <!--
-    Contenido de las guías: basado solo en la Constitución Política de 1991 (con sus reformas),
-    la Ley 1801 de 2016 (con sus modificaciones), el Código Sustantivo del Trabajo (actualizado),
-    la Ley 1988 de 2019 y el Decreto 801 de 2022. La guía de petición cita además la Ley 1755 de 2015.
-    Cada artículo citado se verificó en el texto oficial el 9 de noviembre de 2026 (ver Fuentes
-    oficiales en cada guía). TODO: validación de un abogado antes de publicar.
-    -->
+    <!-- Guías: cada artículo se cotejó con el texto oficial el 9 de noviembre de 2026. TODO: validación de un abogado antes de publicar. -->
 
     <!-- Guía: Si te decomisan mercancía -->
     <string name="guide_seizure_key">Por ocupar el espacio público la medida general es una multa tipo 1. El decomiso o la destrucción de la mercancía solo procede si el comportamiento se repite dos veces o más.</string>
@@ -567,11 +561,7 @@
     </plurals>
     <string name="preview_one_page">sin anexos</string>
 
-    <!--
-    Plantilla del PDF. Sigue la estructura del modelo de derecho de petición entregado por el equipo
-    legal (encabezado, asunto, HECHOS, PETICIONES, FUNDAMENTOS JURÍDICOS, ANEXOS, NOTIFICACIONES y
-    firma). TODO: validación de un abogado antes de publicar.
-    -->
+    <!-- Plantilla del PDF de la petición, según el modelo del equipo legal. TODO: validación de un abogado antes de publicar. -->
     <string name="pdf_place_date">Bogotá D. C., %1$s</string>
     <string name="pdf_addressee">Señores\n%1$s\nBogotá D. C.</string>
     <string name="pdf_subject">ASUNTO: DERECHO DE PETICIÓN – SOLICITUD DE %1$s</string>
@@ -855,11 +845,7 @@ No vendemos tus datos ni los compartimos con autoridades. Tú decides cuándo de
 Puedes borrar todo en cualquier momento con “Borrar historial”.</string>
     <string name="action_close">Cerrar</string>
 
-    <!--
-    Acción de tutela, a la par del derecho de petición. Estructura tomada de escritos de tutela
-    reales (Ref., HECHOS, DERECHOS VULNERADOS, PRETENSIONES, FUNDAMENTOS, PRUEBAS, JURAMENTO y
-    NOTIFICACIONES) y del art. 14 del Decreto 2591 de 1991. TODO: validación de un abogado antes de publicar.
-    -->
+    <!-- Tutela: estructura del art. 14 del Decreto 2591 de 1991. TODO: validación de un abogado antes de publicar. -->
     <string name="tutela_title">Nueva tutela</string>
     <string name="tutela_generate">Generar mi tutela</string>
     <string name="tutela_step1_question">¿Contra quién y por qué?</string>

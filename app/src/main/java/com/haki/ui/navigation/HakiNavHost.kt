@@ -1,3 +1,4 @@
+// Grafo de navegación: acceso, pestañas y pantallas que se abren encima.
 package com.haki.ui.navigation
 
 import androidx.compose.animation.AnimatedContentTransitionScope
@@ -36,10 +37,7 @@ import com.haki.ui.petition.PetitionDestination
 import com.haki.ui.rights.GuideDestination
 import com.haki.ui.theme.HakiTheme
 
-/**
- * Grafo de navegación. Al entrar a la app (cuenta, invitado o registro) se borra el flujo de acceso:
- * el botón atrás desde Inicio sale de la app en lugar de volver a Bienvenida.
- */
+/** Al entrar se borra el flujo de acceso: atrás desde Inicio sale de la app. */
 @Composable
 fun HakiNavHost(
     modifier: Modifier = Modifier,
@@ -69,8 +67,7 @@ fun HakiNavHost(
     val enterApp: () -> Unit = {
         val inApp = runCatching { navController.getBackStackEntry(MainRoute) }.isSuccess
         if (inApp) {
-            // Cuenta creada o sesión iniciada desde dentro de la app (por ejemplo, al guardar un caso):
-            // vuelve a la pantalla donde estaba la persona.
+            // Si la cuenta se creó dentro de la app, vuelve a donde estaba la persona.
             if (!navController.popBackStack(SignUpRoute, inclusive = true)) {
                 navController.popBackStack(SignInRoute, inclusive = true)
             }

@@ -1,3 +1,4 @@
+// Piezas que comparten las pantallas de acceso: avisos y requisitos de contraseña.
 package com.haki.ui.auth
 
 import androidx.annotation.StringRes
@@ -40,11 +41,7 @@ sealed interface AuthBanner {
     }
 }
 
-/**
- * Muestra "Sin conexión" si el teléfono está desconectado (aunque nada haya fallado aún), o el aviso
- * del último envío fallido. Aparece y desaparece con un movimiento corto.
- * La separación [gap] va dentro del aviso para no dejar un hueco cuando no hay nada que mostrar.
- */
+/** Muestra "Sin conexión" o el aviso del último envío fallido. */
 @Composable
 fun AuthBannerArea(
     banner: AuthBanner?,
@@ -56,7 +53,6 @@ fun AuthBannerArea(
     val motion = HakiTheme.motion
     val shown = if (isOffline) AuthBanner.Offline else banner
     // Conserva el último aviso mientras se anima su salida.
-    // Guardado fuera del sistema de estado: solo se lee durante la salida y no debe recomponer.
     val lastShown = remember { arrayOfNulls<AuthBanner>(1) }
     if (shown != null) lastShown[0] = shown
     AnimatedVisibility(

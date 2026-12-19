@@ -1,3 +1,4 @@
+// Tema de Haki sobre Material 3; solo tiene versión clara.
 package com.haki.ui.theme
 
 import androidx.compose.material3.ColorScheme
@@ -11,10 +12,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 
-/**
- * Tamaño de texto elegido en Perfil y ajustes. Se multiplica por el tamaño de letra del sistema,
- * así ambos ajustes se respetan. El diseño solo muestra "Mediano" (valor por defecto).
- */
+/** Tamaño de texto de la app; se multiplica por el del sistema. */
 enum class HakiTextSize(val scale: Float) {
     Small(0.9f),
     Medium(1f),
@@ -22,13 +20,7 @@ enum class HakiTextSize(val scale: Float) {
     ExtraLarge(1.3f),
 }
 
-/**
- * Tema de Haki. Solo existe versión clara: el diseño no define modo oscuro.
- *
- * Los componentes leen los tokens con `HakiTheme.colors`, `HakiTheme.typography`, etc.
- * MaterialTheme se configura con los mismos valores para que los componentes de Material 3
- * que se reutilicen (ripple, selección de texto, diálogos) hereden la identidad de Haki.
- */
+/** Entrega los tokens de Haki y configura MaterialTheme con los mismos valores. */
 @Composable
 fun HakiTheme(
     textSize: HakiTextSize = HakiTextSize.Medium,

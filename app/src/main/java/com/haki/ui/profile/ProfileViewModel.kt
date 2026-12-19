@@ -1,3 +1,4 @@
+// 20 · Perfil y ajustes: foto, tamaño de texto, historial y cerrar sesión.
 package com.haki.ui.profile
 
 import android.net.Uri
@@ -36,7 +37,6 @@ data class ProfileUiState(
     val isGuest: Boolean get() = session !is Session.User
 }
 
-/** 20 · Perfil y ajustes. */
 class ProfileViewModel(
     private val session: SessionRepository,
     private val settings: SettingsRepository,

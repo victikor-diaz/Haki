@@ -1,3 +1,4 @@
+// Casos en Firestore (users/{uid}/cases), con copia en el teléfono para verlos sin conexión.
 package com.haki.data.cases
 
 import android.content.ContentResolver
@@ -31,6 +32,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
+/** Caso tal como se guarda en Firestore. */
 @Serializable
 private data class CaseDocument(
     val number: String,
@@ -41,6 +43,7 @@ private data class CaseDocument(
     val external: Boolean = false,
 )
 
+/** Respuesta de la entidad tal como se guarda en Firestore. */
 @Serializable
 private data class ResponseDocument(
     val receivedUtcMillis: Long,
@@ -58,11 +61,7 @@ private data class ExplanationDto(
     val deadline: HintDto? = null,
 )
 
-/**
- * Casos en `users/{uid}/cases/{número}`. Firestore guarda una copia en el teléfono, así que
- * los casos se ven y se guardan también sin conexión. La explicación de la respuesta la escribe
- * la IA de Haki ([HakiAi]), que también lee las fotos y PDF adjuntos.
- */
+/** La IA explica cada respuesta y también lee las fotos y los PDF adjuntos. */
 class FirebaseCasesRepository(
     private val backend: FirebaseBackend,
     private val ai: HakiAi,
@@ -109,6 +108,7 @@ class FirebaseCasesRepository(
     override suspend fun explain(number: String, response: CaseResponse): ExplainResult =
         scope.async { explainNow(number, response) }.await()
 
+    /** Guarda la respuesta, se la pasa a la IA y guarda la explicación. */
     private suspend fun explainNow(number: String, response: CaseResponse): ExplainResult {
         val case = case(number) ?: return ExplainResult.Failed
         if (!network.isOnline.first()) return ExplainResult.Offline
@@ -153,6 +153,7 @@ class FirebaseCasesRepository(
         }
     }
 
+    /** Escucha los casos de la cuenta, ordenados por fecha. */
     private fun listen(uid: String) {
         listener = backend.userCollection(uid, CASES).addSnapshotListener { snapshot, error ->
             if (error != null || snapshot == null) return@addSnapshotListener
@@ -166,6 +167,7 @@ class FirebaseCasesRepository(
         }
     }
 
+    /** Guarda el caso en Firestore. */
     private fun write(case: SavedCase) {
         val uid = uid ?: return
         backend.userCollection(uid, CASES).document(case.number).set(
@@ -219,6 +221,7 @@ class FirebaseCasesRepository(
 private fun SavedCase.aiContext(): Map<String, Any?> =
     if (external) mapOf("madeOutsideHaki" to true) else draft.summary()
 
+/** Resumen del borrador para la IA: tutela, petición libre o guiada. */
 private fun PetitionDraft.summary(): Map<String, Any?> = if (isTutela) {
     // La respuesta de una tutela la da el juzgado (auto o fallo), no la entidad: la IA lo necesita.
     mapOf(
@@ -250,6 +253,7 @@ private fun PetitionDraft.summary(): Map<String, Any?> = if (isTutela) {
 
 private fun LocalizedText.plain(): String = (this as? LocalizedText.Plain)?.value.orEmpty()
 
+/** Conversión entre lo que guarda Firestore y lo que usa la app. */
 private fun ExplanationDto.toModel() = ResponseExplanation(
     summary = LocalizedText.Plain(summary),
     decisions = decisions.map { Decision(LocalizedText.Plain(it.title), LocalizedText.Plain(it.body)) },

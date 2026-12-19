@@ -1,3 +1,4 @@
+// 10 y 11 · Chat: saludo con sugerencias o conversación, con el compositor siempre abajo.
 package com.haki.ui.chat
 
 import android.app.Activity
@@ -125,7 +126,6 @@ class ChatActions(
     val onPrepareTutela: () -> Unit = {},
 )
 
-/** 10 · Chat vacío y 11 · Chat con respuesta. El compositor queda siempre abajo. */
 @Composable
 fun ChatScreen(
     state: ChatUiState,
@@ -211,10 +211,7 @@ fun ChatScreen(
     }
 }
 
-/**
- * Chat vacío: saludo, sugerencias y aviso de privacidad arriba; la frase "Tus mensajes aparecerán
- * aquí" centrada en el espacio libre, como en el Figma. Con texto grande todo hace scroll.
- */
+/** Chat vacío: saludo, sugerencias y aviso de privacidad. */
 @Composable
 private fun EmptyChat(onSuggestion: (String) -> Unit, onOtherProblem: () -> Unit, modifier: Modifier = Modifier) {
     val spacing = HakiTheme.spacing
@@ -258,6 +255,7 @@ private fun EmptyChat(onSuggestion: (String) -> Unit, onOtherProblem: () -> Unit
     }
 }
 
+/** Lista de mensajes que se mueve sola al llegar uno nuevo. */
 @Composable
 private fun Conversation(
     state: ChatUiState,
@@ -297,6 +295,7 @@ private fun Conversation(
     }
 }
 
+/** Mensaje de la persona, con reintento si no se pudo enviar. */
 @Composable
 private fun UserMessage(message: ChatMessage.FromUser, onRetry: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(HakiTheme.spacing.s8)) {

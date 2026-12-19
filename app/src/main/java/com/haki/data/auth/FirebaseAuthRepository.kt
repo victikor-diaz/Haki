@@ -1,3 +1,4 @@
+// Cuentas con Firebase Auth; el perfil queda en users/{uid}.
 package com.haki.data.auth
 
 import com.google.firebase.FirebaseNetworkException
@@ -17,19 +18,12 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.tasks.await
 import java.util.Locale
 
-/**
- * Cuentas con Firebase Auth (correo y contraseña). El perfil (nombre, correo y, si los dio,
- * celular y documento) queda en `users/{uid}`.
- *
- * Si la persona venía como invitada, su cuenta anónima se convierte en la nueva cuenta y
- * conserva el chat y los casos.
- *
- * [languageTag]: idioma de la app, para que el correo de recuperación llegue en español.
- */
+/** La cuenta anónima del invitado se convierte en la nueva y conserva su chat y sus casos. */
 class FirebaseAuthRepository(
     private val backend: FirebaseBackend,
     private val network: NetworkMonitor,
     private val session: SessionRepository,
+    /** Idioma del correo de recuperación. */
     private val languageTag: () -> String,
 ) : AuthRepository {
 
@@ -52,8 +46,7 @@ class FirebaseAuthRepository(
             },
         )
         user.updateProfile(userProfileChangeRequest { displayName = request.name }).await()
-        // La cuenta ya existe: el perfil no se espera, Firestore lo sube cuando pueda (sin señal,
-        // o si las reglas lo rechazan) y el registro no falla por eso.
+        // El perfil no se espera: Firestore lo sube cuando pueda y el registro no falla por eso.
         backend.userDocument(user.uid).set(
             buildMap {
                 put("name", request.name)
@@ -74,12 +67,12 @@ class FirebaseAuthRepository(
         try {
             auth.sendPasswordResetEmail(email).await()
         } catch (e: FirebaseAuthInvalidUserException) {
-            // Sin cuenta con ese correo: se responde igual que si existiera (la protección contra
-            // enumeración de Firebase hace lo mismo cuando está activa).
+            // Sin cuenta con ese correo se responde igual, para no revelarlo.
         }
         AuthResult.Success
     }
 
+    /** Revisa la conexión y convierte los errores de Firebase en un [AuthResult]. */
     private suspend fun guarded(block: suspend () -> AuthResult): AuthResult {
         if (!network.isOnline.first()) return AuthResult.Offline
         return try {

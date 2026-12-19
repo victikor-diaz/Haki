@@ -1,3 +1,4 @@
+// Chat con la IA; la conversación se guarda en users/{uid}/messages para retomarla.
 package com.haki.data.chat
 
 import android.util.Log
@@ -43,10 +44,6 @@ internal data class StepsCardDto(val title: String, val steps: List<String>)
 @Serializable
 internal data class HintDto(val title: String, val body: String)
 
-/**
- * Chat con la IA de Haki ([HakiAi]). La conversación se
- * guarda en `users/{uid}/messages` para retomarla al volver a abrir la app.
- */
 class FirebaseChatRepository(
     private val backend: FirebaseBackend,
     private val ai: HakiAi,
@@ -95,11 +92,7 @@ class FirebaseChatRepository(
         }
     }
 
-    /**
-     * Corre en el ámbito de la app y no en el de la pantalla: si la persona cambia de pestaña
-     * mientras Haki responde, la respuesta igual llega (antes se cancelaba y el mensaje quedaba
-     * sin respuesta y sin opción de reintentar).
-     */
+    /** Corre en el ámbito de la app: la respuesta llega aunque la persona cambie de pestaña. */
     private suspend fun deliver(messageId: Long): SendResult = scope.async {
         pending.value = true
         try {
@@ -109,6 +102,7 @@ class FirebaseChatRepository(
         }
     }.await()
 
+    /** Le pasa los últimos mensajes a la IA y guarda su respuesta. */
     private suspend fun deliverNow(messageId: Long): SendResult {
         if (!network.isOnline.first()) {
             setFailed(messageId, true)
@@ -161,6 +155,7 @@ class FirebaseChatRepository(
         pending.forEach { save(it) }
     }
 
+    /** Guarda un mensaje en Firestore. */
     private fun save(message: ChatMessage, reply: HakiReplyDto? = null) {
         val uid = uid ?: return
         val data = when (message) {
@@ -175,6 +170,7 @@ class FirebaseChatRepository(
             .set(data + mapOf(FIELD_ID to message.id, "createdAt" to FieldValue.serverTimestamp()))
     }
 
+    /** Marca o desmarca un mensaje como no enviado. */
     private fun setFailed(messageId: Long, failed: Boolean, limitReached: Boolean = false) {
         state.update { list ->
             list.map {
@@ -195,6 +191,7 @@ class FirebaseChatRepository(
     }
 }
 
+/** Conversión de mensajes entre la app, la IA y Firestore. */
 private fun ChatMessage.toAiMessage(): AiMessage = when (this) {
     is ChatMessage.FromUser -> AiMessage(fromUser = true, text = text)
     is ChatMessage.FromHaki -> AiMessage(fromUser = false, text = (text as? LocalizedText.Plain)?.value.orEmpty())

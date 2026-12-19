@@ -1,3 +1,4 @@
+// Diálogos de la petición: opciones, fecha, hora y cuenta.
 package com.haki.ui.petition
 
 import androidx.compose.foundation.layout.Arrangement
@@ -90,6 +91,7 @@ fun HakiDateDialog(initialUtcMillis: Long?, onConfirm: (Long) -> Unit, onDismiss
     }
 }
 
+/** Hora aproximada de los hechos. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HakiTimeDialog(initialHour: Int?, initialMinute: Int?, onConfirm: (Int, Int) -> Unit, onDismiss: () -> Unit) {
@@ -115,10 +117,7 @@ fun HakiTimeDialog(initialHour: Int?, initialMinute: Int?, onConfirm: (Int, Int)
     )
 }
 
-/**
- * Explicación para invitados al guardar (el Figma: "te explicaremos cómo crear una cuenta").
- * Nunca bloquea: "Ahora no" vuelve a la pantalla sin perder nada.
- */
+/** Le explica la cuenta al invitado que guarda; con "Ahora no" no pierde nada. */
 @Composable
 fun AccountPromptDialog(
     onSignUp: () -> Unit,

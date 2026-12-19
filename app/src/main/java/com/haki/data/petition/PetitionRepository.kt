@@ -1,3 +1,4 @@
+// Petición o tutela en curso y los documentos que genera.
 package com.haki.data.petition
 
 import com.haki.data.cases.CasesRepository
@@ -13,20 +14,13 @@ import java.io.File
 import java.util.Date
 import java.util.Locale
 
-/**
- * Petición o tutela en curso y documentos generados. Los borradores y casos guardados viven en
- * [CasesRepository] (Mis casos).
- */
 interface PetitionRepository {
     val draft: StateFlow<PetitionDraft>
     val lastGenerated: StateFlow<GeneratedPetition?>
 
     /** Empieza una petición nueva; [name] precarga "Nombre para la petición" si la cuenta lo tiene. */
     fun startNew(name: String?)
-    /**
-     * Empieza una acción de tutela. Con [fromCase] (una petición de Haki ya generada) la precarga
-     * con la entidad, los hechos, la orden de responder y la petición como prueba.
-     */
+    /** Empieza una tutela; con [fromCase] la precarga con los datos de una petición ya generada. */
     fun startTutela(name: String?, fromCase: String? = null)
     /** Retoma un borrador guardado desde Mis casos. `false` si ya no existe. */
     fun resume(number: String): Boolean
@@ -39,6 +33,7 @@ interface PetitionRepository {
     fun clear()
 }
 
+/** Tiene el borrador en memoria y guarda los casos en [CasesRepository]. */
 class LocalPetitionRepository(
     private val cases: CasesRepository,
     private val generatePdf: (PetitionDraft, String, Locale, Long) -> File,

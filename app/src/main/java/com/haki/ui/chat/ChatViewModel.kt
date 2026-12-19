@@ -1,3 +1,4 @@
+// 10 y 11 · Chat: envía, dicta, reintenta y borra mensajes.
 package com.haki.ui.chat
 
 import androidx.compose.runtime.Immutable
@@ -29,10 +30,7 @@ data class ChatUiState(
     val canSend: Boolean get() = draft.isNotBlank() && !waiting
 }
 
-/**
- * 10 y 11 · Chat. Una sola pestaña: vacía muestra el saludo y las sugerencias; con mensajes, la
- * conversación ("Tu situación"). El borrador sobrevive al cierre de la app en segundo plano.
- */
+/** El borrador sobrevive al cierre de la app en segundo plano. */
 class ChatViewModel(
     private val chat: ChatRepository,
     network: NetworkMonitor,

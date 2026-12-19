@@ -1,3 +1,4 @@
+// 02 · Acceso: correo y contraseña, o usar Haki sin cuenta.
 package com.haki.ui.auth
 
 import androidx.compose.foundation.layout.Column
@@ -60,7 +61,6 @@ fun SignInDestination(
     )
 }
 
-/** 02 · Acceso. */
 @Composable
 fun SignInScreen(
     state: SignInUiState,

@@ -1,3 +1,4 @@
+// 12 a 15 · Nueva petición o tutela: respuestas, validación y PDF.
 package com.haki.ui.petition
 
 import androidx.annotation.StringRes
@@ -85,10 +86,7 @@ data class PetitionUiState(
         }
 }
 
-/**
- * 12 a 15 · Nueva petición o tutela. Los cuatro pasos viven en una sola pantalla con su estado
- * compartido; atrás (botón o sistema) vuelve al paso anterior y desde el paso 1 sale del flujo.
- */
+/** Atrás vuelve al paso anterior; desde el paso 1 sale del flujo. */
 class PetitionViewModel(
     private val petitions: PetitionRepository,
     session: SessionRepository,
@@ -245,6 +243,7 @@ class PetitionViewModel(
     fun dismissAccountPrompt() = local.update { it.copy(showAccountPrompt = false) }
     fun onGeneratedHandled() = local.update { it.copy(generated = false) }
 
+    /** Revisa el paso 4 y genera el PDF. */
     private fun generate(draft: PetitionDraft, locale: Locale) {
         val errors = PetitionErrors(
             name = R.string.error_name_required.takeIf { draft.name.isBlank() },
@@ -270,6 +269,7 @@ class PetitionViewModel(
         }
     }
 
+    /** Cambia de paso y lo guarda por si el sistema cierra la app. */
     private fun goTo(step: Int) {
         savedState[KEY_STEP] = step
         local.update { it.copy(step = step, errors = PetitionErrors(), draftSaved = false, generateFailed = false) }

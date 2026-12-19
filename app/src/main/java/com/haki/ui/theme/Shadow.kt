@@ -1,3 +1,4 @@
+// Sombra de las tarjetas destacadas (y = 6, desenfoque 9 o 18, tinta al 6 %).
 package com.haki.ui.theme
 
 import androidx.compose.runtime.Composable
@@ -8,7 +9,6 @@ import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 
-/** Sombra suave de tarjeta destacada del Figma (y = 6, desenfoque 9 o 18, tinta al 6 %). */
 @Composable
 fun Modifier.hakiCardShadow(shape: Shape, large: Boolean = false): Modifier {
     val elevation = HakiTheme.elevation

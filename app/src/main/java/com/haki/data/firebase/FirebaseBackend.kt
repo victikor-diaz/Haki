@@ -1,3 +1,4 @@
+// Acceso a Firebase: cuentas, datos de cada persona en users/{uid} y Cloud Functions.
 package com.haki.data.firebase
 
 import android.content.Context
@@ -19,10 +20,6 @@ import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 
-/**
- * Acceso a Firebase: Auth (cuentas e invitados anónimos), Firestore (datos de cada persona en
- * `users/{uid}`) y Cloud Functions (la IA de Haki, que guarda la clave de OpenAI en el servidor).
- */
 class FirebaseBackend {
     val auth: FirebaseAuth = Firebase.auth
     private val firestore = Firebase.firestore
@@ -39,6 +36,7 @@ class FirebaseBackend {
     suspend fun ensureSignedIn(): String =
         auth.currentUser?.uid ?: checkNotNull(auth.signInAnonymously().await().user).uid
 
+    /** Colección propia de la persona: cases o messages. */
     fun userCollection(uid: String, name: String): CollectionReference =
         firestore.collection(USERS).document(uid).collection(name)
 

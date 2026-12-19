@@ -1,0 +1,26 @@
+Copyright (c) 2026 Victor Manuel Díaz Ramírez. Todos los derechos reservados.
+
+Este repositorio es público para que se pueda leer como muestra de trabajo.
+Verlo no concede ninguna licencia: sin permiso escrito del autor no se permite
+copiar, modificar, distribuir, publicar, sublicenciar, vender ni usar este
+código, en todo o en parte. Solo aplica lo que permiten los Términos de
+servicio de GitHub para repositorios públicos (verlo y bifurcarlo dentro de
+GitHub).
+
+El nombre Haki, el logo, la identidad visual y los textos de la app tampoco
+están licenciados.
+
+Haki da orientación y no reemplaza a un abogado. Los textos legales de la app
+están pendientes de la revisión de un abogado.
+
+Componentes de terceros, cada uno con su propia licencia:
+
+- Atkinson Hyperlegible, de Braille Institute of America: SIL Open Font
+  License 1.1. Ver docs/licencias/AtkinsonHyperlegible-OFL.txt.
+- Big Shoulders Display, de The Big Shoulders Project Authors: SIL Open Font
+  License 1.1. Ver docs/licencias/BigShouldersDisplay-OFL.txt.
+- Iconos de Lucide: licencia ISC, y MIT los que vienen de Feather.
+  Ver docs/licencias/Lucide.txt.
+- Logos de las insignias, de Simple Icons: CC0 1.0.
+- Dependencias de Gradle y de npm: la licencia de cada paquete, en
+  gradle/libs.versions.toml y functions/package-lock.json.

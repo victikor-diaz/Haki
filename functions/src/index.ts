@@ -1,12 +1,4 @@
-/**
- * Backend de Haki: la IA (OpenAI) vive aquí para que la clave nunca viaje dentro de la app.
- *
- * - `hakiChat`: responde en el chat con el formato de las tarjetas del diseño.
- * - `explainResponse`: explica en lenguaje sencillo lo que respondió la entidad o el juzgado
- *   (texto, fotos o PDF), para peticiones y acciones de tutela.
- *
- * Ambas exigen sesión de Firebase (la persona invitada entra como anónima).
- */
+// IA de Haki con OpenAI: la clave vive en el servidor y nunca en la app.
 import { initializeApp } from "firebase-admin/app";
 import { defineSecret, defineString } from "firebase-functions/params";
 import { HttpsError, onCall } from "firebase-functions/v2/https";
@@ -33,6 +25,7 @@ const MAX_MESSAGES = 20;
 const MAX_TEXT = 4_000;
 const MAX_ATTACHMENTS = 5;
 
+// Instrucciones comunes; son las mismas de HakiPrompts.kt.
 const BASE_PROMPT = `Eres Haki, una herramienta de orientación legal para personas en Colombia,
 sobre todo vendedores informales y personas que tuvieron un problema con la policía o una
 autoridad (decomisos, comparendos, desalojos del espacio público, trámites).
@@ -87,6 +80,7 @@ art. 31); si concedió y no cumplen, que se puede pedir al mismo juez el inciden
 (art. 52); si es el auto que admite, que el juez debe fallar en máximo 10 días (art. 86 C.P.).
 Si no se puede leer la respuesta, dilo en summary y deja las listas vacías.`;
 
+// Esquemas del JSON que devuelve la IA.
 const hint = {
   type: ["object", "null"],
   additionalProperties: false,
@@ -146,6 +140,7 @@ interface ExplainRequest {
   attachments?: Attachment[];
 }
 
+// Responde en el chat con el formato de las tarjetas de la app.
 export const hakiChat = onCall<ChatRequest>(callOptions, async (request) => {
   requireAuth(request.auth);
   const messages = (request.data.messages ?? [])
@@ -161,6 +156,7 @@ export const hakiChat = onCall<ChatRequest>(callOptions, async (request) => {
   return ask(CHAT_PROMPT + languageNote(request.data.locale), input, "haki_reply", CHAT_SCHEMA);
 });
 
+// Explica la respuesta de una entidad o un juzgado: texto, fotos o PDF.
 export const explainResponse = onCall<ExplainRequest>(callOptions, async (request) => {
   requireAuth(request.auth);
   const { petition, responseText, attachments = [] } = request.data;
@@ -191,6 +187,7 @@ export const explainResponse = onCall<ExplainRequest>(callOptions, async (reques
   );
 });
 
+// Llama a OpenAI y devuelve el JSON del esquema.
 async function ask(
   instructions: string,
   input: ResponseInputItem[],
@@ -212,6 +209,7 @@ async function ask(
   }
 }
 
+// Exige sesión; el invitado entra como anónimo.
 function requireAuth(auth: unknown): void {
   if (!auth) throw new HttpsError("unauthenticated", "Inicia sesión o entra como invitado.");
 }

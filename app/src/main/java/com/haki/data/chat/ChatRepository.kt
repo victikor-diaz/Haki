@@ -1,3 +1,4 @@
+// Mensajes del chat y contrato de la conversación con Haki.
 package com.haki.data.chat
 
 import androidx.compose.runtime.Immutable
@@ -33,6 +34,7 @@ data class ReplyDetails(
     val offersTutela: Boolean = false,
 )
 
+/** Mensaje de la persona o de Haki. */
 @Immutable
 sealed interface ChatMessage {
     val id: Long
@@ -47,13 +49,14 @@ sealed interface ChatMessage {
     data class FromHaki(override val id: Long, val text: LocalizedText, val details: ReplyDetails? = null) : ChatMessage
 }
 
+/** Resultado de enviar un mensaje. */
 sealed interface SendResult {
     data object Sent : SendResult
     data object Offline : SendResult
     data object Failed : SendResult
 }
 
-/** Conversación con Haki. El backend real reemplaza a [FakeChatRepository]; Room guardará el historial. */
+/** Enviar, reintentar y borrar la conversación. */
 interface ChatRepository {
     val messages: StateFlow<List<ChatMessage>>
     /** Haki está preparando una respuesta. Sigue aunque la persona salga del chat. */
@@ -64,10 +67,7 @@ interface ChatRepository {
     fun clear()
 }
 
-/**
- * Respuestas guionizadas con los textos del Figma: la primera respuesta es la del diagnóstico
- * ("Qué puedes hacer") y las siguientes, la segunda del diseño ("Anota esto").
- */
+/** Respuestas de ejemplo con los textos del Figma, para trabajar sin backend. */
 class FakeChatRepository(
     private val network: NetworkMonitor,
     private val latencyMillis: Long = 1_200,
@@ -98,6 +98,7 @@ class FakeChatRepository(
         repliesSent = 0
     }
 
+    /** Responde con el guion; sin conexión marca el mensaje como no enviado. */
     private suspend fun deliver(messageId: Long): SendResult {
         if (!network.isOnline.first()) {
             markFailed(messageId)

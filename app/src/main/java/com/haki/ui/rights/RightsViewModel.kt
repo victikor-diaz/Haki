@@ -1,3 +1,4 @@
+// 08 · Tus derechos: carga las guías y aplica la búsqueda y el filtro.
 package com.haki.ui.rights
 
 import androidx.compose.runtime.Immutable
@@ -25,10 +26,7 @@ data class RightsUiState(
     val loadFailed: Boolean = false,
 )
 
-/**
- * 08 · Tus derechos. La búsqueda y el filtro se guardan en el SavedStateHandle: sobreviven a que el
- * sistema cierre la app en segundo plano (frecuente en teléfonos de gama baja).
- */
+/** La búsqueda y el filtro sobreviven a que el sistema cierre la app. */
 class RightsViewModel(
     private val rights: RightsRepository,
     private val savedState: SavedStateHandle,

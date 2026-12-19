@@ -1,3 +1,4 @@
+// 18 · Agregar respuesta: fotos, PDF o texto de lo que contestó la entidad.
 package com.haki.ui.cases
 
 import android.content.Context
@@ -94,13 +95,13 @@ fun AddResponseDestination(
     )
 }
 
+/** Archivo temporal donde la cámara guarda la foto. */
 private fun newPhotoUri(context: Context): Uri {
     val folder = File(context.cacheDir, "responses").apply { mkdirs() }
     val file = File(folder, "respuesta-${System.currentTimeMillis()}.jpg")
     return FileProvider.getUriForFile(context, "${context.packageName}.files", file)
 }
 
-/** 18 · Agregar respuesta. */
 @Composable
 fun AddResponseScreen(
     state: AddResponseUiState,

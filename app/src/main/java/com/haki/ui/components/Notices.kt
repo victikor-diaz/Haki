@@ -1,3 +1,4 @@
+// Avisos y títulos de sección.
 package com.haki.ui.components
 
 import androidx.annotation.DrawableRes
@@ -43,6 +44,7 @@ enum class HakiNoticeTone {
 @Immutable
 private data class NoticeColors(val container: Color, val content: Color, @param:DrawableRes val icon: Int)
 
+/** Colores e ícono según el tono. */
 private fun HakiColors.forNotice(tone: HakiNoticeTone) = when (tone) {
     HakiNoticeTone.Info -> NoticeColors(peach, ink, R.drawable.ic_circle_help)
     HakiNoticeTone.Success -> NoticeColors(successContainer, onSuccess, R.drawable.ic_check_circle)
@@ -50,11 +52,7 @@ private fun HakiColors.forNotice(tone: HakiNoticeTone) = when (tone) {
     HakiNoticeTone.Error -> NoticeColors(errorContainer, onError, R.drawable.ic_circle_alert)
 }
 
-/**
- * Aviso: ícono de 20 dp, título negrita 14 y texto 13, radio 14, relleno 12.
- * El ícono toma el color del texto. Los avisos de error se anuncian solos ([announce]).
- * [actionLabel] agrega un enlace (por ejemplo "Reintentar") que TalkBack enfoca aparte.
- */
+/** Aviso con ícono, título y texto. [actionLabel] agrega un enlace y los errores se anuncian solos. */
 @Composable
 fun HakiNotice(
     title: String,
@@ -99,10 +97,7 @@ fun HakiNotice(
     }
 }
 
-/**
- * Título de sección en Big Shoulders 24, con un dato opcional a la derecha ("4 guías", "Opcional").
- * Con [onTrailingClick] el dato es un enlace ("Ver todas") con área táctil de 48 dp.
- */
+/** Título de sección con un dato opcional; con [onTrailingClick] es un enlace. */
 @Composable
 fun HakiSectionTitle(
     title: String,

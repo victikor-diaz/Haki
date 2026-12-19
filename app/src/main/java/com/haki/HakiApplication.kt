@@ -1,3 +1,4 @@
+// Aplicación: crea una sola vez el contenedor de dependencias.
 package com.haki
 
 import android.app.Application

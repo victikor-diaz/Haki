@@ -1,3 +1,4 @@
+// Textos, íconos, enlaces y búsqueda de las guías.
 package com.haki.ui.rights
 
 import android.content.res.Resources
@@ -57,10 +58,7 @@ fun Law.label(): Int = when (this) {
     Law.TutelaDecree -> R.string.law_tutela_decree
 }
 
-/**
- * Abre un enlace (texto oficial de una norma o el mapa de consultorios) en el navegador o la app
- * que lo maneje. Si el teléfono no puede abrirlo, avisa con [errorMessage].
- */
+/** Abre un enlace en el navegador; si el teléfono no puede, lo avisa. */
 @Composable
 fun rememberOpenLink(): (String) -> Unit {
     val uriHandler = LocalUriHandler.current
@@ -85,10 +83,7 @@ fun GuideCategory?.label(): Int = when (this) {
 /** Guía con sus textos ya resueltos en el idioma activo, lista para buscar y mostrar. */
 data class GuideListItem(val summary: GuideSummary, val title: String, val description: String)
 
-/**
- * Aplica categoría y búsqueda. La búsqueda ignora mayúsculas y tildes ("policia" encuentra "Policía")
- * y exige que cada palabra aparezca en el título o la descripción.
- */
+/** Filtra por categoría y búsqueda, sin importar tildes ni mayúsculas. */
 fun filterGuides(items: List<GuideListItem>, query: String, category: GuideCategory?): List<GuideListItem> {
     val words = normalize(query).split(' ').filter(String::isNotBlank)
     return items.filter { item ->

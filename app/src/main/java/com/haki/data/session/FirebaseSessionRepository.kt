@@ -1,3 +1,4 @@
+// Sesión con Firebase Auth: sobrevive al cierre de la app.
 package com.haki.data.session
 
 import com.google.firebase.auth.FirebaseAuth
@@ -9,10 +10,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 
-/**
- * Sesión respaldada por Firebase Auth: sobrevive al cierre de la app. El invitado es un usuario
- * anónimo, así sus casos y su chat quedan guardados y la IA lo reconoce.
- */
+/** El invitado es un usuario anónimo; así conserva sus casos y su chat. */
 class FirebaseSessionRepository(
     private val auth: FirebaseAuth,
     private val scope: CoroutineScope,
@@ -51,16 +49,14 @@ class FirebaseSessionRepository(
         auth.signOut()
     }
 
+    /** Usuario de Firebase a sesión: ninguna, invitado o cuenta. */
     private fun FirebaseUser?.toSession(name: String? = null): Session = when {
         this == null -> Session.None
         isAnonymous -> Session.Guest
         else -> Session.User(displayName?.takeIf { it.isNotBlank() } ?: name, visibleEmail())
     }
 
-    /**
-     * Correo de la cuenta. Las cuentas antiguas creadas con celular tienen un correo interno
-     * (`<celular>@celular.haki.app`) que no se muestra.
-     */
+    /** Correo de la cuenta; el interno de las cuentas antiguas creadas con celular no se muestra. */
     private fun FirebaseUser.visibleEmail(): String? =
         email?.takeIf { it.isNotBlank() && !it.endsWith("@$LEGACY_PHONE_DOMAIN") }
 

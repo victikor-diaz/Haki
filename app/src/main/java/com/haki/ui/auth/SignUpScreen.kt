@@ -1,3 +1,4 @@
+// 03 · Crear cuenta: formulario de registro.
 package com.haki.ui.auth
 
 import androidx.compose.foundation.layout.Column
@@ -84,7 +85,6 @@ class SignUpActions(
     val onSubmit: () -> Unit = {},
 )
 
-/** 03 · Crear cuenta. */
 @Composable
 fun SignUpScreen(
     state: SignUpUiState,

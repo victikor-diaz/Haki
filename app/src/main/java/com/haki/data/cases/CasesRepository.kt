@@ -1,3 +1,4 @@
+// Casos guardados en Mis casos y la explicación de sus respuestas.
 package com.haki.data.cases
 
 import androidx.compose.runtime.Immutable
@@ -13,9 +14,11 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 
+/** Punto que decidió la entidad. */
 @Immutable
 data class Decision(val title: LocalizedText, val body: LocalizedText)
 
+/** Aviso con título y texto, por ejemplo un plazo. */
 @Immutable
 data class Hint(val title: LocalizedText, val body: LocalizedText)
 
@@ -37,8 +40,10 @@ data class CaseResponse(
     val explanation: ResponseExplanation? = null,
 )
 
+/** Borrador, en curso o respondido. */
 enum class CaseStatus { Draft, Open, Answered }
 
+/** Petición o tutela guardada, con su respuesta si ya llegó. */
 @Immutable
 data class SavedCase(
     val number: String,
@@ -57,6 +62,7 @@ data class SavedCase(
         }
 }
 
+/** Resultado de pedirle a la IA que explique una respuesta. */
 sealed interface ExplainResult {
     data object Explained : ExplainResult
     data object Offline : ExplainResult
@@ -65,7 +71,7 @@ sealed interface ExplainResult {
     data object LimitReached : ExplainResult
 }
 
-/** Casos guardados y sus respuestas. En memoria hasta conectar Room; el análisis viene del backend. */
+/** Guardar, explicar y borrar casos. */
 interface CasesRepository {
     val cases: StateFlow<List<SavedCase>>
     fun upsert(case: SavedCase)

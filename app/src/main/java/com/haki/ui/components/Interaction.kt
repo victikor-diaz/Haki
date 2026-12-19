@@ -1,3 +1,4 @@
+// Respuesta al toque, mayúsculas de los títulos e idioma activo.
 package com.haki.ui.components
 
 import androidx.compose.animation.core.animateFloatAsState
@@ -22,11 +23,7 @@ import androidx.compose.ui.text.toUpperCase
 import com.haki.data.appLocale
 import com.haki.ui.theme.HakiTheme
 
-/**
- * Clic con el feedback de Haki: escala mínima al presionar y onda recortada a [shape].
- * Va ANTES de background/border en la cadena, para que fondo y borde también se escalen
- * y la onda se dibuje encima de ellos. La escala se lee en la fase de dibujo, sin recomponer.
- */
+/** Clic con escala mínima y onda. Va antes de background y border para que también se escalen. */
 @Composable
 internal fun Modifier.hakiClickable(
     onClick: () -> Unit,

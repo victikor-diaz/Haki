@@ -1,3 +1,4 @@
+// Colores de Haki.
 package com.haki.ui.theme
 
 import androidx.compose.runtime.Immutable

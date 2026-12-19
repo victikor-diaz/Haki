@@ -1,3 +1,4 @@
+// Repositorios de dependencias y módulos del proyecto.
 pluginManagement {
     repositories {
         google {

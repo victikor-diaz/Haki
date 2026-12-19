@@ -1,3 +1,4 @@
+// La IA de Haki: responde el chat y explica las respuestas de las entidades.
 package com.haki.data.ai
 
 import android.util.Base64
@@ -29,10 +30,7 @@ class AiMessage(val fromUser: Boolean, val text: String)
 /** Foto (JPEG) o PDF de la respuesta de una entidad. */
 class AiAttachment(val mimeType: String, val bytes: ByteArray)
 
-/**
- * La IA de Haki. Las dos operaciones devuelven JSON con la forma de [HakiPrompts]: los
- * repositorios lo decodifican a sus tarjetas.
- */
+/** Las dos operaciones devuelven JSON con la forma que pide [HakiPrompts]. */
 interface HakiAi {
     suspend fun reply(history: List<AiMessage>, locale: String): JsonElement
 
@@ -44,13 +42,7 @@ interface HakiAi {
     ): JsonElement
 }
 
-/**
- * Gemini a través de Firebase AI Logic (Gemini Developer API). Funciona en el plan gratuito
- * Spark y sin clave dentro de la app. Es la opción del prototipo.
- *
- * En el plan gratuito Google puede usar las conversaciones para mejorar sus productos:
- * para casos reales pasa a la capa de pago o a [CloudFunctionsHakiAi] (OpenAI).
- */
+/** Gemini con Firebase AI Logic, sin clave en la app. En el plan gratis Google puede usar las conversaciones: con casos reales, plan de pago. */
 class GeminiHakiAi(modelNames: List<String> = MODELS) : HakiAi {
 
     private val ai = Firebase.ai(backend = GenerativeBackend.googleAI())
@@ -105,10 +97,7 @@ class GeminiHakiAi(modelNames: List<String> = MODELS) : HakiAi {
         return parse(firstAvailable(explainModels) { it.generateContent(request) })
     }
 
-    /**
-     * Prueba los modelos en orden. Si uno agotó su cupo (429), pasa al siguiente; si todos lo
-     * agotaron, lanza [AiLimitReachedException] para que la app lo diga con claridad.
-     */
+    /** Prueba los modelos en orden; si todos agotaron su cupo, lanza [AiLimitReachedException]. */
     private suspend fun firstAvailable(
         models: List<GenerativeModel>,
         request: suspend (GenerativeModel) -> GenerateContentResponse,
@@ -125,10 +114,7 @@ class GeminiHakiAi(modelNames: List<String> = MODELS) : HakiAi {
         throw AiLimitReachedException(checkNotNull(limit))
     }
 
-    /**
-     * La capa gratuita a veces responde "saturado" (5xx) o tarda de más: se reintenta un par de
-     * veces. El cupo agotado (429) no se reintenta: suele ser el límite del día.
-     */
+    /** Reintenta si Gemini está saturado (5xx) o tarda; el cupo agotado (429) no se reintenta. */
     private suspend fun withRetry(request: suspend () -> GenerateContentResponse): GenerateContentResponse {
         RetryDelaysMillis.forEach { wait ->
             try {
@@ -149,17 +135,13 @@ class GeminiHakiAi(modelNames: List<String> = MODELS) : HakiAi {
     }
 
     companion object {
-        /**
-         * Primero Flash-Lite: en la capa sin costo tiene muchas más consultas por día que Flash
-         * (que solo permite 20 en todo el proyecto) y responde rápido. Flash queda de respaldo.
-         */
+        /** Primero Flash-Lite, que da más consultas gratis por día; Flash queda de respaldo. */
         val MODELS = listOf("gemini-3.5-flash-lite", "gemini-3.5-flash")
         private const val JSON_MIME = "application/json"
         private const val TAG = "HakiAi"
         private val RetryDelaysMillis = listOf(1_500L, 4_000L)
 
-        // Razonamiento bajo: con preguntas largas el nivel por defecto tardaba 20 s o más
-        // (más fácil de abandonar o cortar); en bajo responde en 4–8 s con la misma estructura.
+        // Razonamiento bajo: responde en 4–8 s en vez de 20 s o más.
         private val Thinking = thinkingConfig { thinkingLevel = ThinkingLevel.LOW }
 
         private val Hint = Schema.obj(mapOf("title" to Schema.string(), "body" to Schema.string()))
@@ -191,10 +173,7 @@ class GeminiHakiAi(modelNames: List<String> = MODELS) : HakiAi {
     }
 }
 
-/**
- * OpenAI por medio de las Cloud Functions de `functions/` (necesita el plan Blaze y la clave en
- * `OPENAI_API_KEY`). Para usarla, cámbiala en `AppContainer`.
- */
+/** OpenAI por medio de `functions/`; necesita el plan Blaze y la clave `OPENAI_API_KEY`. */
 class CloudFunctionsHakiAi(private val backend: FirebaseBackend) : HakiAi {
 
     override suspend fun reply(history: List<AiMessage>, locale: String): JsonElement = backend.call(

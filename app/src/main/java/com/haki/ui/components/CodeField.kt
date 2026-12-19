@@ -1,3 +1,4 @@
+// Campo de código de verificación.
 package com.haki.ui.components
 
 import androidx.compose.animation.animateColorAsState
@@ -36,13 +37,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.haki.R
 import com.haki.ui.theme.HakiTheme
 
-/**
- * Código de verificación: casillas de 52 dp con radio 14 y 8 de separación, dígito en negrita 22.
- *
- * Es un solo campo de texto (no seis): pegar el código, borrar y el autocompletado de SMS funcionan
- * como en cualquier campo, y TalkBack lo lee como una sola entrada. La casilla activa toma el borde
- * de foco; con [isError] todas pasan a óxido, como en el Figma.
- */
+/** Es un solo campo con casillas: pegar, borrar y autocompletar por SMS funcionan como siempre. */
 @Composable
 fun HakiCodeField(
     value: String,
@@ -96,6 +91,7 @@ fun HakiCodeField(
     )
 }
 
+/** Casilla de un dígito. */
 @Composable
 private fun CodeDigit(
     digit: Char?,

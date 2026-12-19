@@ -1,3 +1,4 @@
+// Chips de filtro y de sugerencia, y etiquetas de estado.
 package com.haki.ui.components
 
 import androidx.compose.animation.animateColorAsState
@@ -28,10 +29,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.haki.R
 import com.haki.ui.theme.HakiTheme
 
-/**
- * Fila de chips que salta de línea. Cada chip mide 40 dp a la vista pero ocupa 48 dp para el toque,
- * por eso la separación vertical es 0: el margen táctil ya deja los 8 dp del Figma entre filas.
- */
+/** Fila de chips que salta de línea; el área táctil de 48 dp ya separa las filas. */
 @Composable
 fun HakiChipGroup(
     modifier: Modifier = Modifier,
@@ -80,10 +78,7 @@ fun HakiFilterChip(
     )
 }
 
-/**
- * Chip de acción: situaciones sugeridas en el chat ("Me quitaron mercancía") y la pregunta de
- * seguimiento de Haki, que va resaltada en tinta ([emphasized]).
- */
+/** Chip de acción del chat; [emphasized] resalta la pregunta de seguimiento. */
 @Composable
 fun HakiSuggestionChip(
     text: String,
@@ -147,6 +142,7 @@ fun HakiTag(
     )
 }
 
+/** Píldora base de los chips. */
 @Composable
 private fun ChipFrame(
     text: String,

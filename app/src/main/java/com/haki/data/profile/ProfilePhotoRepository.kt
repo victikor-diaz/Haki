@@ -1,3 +1,4 @@
+// Foto de perfil: en el teléfono y, con Firebase, también en la cuenta.
 package com.haki.data.profile
 
 import android.content.Context
@@ -24,7 +25,6 @@ import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
 import java.io.File
 
-/** Foto de perfil de la cuenta. */
 interface ProfilePhotoRepository {
     /** Nula si la persona no ha puesto foto. */
     val photo: StateFlow<ImageBitmap?>
@@ -34,12 +34,7 @@ interface ProfilePhotoRepository {
     fun removePhoto()
 }
 
-/**
- * Guarda la foto en el teléfono y, con Firebase, en el campo `photo` de `users/{uid}`.
- *
- * Va en Firestore (no en Cloud Storage) porque Storage pide el plan Blaze: a [SIZE] px y en JPEG
- * pesa unos 20–40 KB, muy por debajo del límite de 1 MB de un documento.
- */
+/** Va en Firestore y no en Cloud Storage, que pide el plan Blaze: en JPEG pesa unos 20–40 KB. */
 class LocalProfilePhotoRepository(
     context: Context,
     private val backend: FirebaseBackend?,
@@ -88,6 +83,7 @@ class LocalProfilePhotoRepository(
         uid?.let { backend?.userDocument(it)?.update(FIELD_PHOTO, FieldValue.delete()) }
     }
 
+    /** Trae la foto de la cuenta; si no tiene, borra la del teléfono. */
     private suspend fun download(uid: String) {
         val doc = runCatching { backend?.userDocument(uid)?.get()?.await() }.getOrNull() ?: return
         if (this.uid != uid) return
@@ -105,6 +101,7 @@ class LocalProfilePhotoRepository(
         state.value = null
     }
 
+    /** Foto guardada en el teléfono. */
     private fun readCache(): ImageBitmap? =
         if (file.exists()) runCatching { file.readBytes().toImageBitmap() }.getOrNull() else null
 

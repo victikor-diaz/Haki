@@ -1,3 +1,4 @@
+// Pasos 1 a 3 de la tutela; el paso 4 es el mismo de la petición.
 package com.haki.ui.petition
 
 import androidx.compose.foundation.layout.Arrangement
@@ -29,12 +30,6 @@ import com.haki.ui.components.HakiNoticeTone
 import com.haki.ui.components.HakiSectionTitle
 import com.haki.ui.components.HakiTextField
 import com.haki.ui.theme.HakiTheme
-
-/*
- * Pasos 1 a 3 de la acción de tutela. El paso 4 (datos, notificaciones, juramento y autorización)
- * es el de la petición, en PetitionScreen. La tutela se escribe con las palabras de la persona,
- * como la petición libre; Haki agrega la estructura, la pretensión de TUTELAR y las normas.
- */
 
 /** Tutela, paso 1: contra quién, qué derechos y ante qué juez. */
 @Composable

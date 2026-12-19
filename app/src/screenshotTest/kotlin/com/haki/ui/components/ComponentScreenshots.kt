@@ -1,11 +1,9 @@
+// Capturas de los componentes. Actualizar: ./gradlew :app:updateDebugScreenshotTest
 package com.haki.ui.components
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import com.android.tools.screenshot.PreviewTest
-
-// Capturas de referencia de los componentes. Generar: ./gradlew :app:updateDebugScreenshotTest
-// Validar contra la referencia: ./gradlew :app:validateDebugScreenshotTest
 
 @PreviewTest
 @Preview(name = "Botones", widthDp = 390)
